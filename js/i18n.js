@@ -108,7 +108,6 @@ const fr = {
   'toast.resetDone': 'Progression réinitialisée.',
   'toast.markedCorrect': 'Question comptée juste.',
   'stt.engine.browser': 'reconnaissance du navigateur (0 Mo)',
-  'oralAudio.voice': 'Voix : {voice} ({lang})',
 
   // Card / questions
   'chip.listen.quiet': '📖 Lis le français → traduis en anglais (mode silencieux)',
@@ -146,8 +145,6 @@ const fr = {
   'small.oral': 'La traduction écrite et la confirmation orale sont corrigées ensemble à la fin. Seuil oral : {threshold}.',
   'mini.written': 'Ta traduction',
   'mini.dictation': 'Ta dictée',
-  'btn.playOralFrench': '🔊 Écouter la phrase en français',
-  'oralAudio.initial': 'Voix…',
   'oral.h3': '🎤 Étape 2 · Confirme à l’oral',
   'oral.sub': 'Lis la phrase française à voix haute. La reconnaissance du navigateur compare jusqu’à 5 transcriptions à la phrase attendue (seuil {threshold}, accents et ponctuation ignorés).',
   'oral.status.listening': '🎙️ Le navigateur écoute… parle maintenant (fin automatique après 10 s).',
@@ -309,7 +306,6 @@ const en = {
   'toast.resetDone': 'Progress reset.',
   'toast.markedCorrect': 'Question marked correct.',
   'stt.engine.browser': 'browser speech recognition (0 MB)',
-  'oralAudio.voice': 'Voice: {voice} ({lang})',
 
   // Card / questions
   'chip.listen.quiet': '📖 Read French → translate to English (quiet mode)',
@@ -347,8 +343,6 @@ const en = {
   'small.oral': 'The written translation and the oral check are graded together at the end. Oral threshold: {threshold}.',
   'mini.written': 'Your translation',
   'mini.dictation': 'Your dictation',
-  'btn.playOralFrench': '🔊 Play the French sentence',
-  'oralAudio.initial': 'Voice…',
   'oral.h3': '🎤 Step 2 · Confirm orally',
   'oral.sub': 'Read the French sentence aloud. Browser speech recognition compares up to 5 transcripts with the expected sentence (threshold {threshold}, accents and punctuation ignored).',
   'oral.status.listening': '🎙️ The browser is listening… speak now (stops automatically after 10 s).',

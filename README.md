@@ -70,10 +70,10 @@ couleur de ce mur`, and the result page highlights the mismatching words.
    - **Stage 1 — Traduction française**: the English sentence `l1` is shown (optional
      one-word hint) → type the French translation `l2` (exact). Submitting moves to stage 2
      without revealing anything.
-   - **Stage 2 — Confirmation orale**: the French sentence can be replayed with **🔊 Écouter
-     la phrase en français** (+ 🐢 0,75×), then tap **🎙️ Parler** and read it aloud. The
-     browser's `SpeechRecognition` (0 MB, `fr-CA` Quebec by default; retries `fr-FR` if the
-     accent is unsupported) returns up to **5 alternatives**; each
+   - **Stage 2 — Confirmation orale**: no French audio is available on this screen (no
+     playback button before the oral check); tap **🎙️ Parler** and read the sentence from
+     your written translation. The browser's `SpeechRecognition` (0 MB, `fr-CA` Quebec by
+     default; retries `fr-FR` if the accent is unsupported) returns up to **5 alternatives**; each
      is compared to the expected `l2` with the accent-insensitive word similarity, and the
      **best** one is kept. Oral passes if that similarity ≥ **seuil de réussite de l’oral**
      (slider in Réglages, default **90 %**). The result shows the heard transcript, the

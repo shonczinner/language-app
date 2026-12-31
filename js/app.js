@@ -254,7 +254,6 @@ function handleTTSChange() {
     setVoiceWarning(currentVoiceWarning());
   }
   syncIdleAudioStatus();
-  syncIdleOralAudioStatus();
 }
 
 function showVoiceToast(msg) {
@@ -749,7 +748,6 @@ function render() {
     setVoiceWarning(currentVoiceWarning());
     syncIdleAudioStatus();
   }
-  if (state.phase === 'oral' && !isQuiet()) syncIdleOralAudioStatus();
 }
 
 function answerListenHTML(item) {
@@ -862,63 +860,6 @@ function answerReadHTML(item) {
     </form>`;
 }
 
-function setOralAudioStatus(text, cls = '') {
-  const node = $('#oralAudioStatus');
-  if (!node) return;
-  node.textContent = text;
-  node.className = `audio-status ${cls}`;
-}
-
-function syncIdleOralAudioStatus() {
-  if (state.phase !== 'oral') return;
-  const node = $('#oralAudioStatus');
-  if (!node) return;
-  if (!tts.supported) { node.textContent = L('audio.unsupportedShort'); node.className = 'audio-status warn'; return; }
-  const st = tts.status();
-  if (!st.voice) { node.textContent = L('audio.noFrenchShort'); node.className = 'audio-status warn'; }
-  else { node.textContent = L('oralAudio.voice', { voice: st.voice, lang: st.lang }); node.className = 'audio-status'; }
-}
-
-function playOralAudio() {
-  if (isQuiet()) return;
-  if (!state.current || state.phase !== 'oral') return;
-  if (!tts.supported) { setOralAudioStatus(L('audio.unsupportedShort'), 'warn'); return; }
-  tts.refresh();
-  const rate = state.settings.slow ? 0.75 : 1;
-  const st = tts.status();
-  if (!st.voice) setOralAudioStatus(L('audio.defaultNoFrench'), 'warn');
-  else setOralAudioStatus(rate < 1
-    ? L('audio.playingSlowVoice', { voice: st.voice, lang: st.lang })
-    : L('audio.playingVoice', { voice: st.voice, lang: st.lang }), 'playing');
-  tts.speak(state.current.item.l2, {
-    rate,
-    onEnd: (res) => {
-      if (state.phase !== 'oral') return;
-      if (!res.ok) setOralAudioStatus(ttsErrorText(res.error), 'warn');
-      else if (!res.french) setOralAudioStatus(L('audio.noFrenchUsed', { used: L('audio.defaultVoice') }), 'warn');
-      else setOralAudioStatus(L('oralAudio.voice', { voice: res.voice || L('audio.frenchWord'), lang: res.lang || 'fr' }), '');
-    },
-  });
-}
-
-function playResultAudio() {
-  if (!state.current || state.phase !== 'result') return;
-  if (!tts.supported) { toast(ttsErrorText('unsupported'), 5500); return; }
-  tts.refresh();
-  const st = tts.status();
-  if (!st.voice) showVoiceToast(L('toast.noFrenchBefore'));
-  tts.speak(state.current.item.l2, {
-    rate: state.settings.slow ? 0.75 : 1,
-    onEnd: (res) => {
-      if (!res.ok) toast(ttsErrorText(res.error), 5500);
-      else if (!res.french) {
-        const used = res.voice ? `${res.voice}${res.lang ? ` (${res.lang})` : ''}` : L('audio.defaultVoice');
-        showVoiceToast(L('audio.noFrenchUsed', { used }));
-      }
-    },
-  });
-}
-
 function oralPhaseHTML(item) {
   return `
     <p class="prompt">${esc(L('prompt.oral'))}
@@ -926,13 +867,6 @@ function oralPhaseHTML(item) {
     </p>
     <div class="source-sentence source-en" lang="en">${esc(item.l1)}</div>
     <div class="mini-written"><span class="lbl">${esc(L('mini.written'))}</span> <span lang="fr">${esc(state.writtenText)}</span></div>
-    <div class="audio-row">
-      <button class="btn" id="btnPlayOral" type="button">${esc(L('btn.playOralFrench'))}</button>
-      <button class="slow-toggle" id="btnSlowOral" type="button" aria-pressed="${state.settings.slow}">
-        <input type="checkbox" ${state.settings.slow ? 'checked' : ''} tabindex="-1" aria-hidden="true"> 🐢 0,75×
-      </button>
-      <span class="audio-status" id="oralAudioStatus">${esc(L('oralAudio.initial'))}</span>
-    </div>
     <div id="oralPanelSlot">${oralPanelHTML()}</div>`;
 }
 
@@ -1058,21 +992,6 @@ function bindCardEvents() {
     const master = $('#setSlow');
     if (master) master.checked = state.settings.slow;
     if (e.target?.id === 'btnSlow' || e.target?.closest?.('#btnSlow')) playCurrentAudio();
-  });
-  $('#btnPlayOral')?.addEventListener('click', () => { state.audioUnlocked = true; playOralAudio(); });
-  $('#btnSlowOral')?.addEventListener('click', (e) => {
-    state.settings.slow = !state.settings.slow;
-    persistSettings();
-    for (const id of ['#btnSlowOral', '#btnSlow']) {
-      const btn = $(id);
-      if (!btn) continue;
-      btn.setAttribute('aria-pressed', String(state.settings.slow));
-      const cb = btn.querySelector('input');
-      if (cb) cb.checked = state.settings.slow;
-    }
-    const master = $('#setSlow');
-    if (master) master.checked = state.settings.slow;
-    if (e.target?.id === 'btnSlowOral' || e.target?.closest?.('#btnSlowOral')) playOralAudio();
   });
   $('#btnSkip')?.addEventListener('click', skipQuestion);
   $('#btnHint')?.addEventListener('click', () => { state.hintShown = true; render(); focusAnswer(); });
