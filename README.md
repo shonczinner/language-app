@@ -16,7 +16,7 @@ the probability of every expected word against the recording.
 | Zero-storage TTS via `window.speechSynthesis`, 0.75× slow mode, French-voice selection (`fr`, `fr-FR`, `fr_CA`…) and prominent warnings when no French voice exists | `js/tts.js`, `js/app.js`, `css/styles.css` |
 | Oral scoring: Transformers.js Whisper in a module Web Worker (WebGPU → WASM fallback), **teacher-forced against the known sentence** → per-word probabilities, Hugging Face CDN weights, browser cache, progress bar + cache indicator | `js/whisper-worker.js`, `js/oral.js`, `js/stt.js` (`WhisperClient`, `startRecording`, `blobTo16kMono`) |
 | Browser `SpeechRecognition` / `webkitSpeechRecognition` (up to 5 alternatives) only as fallback if Whisper cannot load | `js/stt.js` (`listenBrowser`) |
-| Written grading: accent/case/punctuation-insensitive **exact match** with word diff (no manual override, no fuzzy tolerance) | `js/normalize.js`, `js/app.js` |
+| Written grading: accent/case/punctuation-insensitive **exact match** with word diff (no fuzzy tolerance; **✅ Compter juste** override on failed/skipped result pages) | `js/normalize.js`, `js/app.js` |
 | GitHub Pages workflow | `.github/workflows/pages.yml` |
 
 ## Using the app
