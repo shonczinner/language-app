@@ -8,8 +8,8 @@
 export const WINDOW = 10;
 export const TASKS = ['listen_translate', 'read_speak'];
 export const TASK_LABELS = {
-  listen_translate: 'Écoute',
-  read_speak: 'Écris & parle',
+  listen_translate: 'Dictée → EN',
+  read_speak: 'Écris + oral',
 };
 export const PROGRESS_KEY = 'langapp.v1.progress';
 export const SETTINGS_KEY = 'langapp.v1.settings';
@@ -151,9 +151,10 @@ export function resetProgress(storage) {
 }
 
 export const DEFAULT_SETTINGS = {
-  listenMode: 'dictation',   // 'dictation' = hear FR, type FR | 'translate_en' = hear FR, type EN
+  quiet: false,              // silent mode: TTS and STT disabled (reading/writing only)
   autoPlay: true,
   slow: false,
+  threshold: 0.8,            // pass threshold (0.5..1.0) for every stage
   whisperModel: 'onnx-community/whisper-tiny',
 };
 

@@ -208,11 +208,9 @@ select {
 
 .feedback { margin-top: 18px; border-radius: 16px; padding: 16px 18px; border: 1px solid var(--line); background: var(--surface-2); }
 .feedback.pass { background: var(--good-soft); border-color: #bfe7cf; }
-.feedback.borderline { background: var(--warn-soft); border-color: #f3d9a4; }
 .feedback.fail { background: var(--bad-soft); border-color: #f3c5c9; }
 .feedback h3 { margin: 0 0 6px; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .feedback.pass h3 { color: var(--good); }
-.feedback.borderline h3 { color: var(--warn); }
 .feedback.fail h3 { color: var(--bad); }
 .pct-pill { font-size: .76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, .65); color: inherit; }
 .answer-compare { display: grid; gap: 8px; margin-top: 10px; }
@@ -226,6 +224,21 @@ select {
 .feedback-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
 .score-change { font-size: .82rem; color: var(--ink-2); margin-left: auto; font-weight: 600; }
 
+.stage-list { display: grid; gap: 10px; margin-top: 10px; }
+.stage-block { border: 1px solid rgba(21, 26, 51, .1); background: rgba(255, 255, 255, .62); border-radius: 12px; padding: 11px 13px; }
+.stage-block h4 { margin: 0; font-size: .92rem; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--ink); }
+.stage-block .answer-compare { margin-top: 8px; }
+.stage-block.pass { border-left: 4px solid var(--good); }
+.stage-block.fail { border-left: 4px solid var(--bad); }
+.stage-block.skip { border-left: 4px solid var(--ink-3); }
+.stage-icon { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: .74rem; font-weight: 800; color: #fff; background: var(--ink-3); flex: none; }
+.stage-block.pass .stage-icon { background: var(--good); }
+.stage-block.fail .stage-icon { background: var(--bad); }
+.stage-block .pct-pill { background: rgba(21, 26, 51, .08); color: var(--ink-2); }
+.result-rule { margin: 4px 0 6px; font-size: .86rem; color: var(--ink-2); }
+.mini-written { margin: 10px 0 4px; padding: 9px 12px; border-radius: 12px; background: var(--surface-2); font-size: .95rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.mini-written .lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
+.threshold-range { width: 100%; accent-color: var(--accent); margin: 2px 0 6px; }
 .oral-panel { margin-top: 16px; border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: #fbfbff; }
 .oral-panel h3 { margin: 0 0 4px; font-size: 1rem; }
 .oral-panel .sub { margin: 0 0 12px; font-size: .84rem; color: var(--ink-3); }

@@ -111,17 +111,20 @@ export function similarity(user, expected) {
   return Math.max(0, 1 - dist / Math.max(m, n));
 }
 
-export const PASS_THRESHOLD = 0.8;
-export const BORDERLINE_THRESHOLD = 0.6;
+export const DEFAULT_THRESHOLD = 0.8;
 
-/** Grade a typed/spoken answer. verdict: 'pass' | 'borderline' | 'fail'. */
-export function gradeAnswer(user, expected) {
+/**
+ * Grade a typed/spoken answer against the expected text.
+ * Binary: verdict is 'pass' when similarity >= threshold, otherwise 'fail'.
+ * There is no borderline / manual-override state: it is either right or wrong.
+ */
+export function gradeAnswer(user, expected, threshold = DEFAULT_THRESHOLD) {
   if (!normalizeAnswer(user)) return { similarity: 0, verdict: 'fail' };
   const sim = similarity(user, expected);
-  let verdict = 'fail';
-  if (sim >= PASS_THRESHOLD) verdict = 'pass';
-  else if (sim >= BORDERLINE_THRESHOLD) verdict = 'borderline';
-  return { similarity: sim, verdict };
+  let t = Number(threshold);
+  if (!Number.isFinite(t)) t = DEFAULT_THRESHOLD;
+  t = Math.max(0, Math.min(1, t));
+  return { similarity: sim, verdict: sim >= t ? 'pass' : 'fail' };
 }
 
 /** True when the only differences are missing/extra accents. */

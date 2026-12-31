@@ -33,9 +33,11 @@
   <section id="settingsPanel" class="panel settings" hidden aria-label="Réglages">
     <div class="settings-grid">
       <fieldset class="setting-group">
-        <legend>Mode d'écoute</legend>
-        <label class="radio"><input type="radio" name="listenMode" value="dictation"> <span><strong>Dictée française</strong><small>Écoute le français → écris ce que tu entends (français)</small></span></label>
-        <label class="radio"><input type="radio" name="listenMode" value="translate_en"> <span><strong>Traduction anglaise</strong><small>Écoute le français → écris la traduction en anglais</small></span></label>
+        <legend>Mode silencieux &amp; seuil de réussite</legend>
+        <label class="check"><input type="checkbox" id="setQuiet"> <span><strong>Mode silencieux</strong><small>Désactive le TTS et le STT (aucun son, aucun micro). Question 1 : lis le français → écris l’anglais. Question 2 : lis l’anglais → écris le français.</small></span></label>
+        <label class="field-label" for="setThreshold">Seuil de réussite : <strong id="thresholdValue">80 %</strong></label>
+        <input type="range" id="setThreshold" min="50" max="100" step="5" value="80" class="threshold-range">
+        <p class="hint">Chaque étape est comparée à la phrase attendue (accents ignorés). Une étape est juste si la similarité atteint le seuil, sinon elle est fausse — pas de demi-mesure ni de validation manuelle.</p>
       </fieldset>
 
       <fieldset class="setting-group">
@@ -54,7 +56,7 @@
       <fieldset class="setting-group">
         <legend>Reconnaissance vocale (confirmation orale)</legend>
         <div id="sttInfo" class="info">Reconnaissance : vérification…</div>
-        <label class="field-label" for="setWhisperModel">Modèle Whisper de secours (fallback / hors-ligne)</label>
+        <label class="field-label" for="setWhisperModel">Modèle Whisper de secours (fallback / hors-ligne, désactivé en mode silencieux)</label>
         <select id="setWhisperModel">
           <option value="onnx-community/whisper-tiny">Whisper Tiny — ~40–75 Mo (rapide)</option>
           <option value="onnx-community/whisper-base">Whisper Base — ~80–150 Mo (plus précis)</option>
@@ -75,7 +77,8 @@
 
       <fieldset class="setting-group">
         <legend>Correction &amp; données</legend>
-        <p class="info">Les accents ne sont <strong>pas</strong> pénalisés : « ete » est accepté pour « été ». La bonne réponse est toujours affichée avec ses accents. Seuils : ≥ 80 % juste · 60–79 % limite (réessayer / forcer) · &lt; 60 % faux.</p>
+        <p class="info">Les accents ne sont <strong>pas</strong> pénalisés : « ete » est accepté pour « été ». La bonne réponse est toujours affichée avec ses accents. Une étape est <strong>juste</strong> si sa similarité atteint le seuil (80 % par défaut), sinon elle est <strong>fausse</strong>. Une question n’est juste que si toutes ses étapes sont justes.</p>
+        <p class="info">Question 1 : audio français → dictée française → traduction anglaise. Question 2 : texte anglais → traduction française écrite → confirmation orale (STT).</p>
         <p class="info">Les scores sont enregistrés uniquement dans ce navigateur (<code>localStorage</code>), fenêtre glissante de 10 essais par phrase × tâche.</p>
         <button id="btnResetProgress" class="btn btn-small btn-danger" type="button">Réinitialiser toute la progression</button>
       </fieldset>

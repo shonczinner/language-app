@@ -7,7 +7,7 @@ import {
 import {
   WINDOW, zeroHistory, getHistory, getScore, recordAttempt, overallMastery,
   comboWeight, pickWeighted, pickCombo, summarize, TASKS,
-  loadProgress, saveProgress, resetProgress, PROGRESS_KEY,
+  loadProgress, saveProgress, resetProgress, PROGRESS_KEY, DEFAULT_SETTINGS,
 } from '../js/scoring.js';
 
 function memoryStorage() {
@@ -30,18 +30,30 @@ test('normalisation ignores accents, case, punctuation and elision spacing', () 
   assert.ok(isExactIgnoringAccents("I'm drinking water", 'I am drinking water'));
 });
 
-test('similarity thresholds: pass >= .80, borderline .60-.79, fail < .60', () => {
+test('binary grading: pass at >= threshold, otherwise fail (no borderline)', () => {
   assert.equal(gradeAnswer('Je bois de l eau froide', "Je bois de l'eau froide.").verdict, 'pass');
   assert.equal(gradeAnswer('je bois de leau froide', "Je bois de l'eau froide.").verdict, 'pass');
   assert.equal(gradeAnswer('Je bois une eau froide', "Je bois de l'eau froide.").verdict, 'pass'); // 4/5 words
   assert.equal(gradeAnswer('Je mange du pain', "Je bois de l'eau froide.").verdict, 'fail');
-  const b = gradeAnswer('Je bois eau froide', "Je bois de l'eau froide.");
-  assert.ok(b.similarity >= 0.6 && b.similarity < 0.8, `expected borderline, got ${b.similarity}`);
-  assert.equal(b.verdict, 'borderline');
   assert.equal(gradeAnswer('', "Je bois de l'eau froide.").verdict, 'fail');
   // one-letter typo still passes
   assert.equal(gradeAnswer('Je bois de l eau frode', "Je bois de l'eau froide.").verdict, 'pass');
   assert.ok(similarity('bonjour', 'bonjour') === 1);
+
+  // 3 of 5 words = 0.6 -> fail at the default 0.80 threshold (no manual override)
+  const mid = gradeAnswer('Je bois de', "Je bois de l'eau froide.");
+  assert.ok(mid.similarity >= 0.5 && mid.similarity < 0.8, `expected mid similarity, got ${mid.similarity}`);
+  assert.equal(mid.verdict, 'fail');
+
+  // threshold is configurable (settings)
+  assert.equal(gradeAnswer('Je bois de', "Je bois de l'eau froide.", 0.6).verdict, 'pass');
+  assert.equal(gradeAnswer('Je bois une eau froide', "Je bois de l'eau froide.", 0.95).verdict, 'fail');
+  assert.equal(gradeAnswer('Je bois de l eau froide', "Je bois de l'eau froide.", 1).verdict, 'pass');
+  assert.equal(gradeAnswer('Je bois de l eau froide', "Je bois de l'eau froide.", 0.5).verdict, 'pass');
+  // invalid thresholds fall back to the default 0.80
+  assert.equal(gradeAnswer('Je bois une eau froide', "Je bois de l'eau froide.", NaN).verdict, 'pass');
+  assert.equal(gradeAnswer('Je bois une eau froide', "Je bois de l'eau froide.", 'nope').verdict, 'pass');
+  assert.equal(gradeAnswer('Je bois de', "Je bois de l'eau froide.", 2).verdict, 'fail'); // clamped to 1
 });
 
 test('rolling score: 10-attempt pessimistic window', () => {
@@ -145,4 +157,10 @@ test('summarize and persistence helpers', () => {
 
 test('task ids stay stable (used as localStorage keys)', () => {
   assert.deepEqual(TASKS, ['listen_translate', 'read_speak']);
+});
+
+test('default settings: quiet mode off, threshold 80 %, no legacy listen mode', () => {
+  assert.equal(DEFAULT_SETTINGS.quiet, false);
+  assert.equal(DEFAULT_SETTINGS.threshold, 0.8);
+  assert.equal('listenMode' in DEFAULT_SETTINGS, false);
 });

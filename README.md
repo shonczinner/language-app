@@ -11,11 +11,11 @@ browser TTS, and a two-tier STT router with a cached Whisper fallback.
 | Offline dataset pipeline (Lexique top-1000 lemmas → validated sentences → minimum set cover) | `scripts/top_lemmas.py`, `scripts/make_lexicon.py`, `scripts/fr_lexicon.py`, `scripts/build_dataset.py`, `scripts/validate_dataset.py`, `scripts/raw/*.txt` |
 | Dataset | `data/sentences.json` — **528 sentences, 1000/1000 lemmas covered, 96 KB** |
 | Rolling 10-attempt scorer `0–10` per sentence × task + overall mastery + weighted sampling | `js/scoring.js`, tests in `tests/core.test.mjs` |
-| Core UI: dictation, listening translation, written translation + oral confirmation, progress panel, settings | `index.html`, `css/styles.css`, `js/app.js` |
+| Core UI: two-stage Question 1 (French dictation → English translation) and Question 2 (French written translation → oral confirmation), quiet mode, progress panel, settings | `index.html`, `css/styles.css`, `js/app.js` |
 | Zero-storage TTS via `window.speechSynthesis`, 0.75× slow mode, French-voice selection (`fr`, `fr-FR`, `fr_CA`…) and prominent warnings when no French voice exists | `js/tts.js`, `js/app.js`, `css/styles.css` |
 | STT tier 1: browser `SpeechRecognition` / `webkitSpeechRecognition` | `js/stt.js` (`listenBrowser`) |
 | STT tier 2: Transformers.js Whisper in a module Web Worker (WebGPU → WASM fallback), Hugging Face CDN weights, browser cache, progress bar + cache indicator | `js/whisper-worker.js`, `js/stt.js` (`WhisperClient`, `startRecording`, `blobTo16kMono`) |
-| Accent-insensitive grading, display always with accents, word-level fuzzy Levenshtein (≥ .80 pass, .60–.79 borderline, < .60 fail) | `js/normalize.js` |
+| Accent-insensitive grading, display always with accents, word-level fuzzy Levenshtein, binary pass/fail with configurable threshold (default 80 %, no manual override) | `js/normalize.js` |
 | GitHub Pages workflow | `.github/workflows/pages.yml` |
 
 ## Using the app
@@ -26,31 +26,47 @@ Open the site (see *Run locally* or *Deploy*), then:
   `weight = (1 − p)² + 0.02`; a `0/10` combo is ~50× more likely than a `10/10` one
   (0.02 floor so mastered items still resurface occasionally). The same sentence is never
   shown twice in a row when alternatives exist.
-- **Réglages** — choose the listening exercise, slow mode, auto-play, Whisper model,
-  preload Whisper, voice status, reset progress.
+- **Réglages** — quiet mode, pass threshold (default 80 %), slow mode, auto-play, voice
+  status/test, Whisper model + preload, reset progress.
 - **Progression** — overall mastery, mastered / in-progress / untouched combo counts,
   per-task score totals, and the filterable list of all 528 sentences with both badges.
 
-### Exercise types
+### Question types
 
-1. **`listen_translate` (Écoute)** — two modes selectable in *Réglages*:
-   - **Dictée française** *(default)*: hear French TTS → type the French sentence →
-     graded against `l2`; the English meaning and the correctly accented sentence are
-     revealed.
-   - **Traduction anglaise**: hear French TTS → type the English translation → graded
-     against `l1`; the original French sentence is revealed.
-   - Replay any time with **▶ Écouter**; toggle **🐢 0,75×** for slow playback.
-2. **`read_speak` (Écris & parle)** — the English sentence `l1` is shown (optional
-   one-word hint). Type the French translation, graded against `l2` (accents ignored).
-   - Written pass → **oral confirmation** step: record yourself saying the French
-     sentence. Browser SpeechRecognition is tried first; if unsupported or it fails with a
-     recoverable error (network, no audio capture, service not allowed…), the recording is
-     sent to the Whisper worker instead. The transcript is graded against `l2` with the
-     same 80 % / 60 % thresholds.
-   - Written fail → scored `0`, correct French revealed. Written borderline → retry or
-     override. Oral borderline → retry oral, count right, or count wrong.
-   - **Continuer sans micro** validates the written answer alone (useful on desktop
-     without a microphone).
+Each sentence has **two questions**, each with **two stages**. A question counts as right
+(`1`) only when **both stages are right at the same time**; otherwise it counts `0`.
+Each stage is graded against its expected text with the configurable similarity threshold
+(`Réglages → Seuil de réussite`, default **80 %**, range 50–100 %). There is **no borderline
+state and no manual override**: below the threshold is simply wrong. Feedback with both
+stages, similarities and correctly accented answers is always shown after the attempt — or
+immediately after **Passer**, which records `0` and reveals the expected answers.
+
+1. **Question 1 — `listen_translate` (Dictée → traduction)**
+   - **Stage 1 — Dictée française**: hear the French sentence (browser TTS, **▶ Écouter**,
+     optional **🐢 0,75×**, replay available in stage 2 too) → type the French you heard.
+     Submitting moves to stage 2 without revealing anything.
+   - **Stage 2 — Traduction anglaise**: type the English translation of the sentence you
+     heard → both stages are graded together (French vs `l2`, English vs `l1`).
+   - Pass requires dictation **and** translation to reach the threshold. A wrong dictation
+     still lets you complete the translation stage.
+2. **Question 2 — `read_speak` (Traduction écrite → oral)**
+   - **Stage 1 — Traduction française**: the English sentence `l1` is shown (optional
+     one-word hint) → type the French translation `l2`. Submitting moves to stage 2
+     without revealing anything.
+   - **Stage 2 — Confirmation orale**: read the French sentence aloud. Browser
+     SpeechRecognition is tried first (0 MB); if unsupported or it fails with a recoverable
+     error, the recording goes to the Whisper worker (CDN + browser cache). The transcript
+     is graded against `l2` with the same threshold.
+   - Pass requires written French **and** oral check to reach the threshold. Written
+     French is still completed even if it is wrong; **Passer l’oral** records `0` and shows
+     both stage results.
+
+**Mode silencieux** *(Réglages)* turns off TTS and STT completely:
+- Question 1 becomes read French `l2` → type the English translation (single stage).
+- Question 2 becomes read English `l1` → type the French translation (single stage, no oral).
+
+The two independent `0–10` rolling scores per sentence still live in the
+`listen_translate` and `read_speak` slots.
 
 ### Accents
 
@@ -81,11 +97,12 @@ The dataset schema only carries `id`, `l2`, `l1`, `lemmas`.
 - On each graded attempt: `history.push(result); history.shift();` where result ∈ {0, 1}.
 - `score = sum(history)` ∈ `0…10`, `p = score / 10`.
 - Starts at 0; first right → 1; ten straight rights → 10; one miss at 10 → 9.
-- `read_speak` records only once, at the end of the combo (after the oral step), so a
-  written pass followed by an oral fail records 0.
+- A question is recorded only once, after both stages have been attempted (or skipped):
+  `1` only if every stage passed, otherwise `0`. A skipped question records `0` and shows
+  the expected answers.
 - Overall mastery = `Σ scores / (N × 2 × 10)`.
-- Badges: `Dictée 3/10` (or `Écoute → EN 3/10`) and `Écris & parle 4/10` are shown on every
-  card, and for every sentence in the Progression view.
+- Badges: `Dictée → EN 3/10` and `Écris + oral 4/10` (or `Lis → EN` / `Écris en FR` in quiet
+  mode) are shown on every card, and for every sentence in the Progression view.
 
 ## Dataset pipeline
 
