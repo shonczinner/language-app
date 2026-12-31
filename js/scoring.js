@@ -43,6 +43,21 @@ export function recordAttempt(progress, id, task, result) {
   return { history, score, p: score / WINDOW };
 }
 
+/**
+ * Manually override the most recent attempt of a combo (e.g. the user considers a
+ * failed/skipped question was actually right). Flips the last slot of the window
+ * instead of adding a new attempt, so the 10-attempt window does not grow.
+ * Returns { history, score, p }.
+ */
+export function overrideLastAttempt(progress, id, task, result = 1) {
+  const history = getHistory(progress, id, task);
+  history[WINDOW - 1] = result ? 1 : 0;
+  if (!progress[id]) progress[id] = {};
+  progress[id][task] = history;
+  const score = history.reduce((a, b) => a + b, 0);
+  return { history, score, p: score / WINDOW };
+}
+
 /** Overall mastery in [0, 1] over every sentence x task combo. */
 export function overallMastery(progress, items) {
   if (!items?.length) return 0;

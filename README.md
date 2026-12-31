@@ -37,10 +37,11 @@ Open the site (see *Run locally* or *Deploy*), then:
 
 Each sentence has **two questions**, each with **two stages**. A question counts as right
 (`1`) only when **both stages are right at the same time**; otherwise it counts `0`.
-There is **no borderline state and no manual override**. Feedback with both stages,
-correctly accented answers, word diffs / per-word oral scores is always shown after the
-attempt — or immediately after **Passer**, which records `0` and reveals the expected
-answers.
+There is **no borderline state**. Feedback with both stages, correctly accented answers,
+word diffs / per-word oral scores is always shown after the attempt — or immediately
+after **Passer**, which records `0` and reveals the expected answers. On any failed or
+skipped result, **✅ Compter juste** lets you override the grade: the last recorded attempt
+is flipped from `0` to `1` (no extra attempt is added to the 10-attempt window).
 
 **Written stages are exact** after normalisation (case, accents, punctuation, apostrophes,
 elisions, English contractions): `j'aime le couleur de ce mur` is **wrong** for `j'aime la

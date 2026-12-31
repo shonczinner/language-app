@@ -539,6 +539,21 @@ function submitAnswer() {
   }
 }
 
+/** User override: count the current failed/skipped question as right. */
+function markCurrentCorrect() {
+  if (!state.lastResult || state.lastResult.pass || state.lastResult.overridden) return;
+  const { item, task } = state.current;
+  const before = scoring.getScore(state.progress, item.id, task);
+  const rec = scoring.overrideLastAttempt(state.progress, item.id, task, 1);
+  state.lastScoreChange = { task, before, after: rec.score, delta: rec.score - before };
+  persistProgress();
+  updateMastery();
+  state.lastResult.overridden = true;
+  state.lastResult.pass = true;
+  render();
+  toast('Question comptée juste.');
+}
+
 function continueAfterResult() {
   nextCard();
 }
@@ -1160,12 +1175,15 @@ function resultHTML(item) {
     : '';
 
   const twoStages = r.stages.length > 1;
-  const title = r.pass
-    ? (twoStages ? '✅ Juste ! Les deux étapes sont justes.' : '✅ Juste !')
-    : (r.skipped ? '❌ Faux — question passée' : '❌ Faux');
-  const subtitle = twoStages
-    ? (r.pass ? '' : '<p class="result-rule">Il faut que les deux étapes soient justes pour que la question compte.</p>')
-    : '';
+  let title;
+  if (r.overridden) title = '✅ Compté juste manuellement';
+  else if (r.pass) title = twoStages ? '✅ Juste ! Les deux étapes sont justes.' : '✅ Juste !';
+  else title = r.skipped ? '❌ Faux — question passée' : '❌ Faux';
+  const subtitle = r.overridden
+    ? '<p class="result-rule">Tu as compté cette question juste : le dernier essai enregistré est passé de faux à juste.</p>'
+    : (twoStages
+      ? (r.pass ? '' : '<p class="result-rule">Il faut que les deux étapes soient justes pour que la question compte.</p>')
+      : '');
   const quietNote = r.quiet ? '<p class="result-rule">Mode silencieux : seule la traduction est évaluée.</p>' : '';
   const source = r.task === 'listen_translate' && r.quiet
     ? `<div class="source-sentence" lang="fr">${esc(item.l2)}</div>`
@@ -1181,6 +1199,7 @@ function resultHTML(item) {
       <div class="stage-list">${stages}</div>
       <div class="feedback-actions">
         <button class="btn btn-big" id="btnContinue" type="button">Continuer →</button>
+        ${!r.pass && !r.overridden ? '<button class="btn btn-good" id="btnMarkCorrect" type="button">✅ Compter juste</button>' : ''}
         ${r.task === 'listen_translate' && !r.quiet ? '<button class="btn btn-ghost" id="btnReplay" type="button">🔊 Réécouter</button>' : ''}
         <div class="score-change" id="scoreChange">${esc(scoreLine)}</div>
       </div>
@@ -1229,6 +1248,7 @@ function bindCardEvents() {
   $('#btnSkip')?.addEventListener('click', skipQuestion);
   $('#btnHint')?.addEventListener('click', () => { state.hintShown = true; render(); focusAnswer(); });
   $('#btnContinue')?.addEventListener('click', continueAfterResult);
+  $('#btnMarkCorrect')?.addEventListener('click', markCurrentCorrect);
   $('#btnReplay')?.addEventListener('click', () => { state.audioUnlocked = true; playCurrentAudio(); });
   if ($('#oralPanelSlot')) bindOralPanel();
 }

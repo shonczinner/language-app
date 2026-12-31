@@ -8,7 +8,7 @@ import { geometricMean, meanConfidence, judgeOral, tokenProbability, displayWord
 import {
   WINDOW, zeroHistory, getHistory, getScore, recordAttempt, overallMastery,
   comboWeight, pickWeighted, pickCombo, summarize, TASKS,
-  loadProgress, saveProgress, resetProgress, PROGRESS_KEY, DEFAULT_SETTINGS,
+  loadProgress, saveProgress, resetProgress, PROGRESS_KEY, DEFAULT_SETTINGS, overrideLastAttempt,
 } from '../js/scoring.js';
 
 function memoryStorage() {
@@ -197,4 +197,30 @@ test('oral helpers: token probabilities, geometric word confidence, judge rule (
 
   assert.equal(displayWord('froide.'), 'froide');
   assert.equal(displayWord('«bonjour»'), 'bonjour');
+});
+
+test('manual override flips the last recorded attempt without adding an attempt', () => {
+  const p = {};
+  recordAttempt(p, 's1', 'read_speak', 0);
+  let r = overrideLastAttempt(p, 's1', 'read_speak', 1);
+  assert.equal(r.score, 1);
+  assert.equal(r.p, 0.1);
+  assert.equal(r.history.length, WINDOW);
+  assert.deepEqual(getHistory(p, 's1', 'read_speak').slice(-2), [0, 1]);
+  // idempotent
+  r = overrideLastAttempt(p, 's1', 'read_speak', 1);
+  assert.equal(r.score, 1);
+  // later attempts still roll normally
+  for (let i = 0; i < 9; i++) r = recordAttempt(p, 's1', 'read_speak', 1);
+  assert.equal(r.score, 10);
+  r = recordAttempt(p, 's1', 'read_speak', 0);
+  assert.equal(r.score, 9);
+  r = overrideLastAttempt(p, 's1', 'read_speak', 1);
+  assert.equal(r.score, 10);
+  // other task untouched
+  assert.equal(getScore(p, 's1', 'listen_translate'), 0);
+  // works on an untouched combo (e.g. after a skip that recorded 0)
+  const q = {};
+  recordAttempt(q, 's2', 'listen_translate', 0);
+  assert.equal(overrideLastAttempt(q, 's2', 'listen_translate', 1).score, 1);
 });
