@@ -34,12 +34,12 @@
     <div class="settings-grid">
       <fieldset class="setting-group">
         <legend>Mode silencieux &amp; seuil de réussite</legend>
-        <label class="check"><input type="checkbox" id="setQuiet"> <span><strong>Mode silencieux</strong><small>Désactive le TTS et le STT (aucun son, aucun micro). Question 1 : lis le français → écris l’anglais. Question 2 : lis l’anglais → écris le français.</small></span></label>
+        <label class="check"><input type="checkbox" id="setQuiet"> <span><strong>Mode silencieux</strong> <small>Sans audio ni micro — Q1 : français → anglais · Q2 : anglais → français</small></span></label>
         <label class="field-label" for="setThreshold">Seuil global de l’oral (moyenne des mots) : <strong id="thresholdValue">90 %</strong></label>
         <input type="range" id="setThreshold" min="50" max="100" step="5" value="90" class="threshold-range">
         <label class="field-label" for="setFloor">Minimum par mot à l’oral : <strong id="floorValue">50 %</strong></label>
         <input type="range" id="setFloor" min="0" max="100" step="5" value="50" class="threshold-range">
-        <p class="hint"><strong>Écrit :</strong> correspondance exacte avec la phrase attendue (accents, casse, ponctuation et élisions ignorés ; toute faute de mot ou de grammaire compte faux) — pas de validation manuelle. <strong>Oral :</strong> Whisper note la probabilité de chaque mot attendu ; la question est juste si la moyenne atteint le seuil global et si aucun mot n’est sous le minimum par mot.</p>
+        <p class="hint"><strong>Écrit :</strong> réponse exacte (accents, casse et ponctuation ignorés). <strong>Oral :</strong> moyenne des mots ≥ seuil global et chaque mot ≥ minimum.</p>
       </fieldset>
 
       <fieldset class="setting-group">

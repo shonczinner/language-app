@@ -939,7 +939,7 @@ function answerListenHTML(item) {
   if (isQuiet()) {
     return `
       <p class="prompt">Lis la phrase française, puis traduis-la en anglais.
-        <small>Mode silencieux : audio (TTS) et micro (STT) désactivés — la dictée audio est remplacée par la lecture.</small>
+        <small>Mode silencieux : sans audio ni micro.</small>
       </p>
       <div class="source-sentence" lang="fr">${esc(item.l2)}</div>
       <form class="answer-form" id="answerForm" autocomplete="off" novalidate>
@@ -1003,7 +1003,7 @@ function answerReadHTML(item) {
   if (isQuiet()) {
     return `
       <p class="prompt">Traduis cette phrase en français.
-        <small>Mode silencieux : pas de confirmation orale — seule la traduction écrite est évaluée. Seuil : ${thresholdPctLabel()}.</small>
+        <small>Mode silencieux : sans audio ni micro.</small>
       </p>
       <div class="source-sentence source-en" lang="en">${esc(item.l1)}</div>
       <div class="hint-row">
@@ -1166,11 +1166,7 @@ function resultHTML(item) {
   const subtitle = twoStages
     ? (r.pass ? '' : '<p class="result-rule">Il faut que les deux étapes soient justes pour que la question compte.</p>')
     : '';
-  const quietNote = r.quiet
-    ? `<p class="result-rule">Mode silencieux : ${r.task === 'listen_translate'
-        ? 'la dictée audio est désactivée ; seule la traduction anglaise est évaluée.'
-        : 'la confirmation orale est désactivée ; seule la traduction écrite est évaluée.'}</p>`
-    : '';
+  const quietNote = r.quiet ? '<p class="result-rule">Mode silencieux : seule la traduction est évaluée.</p>' : '';
   const source = r.task === 'listen_translate' && r.quiet
     ? `<div class="source-sentence" lang="fr">${esc(item.l2)}</div>`
     : '';
