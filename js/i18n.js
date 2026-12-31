@@ -178,6 +178,9 @@ const fr = {
   'result.quietRule': 'Mode silencieux : seule la traduction est évaluée.',
   'btn.continue': 'Continuer →',
   'btn.markCorrect': '✅ Compter juste',
+  'btn.playFrench': '🔊 Écouter le français',
+  'result.actualFrench': 'Français',
+  'result.actualEnglish': 'Anglais',
   'score.line': 'Score {task} : {before}/10 → {after}/10 ({delta})',
 
   // STT advice & errors
@@ -373,6 +376,9 @@ const en = {
   'result.quietRule': 'Quiet mode: only the translation is graded.',
   'btn.continue': 'Continue →',
   'btn.markCorrect': '✅ Mark correct',
+  'btn.playFrench': '🔊 Play French',
+  'result.actualFrench': 'French',
+  'result.actualEnglish': 'English',
   'score.line': 'Score {task}: {before}/10 → {after}/10 ({delta})',
 
   // STT advice & errors

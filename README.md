@@ -46,7 +46,9 @@ There is **no borderline state**. Feedback with both stages, correctly accented 
 word diffs and the heard oral transcript are always shown after the attempt — or immediately
 after **Passer**, which records `0` and reveals the expected answers. On any failed or
 skipped result, **✅ Compter juste** lets you override the grade: the last recorded attempt
-is flipped from `0` to `1` (no extra attempt is added to the 10-attempt window).
+is flipped from `0` to `1` (no extra attempt is added to the 10-attempt window). Every
+result page starts with a summary card showing the **full French sentence, the full English
+sentence, and a 🔊 play-French button** (hidden only in quiet mode).
 
 **Written stages are exact** after normalisation (case, accents, punctuation, apostrophes,
 elisions, English contractions): `j'aime le couleur de ce mur` is **wrong** for `j'aime la

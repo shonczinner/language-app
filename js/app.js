@@ -887,6 +887,24 @@ function playOralAudio() {
   });
 }
 
+function playResultAudio() {
+  if (!state.current || state.phase !== 'result') return;
+  if (!tts.supported) { toast(ttsErrorText('unsupported'), 5500); return; }
+  tts.refresh();
+  const st = tts.status();
+  if (!st.voice) showVoiceToast(L('toast.noFrenchBefore'));
+  tts.speak(state.current.item.l2, {
+    rate: state.settings.slow ? 0.75 : 1,
+    onEnd: (res) => {
+      if (!res.ok) toast(ttsErrorText(res.error), 5500);
+      else if (!res.french) {
+        const used = res.voice ? `${res.voice}${res.lang ? ` (${res.lang})` : ''}` : L('audio.defaultVoice');
+        showVoiceToast(L('audio.noFrenchUsed', { used }));
+      }
+    },
+  });
+}
+
 function oralPhaseHTML(item) {
   return `
     <p class="prompt">${esc(L('prompt.oral'))}
@@ -974,9 +992,18 @@ function resultHTML(item) {
       ? (r.pass ? '' : `<p class="result-rule">${esc(L('result.twoStagesRule'))}</p>`)
       : '');
   const quietNote = r.quiet ? `<p class="result-rule">${esc(L('result.quietRule'))}</p>` : '';
-  const source = r.task === 'listen_translate' && r.quiet
-    ? `<div class="source-sentence" lang="fr">${esc(item.l2)}</div>`
-    : '';
+  const pair = `
+    <div class="result-pair">
+      <div class="pair-row">
+        <span class="lbl">${esc(L('result.actualFrench'))}</span>
+        <span class="val" lang="fr">${esc(item.l2)}</span>
+        ${!r.quiet ? `<button class="btn btn-small btn-ghost pair-play" id="btnResultPlay" type="button">${esc(L('btn.playFrench'))}</button>` : ''}
+      </div>
+      <div class="pair-row">
+        <span class="lbl">${esc(L('result.actualEnglish'))}</span>
+        <span class="val" lang="en">${esc(item.l1)}</span>
+      </div>
+    </div>`;
   const stages = r.stages.map((st, i) => stageBlockHTML(st, i)).join('');
 
   return `
@@ -984,12 +1011,11 @@ function resultHTML(item) {
       <h3>${esc(title)}</h3>
       ${subtitle}
       ${quietNote}
-      ${source}
+      ${pair}
       <div class="stage-list">${stages}</div>
       <div class="feedback-actions">
         <button class="btn btn-big" id="btnContinue" type="button">${esc(L('btn.continue'))}</button>
         ${!r.pass && !r.overridden ? `<button class="btn btn-good" id="btnMarkCorrect" type="button">${esc(L('btn.markCorrect'))}</button>` : ''}
-        ${r.task === 'listen_translate' && !r.quiet ? `<button class="btn btn-ghost" id="btnReplay" type="button">${esc(L('btn.replay'))}</button>` : ''}
         <div class="score-change" id="scoreChange">${esc(scoreLine)}</div>
       </div>
     </div>`;
@@ -1038,7 +1064,7 @@ function bindCardEvents() {
   $('#btnHint')?.addEventListener('click', () => { state.hintShown = true; render(); focusAnswer(); });
   $('#btnContinue')?.addEventListener('click', continueAfterResult);
   $('#btnMarkCorrect')?.addEventListener('click', markCurrentCorrect);
-  $('#btnReplay')?.addEventListener('click', () => { state.audioUnlocked = true; playCurrentAudio(); });
+  $('#btnResultPlay')?.addEventListener('click', () => { state.audioUnlocked = true; playResultAudio(); });
   if ($('#oralPanelSlot')) bindOralPanel();
 }
 
