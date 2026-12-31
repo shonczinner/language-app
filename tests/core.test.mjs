@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { UI, t, UI_LANGS } from '../js/i18n.js';
 
 import {
   normalizeAnswer, stripAccents, similarity, gradeAnswer, isExactIgnoringAccents,
 } from '../js/normalize.js';
-import { geometricMean, meanConfidence, judgeOral, tokenProbability, displayWord } from '../js/oral.js';
 import {
   WINDOW, zeroHistory, getHistory, getScore, recordAttempt, overallMastery,
   comboWeight, pickWeighted, pickCombo, summarize, TASKS,
@@ -160,43 +161,13 @@ test('task ids stay stable (used as localStorage keys)', () => {
   assert.deepEqual(TASKS, ['listen_translate', 'read_speak']);
 });
 
-test('default settings: quiet mode off, oral threshold 90 %, floor 50 %, no legacy listen mode', () => {
+test('default settings: quiet mode off, oral threshold 90 %, no legacy listen mode', () => {
+  assert.equal(DEFAULT_SETTINGS.lang, null);
   assert.equal(DEFAULT_SETTINGS.quiet, false);
   assert.equal(DEFAULT_SETTINGS.threshold, 0.9);
-  assert.equal(DEFAULT_SETTINGS.oralFloor, 0.5);
   assert.equal('listenMode' in DEFAULT_SETTINGS, false);
-});
-
-test('oral helpers: token probabilities, geometric word confidence, judge rule (mean >= threshold AND every word >= floor)', () => {
-  // softmax over 3 vocab entries: logits [0, ln(3), 0] -> probs [1/5, 3/5, 1/5]
-  const logits = [0, Math.log(3), 0];
-  assert.ok(Math.abs(tokenProbability(logits, 0, 3, 1) - 0.6) < 1e-9);
-  assert.ok(Math.abs(tokenProbability(logits, 0, 3, 0) - 0.2) < 1e-9);
-  assert.equal(tokenProbability(logits, 0, 3, 5), 0);
-  assert.equal(tokenProbability(null, 0, 3, 0), 0);
-
-  assert.ok(Math.abs(geometricMean([1, 1]) - 1) < 1e-12);
-  assert.ok(Math.abs(geometricMean([0.25, 1]) - 0.5) < 1e-12);
-  assert.equal(geometricMean([]), 0);
-  assert.equal(geometricMean([0, 0.9]), 0);
-  assert.ok(Math.abs(meanConfidence([{ confidence: 0.8 }, { confidence: 1 }]) - 0.9) < 1e-12);
-
-  const good = [{ word: 'ce', confidence: 0.95 }, { word: 'mur', confidence: 0.92 }];
-  assert.equal(judgeOral(good, 0.9, 0.5).pass, true);
-  // mean passes (0.917) but one word below floor (0.4) -> fail
-  const lowWord = [{ word: 'ce', confidence: 1.0 }, { word: 'mur', confidence: 1.0 }, { word: 'de', confidence: 0.4 }];
-  const j = judgeOral(lowWord, 0.9, 0.5);
-  assert.equal(j.pass, false);
-  assert.ok(j.score > 0.79 && j.score < 0.81 && j.min === 0.4);
-  // mean below threshold -> fail even if all words above floor
-  assert.equal(judgeOral([{ word: 'a', confidence: 0.85 }, { word: 'b', confidence: 0.85 }], 0.9, 0.5).pass, false);
-  // thresholds are adjustable
-  assert.equal(judgeOral([{ word: 'a', confidence: 0.75 }, { word: 'b', confidence: 0.75 }], 0.7, 0.5).pass, true);
-  assert.equal(judgeOral([{ word: 'a', confidence: 0.75 }, { word: 'b', confidence: 0.4 }], 0.7, 0.5).pass, false);
-  assert.equal(judgeOral([], 0.9, 0.5).pass, false);
-
-  assert.equal(displayWord('froide.'), 'froide');
-  assert.equal(displayWord('«bonjour»'), 'bonjour');
+  assert.equal('oralFloor' in DEFAULT_SETTINGS, false);
+  assert.equal('whisperModel' in DEFAULT_SETTINGS, false);
 });
 
 test('manual override flips the last recorded attempt without adding an attempt', () => {
@@ -223,4 +194,30 @@ test('manual override flips the last recorded attempt without adding an attempt'
   const q = {};
   recordAttempt(q, 's2', 'listen_translate', 0);
   assert.equal(overrideLastAttempt(q, 's2', 'listen_translate', 1).score, 1);
+});
+
+test('i18n: fr/en dictionaries have identical keys, placeholders and cover every UI key used', () => {
+  const frKeys = Object.keys(UI.fr).sort();
+  const enKeys = Object.keys(UI.en).sort();
+  assert.deepEqual(frKeys, enKeys);
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const app = fs.readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+  const used = new Set();
+  for (const m of html.matchAll(/data-i18n(?:-html|-placeholder|-aria-label)?="([^"]+)"/g)) used.add(m[1]);
+  for (const m of app.matchAll(/\bL\('([^']+)'/g)) used.add(m[1]);
+  for (const m of app.matchAll(/\bL\(`([^`$]+)`/g)) used.add(m[1]);
+  const missing = [...used].filter((k) => !(k in UI.fr) || !(k in UI.en));
+  assert.deepEqual(missing, []);
+  const placeholders = (str) => [...str.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+  for (const k of frKeys) assert.deepEqual(placeholders(UI.fr[k]), placeholders(UI.en[k]), `placeholder mismatch: ${k}`);
+  assert.equal(t('en', 'mastery.meta', { mastered: 1, total: 2, learning: 3 }), '1 / 1 combos mastered · 3 in progress'.replace('1 / 1', '1 / 2'));
+  assert.equal(t('fr', 'summary.points', { a: 1, b: 2 }), '1 / 2 points');
+  assert.equal(t('en', 'score.line', { task: 'Dictation → EN', before: 0, after: 1, delta: '+1' }), 'Score Dictation → EN: 0/10 → 1/10 (+1)');
+  assert.equal(t('fr', 'missing.key'), 'missing.key');
+  assert.deepEqual(UI_LANGS, ['fr', 'en']);
+  // every dictionary value is non-empty in both languages
+  for (const k of frKeys) {
+    assert.ok(UI.fr[k].trim().length > 0, `empty fr: ${k}`);
+    assert.ok(UI.en[k].trim().length > 0, `empty en: ${k}`);
+  }
 });

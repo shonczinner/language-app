@@ -1,11 +1,8 @@
 import { TTS } from './tts.js';
-import {
-  WhisperClient, listenBrowser, browserSTTSupported, shouldFallbackToWhisper,
-  startRecording, blobTo16kMono, whisperCacheStatus,
-} from './stt.js';
+import { listenBrowser, browserSTTSupported } from './stt.js';
 import { gradeAnswer, normalizeAnswer } from './normalize.js';
-import { judgeOral } from './oral.js';
 import * as scoring from './scoring.js';
+import { t, applyStaticI18n } from './i18n.js';
 
 // ---------------------------------------------------------------------------
 // Small utilities
@@ -21,7 +18,7 @@ const state = {
   items: [],
   byId: new Map(),
   progress: {},
-  settings: { ...DEFAULT_SETTINGS },
+  settings: { ...DEFAULT_SETTINGS, lang: 'fr' },
   current: null,          // { item, task }
   comboKey: '',
   phase: 'loading',       // loading | error | answer | q1_translate | oral | result
@@ -31,11 +28,8 @@ const state = {
   writtenText: '',
   oralInterim: '',
   oralError: null,
-  browserFallback: false,
   listening: false,
-  listenEngine: null,     // 'browser' | 'recorder' | null
   busy: false,
-  recorder: null,
   hintShown: false,
   lastAutoPlayKey: '',
   oralRunId: 0,
@@ -44,11 +38,11 @@ const state = {
   ttsPlaying: false,
   ttsIssueMsg: null,
   lastVoiceToast: '',
-  whisper: { active: false, pct: 0, label: '', model: null },
 };
 
 const tts = new TTS();
-const whisper = new WhisperClient();
+
+function L(key, vars) { return t(state.settings.lang, key, vars); }
 
 // Cached element refs (static shell)
 const el = {};
@@ -60,15 +54,11 @@ function passThreshold() {
   const t = Number(state.settings.threshold);
   return Number.isFinite(t) && t >= 0.5 && t <= 1 ? t : DEFAULT_SETTINGS.threshold;
 }
-function oralFloor() {
-  const f = Number(state.settings.oralFloor);
-  return Number.isFinite(f) && f >= 0 && f <= 1 ? f : DEFAULT_SETTINGS.oralFloor;
-}
 function thresholdPctLabel() {
   return `${Math.round(passThreshold() * 100)} %`;
 }
-function floorPctLabel() {
-  return `${Math.round(oralFloor() * 100)} %`;
+function sttUnavailableAdvice() {
+  return L('stt.unsupportedAdvice');
 }
 
 /** Written grading is exact (after accent/case/punctuation/elision normalisation). */
@@ -112,10 +102,10 @@ function writtenDiff(userText, expectedText) {
 function isQuiet() { return !!state.settings.quiet; }
 
 function listenTaskLabel() {
-  return isQuiet() ? 'Lis → EN' : 'Dictée → EN';
+  return isQuiet() ? L('task.listen.quiet') : L('task.listen.normal');
 }
 function readTaskLabel() {
-  return isQuiet() ? 'Écris en FR' : 'Écris + oral';
+  return isQuiet() ? L('task.read.quiet') : L('task.read.normal');
 }
 function taskLabel(task) {
   return task === 'listen_translate' ? listenTaskLabel() : readTaskLabel();
@@ -130,9 +120,6 @@ function scoreBand(s) {
 function badgeHTML(id, task, { current = false } = {}) {
   const s = scoring.getScore(state.progress, id, task);
   return `<span class="score-badge${current ? ' current' : ''}" data-band="${scoreBand(s)}" data-task="${task}" title="Score glissant sur 10 essais (${esc(task)})"><span class="dot"></span>${esc(taskLabel(task))} ${s}/10</span>`;
-}
-function shortModel(model) {
-  return String(model || '').split('/').pop().replace('whisper-', '');
 }
 function firstWord(s) {
   return String(s).trim().split(/\s+/)[0] || '';
@@ -163,7 +150,7 @@ function updateMastery() {
   el.masteryPct.textContent = `${p} %`;
   el.masteryFill.style.width = `${p}%`;
   el.masteryBar.setAttribute('aria-valuenow', String(p));
-  el.masteryMeta.textContent = `${sum.mastered} / ${sum.maxScore / scoring.WINDOW} combos maîtrisés · ${sum.learning} en cours`;
+  el.masteryMeta.textContent = L('mastery.meta', { mastered: sum.mastered, total: sum.maxScore / scoring.WINDOW, learning: sum.learning });
 }
 
 function recordResult(task, result) {
@@ -180,24 +167,22 @@ function recordResult(task, result) {
 // TTS UI
 // ---------------------------------------------------------------------------
 function voiceWarningText(st) {
-  if (!st.supported) return 'Synthèse vocale non prise en charge par ce navigateur.';
+  if (!st.supported) return L('tts.unsupportedFull');
   if (st.voice) return '';
-  if (st.total === 0) {
-    return 'Aucune voix française détectée (aucune voix du tout dans ce navigateur). La phrase française risque d’être lue avec la voix par défaut, souvent anglaise — c’est fréquent avec Firefox. Installe une voix française dans ton système, puis clique sur « Rafraîchir », ou utilise Chrome/Edge.';
-  }
-  return `Aucune voix française détectée (${st.total} voix disponible${st.total > 1 ? 's' : ''}, aucune en français). La phrase française va probablement être lue avec une voix anglaise. Installe une voix française dans ton système, puis clique sur « Rafraîchir ».`;
+  if (st.total === 0) return L('tts.noVoiceNone');
+  return L('tts.noVoiceSome', { n: st.total, s: st.total > 1 ? 's' : '' });
 }
 
 function ttsErrorText(error) {
   switch (error) {
-    case 'language-unavailable': return '⚠️ Voix française indisponible dans ce navigateur (language-unavailable) : la lecture en français est impossible.';
-    case 'voice-unavailable': return '⚠️ La voix française sélectionnée est indisponible (voice-unavailable).';
-    case 'not-allowed': return '⚠️ Lecture audio bloquée par le navigateur : autorise l’audio puis réessaie.';
-    case 'synthesis-unavailable': return '⚠️ Synthèse vocale indisponible dans ce navigateur.';
-    case 'synthesis-failed': return '⚠️ La synthèse vocale a échoué.';
-    case 'network': return '⚠️ Voix en ligne inaccessible (réseau).';
-    case 'unsupported': return '⚠️ Synthèse vocale non prise en charge par ce navigateur.';
-    default: return `⚠️ Échec de la lecture audio (${error || 'erreur inconnue'}).`;
+    case 'language-unavailable': return L('tts.err.languageUnavailable');
+    case 'voice-unavailable': return L('tts.err.voiceUnavailable');
+    case 'not-allowed': return L('tts.err.notAllowed');
+    case 'synthesis-unavailable': return L('tts.err.synthesisUnavailable');
+    case 'synthesis-failed': return L('tts.err.synthesisFailed');
+    case 'network': return L('tts.err.network');
+    case 'unsupported': return L('tts.err.unsupported');
+    default: return L('tts.err.default', { error: error || '?' });
   }
 }
 
@@ -205,12 +190,12 @@ function updateTTSInfo() {
   if (!el.ttsInfo) return;
   const st = tts.status();
   if (!st.supported) {
-    el.ttsInfo.textContent = 'Synthèse vocale non prise en charge par ce navigateur.';
+    el.ttsInfo.textContent = L('tts.unsupportedFull');
     el.ttsInfo.dataset.warn = '1';
     return;
   }
   if (st.voice) {
-    el.ttsInfo.textContent = `Voix française : ${st.voice} (${st.lang}) · ${st.frenchCount} voix FR sur ${st.total}.`;
+    el.ttsInfo.textContent = L('tts.info.voice', { voice: st.voice, lang: st.lang, fr: st.frenchCount, total: st.total });
     el.ttsInfo.dataset.warn = '';
   } else {
     el.ttsInfo.textContent = '⚠️ ' + voiceWarningText(st);
@@ -244,17 +229,17 @@ function syncIdleAudioStatus() {
   const node = $('#audioStatus');
   if (!node) return;
   if (!tts.supported) {
-    node.textContent = 'Synthèse vocale non prise en charge';
+    node.textContent = L('audio.unsupportedShort');
     node.className = 'audio-status warn';
     return;
   }
   const st = tts.status();
   if (!st.voice) {
-    node.textContent = '⚠️ Pas de voix française détectée';
+    node.textContent = L('audio.noFrenchShort');
     node.className = 'audio-status warn';
     return;
   }
-  node.textContent = `Prêt · voix : ${st.voice} (${st.lang})`;
+  node.textContent = L('audio.readyVoice', { voice: st.voice, lang: st.lang });
   node.className = 'audio-status';
 }
 
@@ -302,12 +287,14 @@ async function playCurrentAudio() {
     const before = currentVoiceWarning();
     state.ttsIssueMsg = before;
     setVoiceWarning(before);
-    setAudioStatus('⚠️ Lecture sans voix française (voix par défaut, souvent anglaise)…', 'warn');
-    showVoiceToast('⚠️ Aucune voix française : la phrase va probablement être lue avec une voix anglaise.');
+    setAudioStatus(L('audio.defaultNoFrench'), 'warn');
+    showVoiceToast(L('toast.noFrenchBefore'));
   } else {
     state.ttsIssueMsg = null;
     setVoiceWarning('');
-    setAudioStatus(`${rate < 1 ? 'Lecture lente (0,75×)' : 'Lecture'}… · ${st.voice} (${st.lang})`, 'playing');
+    setAudioStatus(rate < 1
+      ? L('audio.playingSlowVoice', { voice: st.voice, lang: st.lang })
+      : L('audio.playingVoice', { voice: st.voice, lang: st.lang }), 'playing');
   }
 
   tts.speak(item.l2, {
@@ -322,15 +309,15 @@ async function playCurrentAudio() {
         setVoiceWarning(msg);
         showVoiceToast(msg);
       } else if (!res.french) {
-        const used = res.voice ? `${res.voice}${res.lang ? ` (${res.lang})` : ''}` : 'voix par défaut du navigateur';
-        const msg = `⚠️ Phrase lue SANS voix française (${used}) : elle a probablement été prononcée avec une voix anglaise. Installe une voix française ou utilise Chrome/Edge.`;
+        const used = res.voice ? `${res.voice}${res.lang ? ` (${res.lang})` : ''}` : L('audio.defaultVoice');
+        const msg = L('audio.noFrenchUsed', { used });
         state.ttsIssueMsg = msg;
         setAudioStatus(msg, 'warn');
         setVoiceWarning(msg);
         showVoiceToast(msg);
       } else {
         state.ttsIssueMsg = null;
-        setAudioStatus(`Prêt · voix : ${res.voice || 'française'} (${res.lang || 'fr'})`, '');
+        setAudioStatus(L('audio.readyVoice', { voice: res.voice || L('audio.frenchWord'), lang: res.lang || 'fr' }), '');
         setVoiceWarning('');
       }
     },
@@ -357,11 +344,8 @@ function resetCardState() {
   state.writtenText = '';
   state.oralInterim = '';
   state.oralError = null;
-  state.browserFallback = false;
   state.listening = false;
-  state.listenEngine = null;
   state.busy = false;
-  state.recorder = null;
   state.hintShown = false;
   state.ttsPlaying = false;
   state.ttsIssueMsg = null;
@@ -403,13 +387,8 @@ function focusAnswer() {
 
 function cancelOral(bump = true) {
   if (bump) state.oralRunId++;
-  if (state.recorder) {
-    try { state.recorder.stop(); } catch { /* ignore */ }
-    state.recorder = null;
-  }
   state.busy = false;
   state.listening = false;
-  state.listenEngine = null;
   try { tts.stop(); } catch { /* ignore */ }
   state.ttsPlaying = false;
 }
@@ -435,7 +414,7 @@ function finishQuestion(task, pass, stages, extra = {}) {
 function accentNoteFor(userText, expected) {
   if (!normalizeAnswer(userText) || normalizeAnswer(userText) !== normalizeAnswer(expected)) return '';
   if (String(userText).trim() === String(expected).trim()) return '';
-  return 'Accents / casse / ponctuation ignorés à la correction : la forme correcte est affichée ci-dessus.';
+  return L('note.accentIgnored');
 }
 
 /**
@@ -451,18 +430,18 @@ function skipQuestion() {
   if (task === 'listen_translate') {
     if (isQuiet()) {
       finishQuestion('listen_translate', false, [
-        { key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: null, pass: false, skipped: true, exact: true },
+        { key: 'translation', labelKey: 'stage.translationEn', expected: item.l1, user: null, pass: false, skipped: true, exact: true },
       ], { skipped: true, quiet: true, source: item.l2 });
       return;
     }
     const dict = state.q1?.dictationText ?? null;
     const stages = [];
     if (dict != null) {
-      stages.push({ key: 'dictation', label: 'Dictée française', expected: item.l2, user: dict, pass: gradeWritten(dict, item.l2).pass, exact: true });
+      stages.push({ key: 'dictation', labelKey: 'stage.dictation', expected: item.l2, user: dict, pass: gradeWritten(dict, item.l2).pass, exact: true });
     } else {
-      stages.push({ key: 'dictation', label: 'Dictée française', expected: item.l2, user: null, pass: false, skipped: true, exact: true });
+      stages.push({ key: 'dictation', labelKey: 'stage.dictation', expected: item.l2, user: null, pass: false, skipped: true, exact: true });
     }
-    stages.push({ key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: null, pass: false, skipped: true, exact: true });
+    stages.push({ key: 'translation', labelKey: 'stage.translationEn', expected: item.l1, user: null, pass: false, skipped: true, exact: true });
     finishQuestion('listen_translate', false, stages, { skipped: true });
     return;
   }
@@ -470,18 +449,18 @@ function skipQuestion() {
   // read_speak
   if (isQuiet()) {
     finishQuestion('read_speak', false, [
-      { key: 'written', label: 'Traduction française', expected: item.l2, user: null, pass: false, skipped: true, exact: true },
+      { key: 'written', labelKey: 'stage.writtenFr', expected: item.l2, user: null, pass: false, skipped: true, exact: true },
     ], { skipped: true, quiet: true });
     return;
   }
   const stages = [];
   const written = state.phase === 'oral' && state.writtenText ? state.writtenText : null;
   if (written != null) {
-    stages.push({ key: 'written', label: 'Traduction française', expected: item.l2, user: written, pass: gradeWritten(written, item.l2).pass, exact: true });
+    stages.push({ key: 'written', labelKey: 'stage.writtenFr', expected: item.l2, user: written, pass: gradeWritten(written, item.l2).pass, exact: true });
   } else {
-    stages.push({ key: 'written', label: 'Traduction française', expected: item.l2, user: null, pass: false, skipped: true, exact: true });
+    stages.push({ key: 'written', labelKey: 'stage.writtenFr', expected: item.l2, user: null, pass: false, skipped: true, exact: true });
   }
-  stages.push({ key: 'oral', label: 'Confirmation orale', expected: item.l2, user: null, pass: false, skipped: true });
+  stages.push({ key: 'oral', labelKey: 'stage.oral', expected: item.l2, user: null, pass: false, skipped: true });
   finishQuestion('read_speak', false, stages, { skipped: true });
 }
 
@@ -498,7 +477,7 @@ function submitAnswer() {
         // Quiet mode: read the French sentence, write the English translation (exact).
         const pass = gradeWritten(userText, item.l1).pass;
         finishQuestion('listen_translate', pass, [
-          { key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: userText, pass, exact: true },
+          { key: 'translation', labelKey: 'stage.translationEn', expected: item.l1, user: userText, pass, exact: true },
         ], { quiet: true, source: item.l2 });
       } else {
         // Stage 1 complete -> go to the English translation stage (no grading yet).
@@ -514,14 +493,13 @@ function submitAnswer() {
     if (isQuiet()) {
       const pass = gradeWritten(userText, item.l2).pass;
       finishQuestion('read_speak', pass, [
-        { key: 'written', label: 'Traduction française', expected: item.l2, user: userText, pass, exact: true },
+        { key: 'written', labelKey: 'stage.writtenFr', expected: item.l2, user: userText, pass, exact: true },
       ], { quiet: true });
     } else {
       // Stage 1 complete -> go to oral confirmation (no grading yet).
       state.writtenText = userText;
       state.oralInterim = '';
       state.oralError = null;
-      state.browserFallback = false;
       state.phase = 'oral';
       render();
     }
@@ -533,8 +511,8 @@ function submitAnswer() {
     const dPass = gradeWritten(dictationText, item.l2).pass;
     const tPass = gradeWritten(userText, item.l1).pass;
     finishQuestion('listen_translate', dPass && tPass, [
-      { key: 'dictation', label: 'Dictée française', expected: item.l2, user: dictationText, pass: dPass, exact: true },
-      { key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: userText, pass: tPass, exact: true },
+      { key: 'dictation', labelKey: 'stage.dictation', expected: item.l2, user: dictationText, pass: dPass, exact: true },
+      { key: 'translation', labelKey: 'stage.translationEn', expected: item.l1, user: userText, pass: tPass, exact: true },
     ]);
   }
 }
@@ -551,7 +529,7 @@ function markCurrentCorrect() {
   state.lastResult.overridden = true;
   state.lastResult.pass = true;
   render();
-  toast('Question comptée juste.');
+  toast(L('toast.markedCorrect'));
 }
 
 function continueAfterResult() {
@@ -562,135 +540,41 @@ function continueAfterResult() {
 // Oral confirmation (two-tier STT)
 // ---------------------------------------------------------------------------
 function engineLabel(engine) {
-  if (engine === 'browser') return 'navigateur (0 Mo)';
-  if (engine === 'whisper') return `Whisper ${shortModel(state.settings.whisperModel)} (CDN, cache navigateur)`;
-  if (engine === 'none') return 'sans micro';
+  if (engine === 'browser') return L('stt.engine.browser');
   return '';
 }
 
 function oralErrorMessage(err) {
   const code = err?.code || 'error';
   switch (code) {
-    case 'not-allowed':
-    case 'service-not-allowed':
-      return 'Micro refusé ou indisponible. Autorise le microphone puis réessaie, ou passe l’étape (question comptée fausse).';
-    case 'audio-capture':
-      return 'Aucun microphone détecté. Branche un micro puis réessaie, ou passe l’étape (question comptée fausse).';
-    case 'no-speech':
-      return 'Aucune parole détectée. Réessaie en parlant plus fort.';
-    case 'unsupported':
-      return 'L’enregistrement audio n’est pas supporté par ce navigateur.';
-    case 'whisper-worker':
-      return 'Whisper n’a pas pu être chargé (CDN bloqué ou hors-ligne ?). Tu peux réessayer, utiliser la reconnaissance du navigateur, ou passer l’étape.';
-    case 'whisper':
-      return `Whisper a échoué : ${err.message || 'erreur inconnue'}. Tu peux réessayer, utiliser la reconnaissance du navigateur, ou passer l’étape.`;
-    default:
-      return `Erreur pendant la vérification orale (${code}). Tu peux réessayer ou passer l’étape.`;
+    case 'not-allowed': return L('stt.err.notAllowed');
+    case 'service-not-allowed': return L('stt.err.serviceNotAllowed');
+    case 'audio-capture': return L('stt.err.audioCapture');
+    case 'no-speech': return L('stt.err.noSpeech');
+    case 'network': return L('stt.err.network');
+    case 'language-not-supported': return L('stt.err.languageNotSupported');
+    case 'unsupported': return L('stt.unsupportedAdvice');
+    case 'start-failed': return L('stt.err.startFailed');
+    default: return L('stt.err.default', { code });
   }
 }
 
 async function startOral() {
   if (isQuiet()) return;
   if (!state.current || state.current.task !== 'read_speak' || state.phase !== 'oral' || state.busy) return;
-  try { tts.stop(); } catch { /* do not record the TTS playback into the mic */ }
-  const runId = ++state.oralRunId;
-  state.busy = true;
-  state.oralError = null;
-  state.oralInterim = '';
-  state.browserFallback = false;
-  state.listening = true;
-  state.listenEngine = 'recorder';
-  renderOralPanelState();
-
-  try {
-    const result = await runWhisperCapture(runId);
-    if (runId !== state.oralRunId) return;
-    state.busy = false;
-    state.listening = false;
-    state.listenEngine = null;
-    state.recorder = null;
-    if (!result || !result.words || !result.words.length) {
-      state.oralError = 'Aucun mot évalué. Réessaie en parlant plus fort.';
-      render();
-      return;
-    }
-    finishOralScore(result);
-  } catch (err) {
-    if (runId !== state.oralRunId) return;
-    state.busy = false;
-    state.listening = false;
-    state.listenEngine = null;
-    state.recorder = null;
-    state.oralError = oralErrorMessage(err);
-    // Browser SpeechRecognition is only a fallback when Whisper cannot be used.
-    state.browserFallback = browserSTTSupported() && ['whisper', 'whisper-worker'].includes(err?.code);
+  if (!browserSTTSupported()) {
+    state.oralError = sttUnavailableAdvice();
     render();
+    return;
   }
-}
-
-async function runWhisperCapture(runId) {
-  const model = state.settings.whisperModel;
-  const item = state.current.item;
-  setSttStatus('🔴 Enregistrement… parle maintenant (arrêt automatique après 10 s)');
-  setOralProgress(0, 'Enregistrement en cours…');
-  let ctrl;
-  try {
-    ctrl = await startRecording({ maxMs: 10000 });
-  } catch (err) {
-    if (runId !== state.oralRunId) return null;
-    throw err;
-  }
-  if (runId !== state.oralRunId) { try { ctrl.stop(); } catch { /* ignore */ } return null; }
-  state.recorder = ctrl;
-  let blob;
-  try {
-    blob = await ctrl.result;
-  } finally {
-    state.recorder = null;
-  }
-  if (runId !== state.oralRunId) return null;
-  state.listening = false;
-  renderOralPanelState();
-  setSttStatus(`Analyse de la prononciation avec Whisper ${shortModel(model)} (probabilité de chaque mot attendu)…`);
-  setOralProgress(4, 'Décodage de l’enregistrement…');
-  const audio = await blobTo16kMono(blob);
-  if (runId !== state.oralRunId) return null;
-  const result = await whisper.score(audio, { model, text: item.l2, language: 'fr' });
-  if (runId !== state.oralRunId) return null;
-  state.whisper = { active: false, pct: 100, label: 'Analyse terminée.', model };
-  updateWhisperProgressUI();
-  refreshWhisperCacheBadge();
-  return result;
-}
-
-function finishOralScore(result) {
-  const { item } = state.current;
-  const wPass = gradeWritten(state.writtenText, item.l2).pass;
-  const verdict = judgeOral(result.words, passThreshold(), oralFloor());
-  const words = result.words.map((w) => ({ word: w.word, confidence: w.confidence }));
-  finishQuestion('read_speak', wPass && verdict.pass, [
-    { key: 'written', label: 'Traduction française', expected: item.l2, user: state.writtenText, pass: wPass, exact: true },
-    {
-      key: 'oral', label: 'Confirmation orale', expected: item.l2, user: null,
-      words, score: verdict.score, min: verdict.min, pass: verdict.pass,
-      engine: 'whisper', model: result.model,
-    },
-  ]);
-}
-
-/** Fallback only: browser SpeechRecognition (best of up to 5 alternatives) when Whisper cannot load. */
-async function startBrowserFallback() {
-  if (isQuiet() || state.busy || !browserSTTSupported()) return;
-  if (!state.current || state.current.task !== 'read_speak' || state.phase !== 'oral') return;
   try { tts.stop(); } catch { /* do not record the TTS playback into the mic */ }
-  const item = state.current.item;
   const runId = ++state.oralRunId;
   state.busy = true;
   state.oralError = null;
   state.oralInterim = '';
   state.listening = true;
-  state.listenEngine = 'browser';
   renderOralPanelState();
+
   try {
     const rec = await listenBrowser({
       lang: 'fr-FR',
@@ -700,33 +584,37 @@ async function startBrowserFallback() {
     if (runId !== state.oralRunId) return;
     state.busy = false;
     state.listening = false;
-    state.listenEngine = null;
-    const alts = (rec.alternatives && rec.alternatives.length ? rec.alternatives : [{ transcript: rec.text, confidence: null }])
-      .filter((a) => a.transcript && a.transcript.trim());
-    if (!alts.length) {
-      state.oralError = 'Aucune parole détectée. Réessaie en parlant plus fort.';
-      render();
-      return;
-    }
-    const th = passThreshold();
-    let best = null;
-    for (const a of alts) {
-      const g = gradeAnswer(a.transcript, item.l2, th);
-      if (!best || g.similarity > best.sim) best = { transcript: a.transcript.trim(), sim: g.similarity, pass: g.verdict === 'pass' };
-    }
-    const wPass = gradeWritten(state.writtenText, item.l2).pass;
-    finishQuestion('read_speak', wPass && best.pass, [
-      { key: 'written', label: 'Traduction française', expected: item.l2, user: state.writtenText, pass: wPass, exact: true },
-      { key: 'oral', label: 'Confirmation orale', expected: item.l2, user: best.transcript, sim: best.sim, pass: best.pass, engine: 'browser' },
-    ]);
+    finishBrowserOral(rec);
   } catch (err) {
     if (runId !== state.oralRunId) return;
     state.busy = false;
     state.listening = false;
-    state.listenEngine = null;
     state.oralError = oralErrorMessage(err);
     render();
   }
+}
+
+/** Browser SpeechRecognition result: best of up to 5 alternatives, transcript similarity >= threshold. */
+function finishBrowserOral(rec) {
+  const { item } = state.current;
+  const alts = (rec.alternatives && rec.alternatives.length ? rec.alternatives : [{ transcript: rec.text, confidence: null }])
+    .filter((a) => a.transcript && a.transcript.trim());
+  if (!alts.length) {
+    state.oralError = L('stt.err.noSpeech');
+    render();
+    return;
+  }
+  const th = passThreshold();
+  let best = null;
+  for (const a of alts) {
+    const g = gradeAnswer(a.transcript, item.l2, th);
+    if (!best || g.similarity > best.sim) best = { transcript: a.transcript.trim(), sim: g.similarity, pass: g.verdict === 'pass' };
+  }
+  const wPass = gradeWritten(state.writtenText, item.l2).pass;
+  finishQuestion('read_speak', wPass && best.pass, [
+    { key: 'written', labelKey: 'stage.writtenFr', expected: item.l2, user: state.writtenText, pass: wPass, exact: true },
+    { key: 'oral', labelKey: 'stage.oral', expected: item.l2, user: best.transcript, sim: best.sim, pass: best.pass, engine: 'browser' },
+  ]);
 }
 
 // Partial DOM updates while listening (avoids re-rendering the whole card)
@@ -756,40 +644,28 @@ function renderOralPanelState() {
 }
 
 function oralPanelHTML() {
-  const engine = state.listenEngine;
+  const supported = browserSTTSupported();
   let statusText, statusCls = '';
-  if (state.busy && engine === 'browser') statusText = '🎙️ Le navigateur écoute… parle maintenant (fin automatique après 10 s).';
-  else if (state.busy && engine === 'recorder') statusText = '🔴 Enregistrement en cours… parle maintenant.';
-  else if (state.busy) statusText = state.whisper.active ? `Whisper : ${state.whisper.label || 'traitement…'}` : 'Traitement en cours…';
+  if (!supported) statusText = sttUnavailableAdvice();
+  else if (state.busy) statusText = L('oral.status.listening');
   else if (state.oralError) { statusText = state.oralError; statusCls = 'error'; }
-  else statusText = `Prêt · Whisper ${shortModel(state.settings.whisperModel)} note la probabilité de chaque mot attendu (moyenne ≥ ${thresholdPctLabel()}, chaque mot ≥ ${floorPctLabel()}).`;
-
-  const canStop = state.busy && engine === 'recorder';
-  const micLabel = state.busy
-    ? (canStop ? '⏹ Arrêter l’enregistrement' : '⏳ Écoute en cours…')
-    : '🎙️ Parler';
-  const micDisabled = state.busy && !canStop;
+  else statusText = L('oral.status.ready', { threshold: thresholdPctLabel() });
 
   return `
     <div class="oral-panel" id="oralPanelSlotInner">
-      <h3>🎤 Étape 2 · Confirme à l’oral</h3>
-      <p class="sub">Lis la phrase française à voix haute. Whisper compare l’enregistrement à la phrase attendue et donne une probabilité à chaque mot (accents et ponctuation ignorés). La question est juste si la moyenne des mots atteint ${thresholdPctLabel()} et si aucun mot n’est sous ${floorPctLabel()}.</p>
+      <h3>${esc(L('oral.h3'))}</h3>
+      <p class="sub">${esc(L('oral.sub', { threshold: thresholdPctLabel() }))}</p>
       <div class="mic-row">
-        <button class="btn btn-record ${state.busy ? 'recording' : ''}" id="btnMic" type="button" ${micDisabled ? 'disabled' : ''}>
-          <span class="rec-dot" aria-hidden="true"></span>${micLabel}
-        </button>
+        ${supported
+          ? `<button class="btn btn-record ${state.busy ? 'recording' : ''}" id="btnMic" type="button" ${state.busy ? 'disabled' : ''}>
+               <span class="rec-dot" aria-hidden="true"></span>${esc(state.busy ? L('oral.micBusy') : L('oral.mic'))}
+             </button>`
+          : ''}
         <span class="stt-status ${statusCls}" id="sttStatus">${esc(statusText)}</span>
       </div>
       <div class="stt-interim" id="sttInterim" aria-live="polite">${esc(state.busy ? state.oralInterim : '')}</div>
-      <div class="oral-progress" id="oralProgress" ${state.whisper.active ? '' : 'hidden'}>
-        <div class="bar"><div class="bar-fill" id="oralProgressFill" style="width:${state.whisper.active ? state.whisper.pct : 0}%"></div></div>
-        <div class="info small" id="oralProgressLabel">${esc(state.whisper.active ? state.whisper.label : '')}</div>
-      </div>
       <div class="fallback-actions">
-        <button class="btn btn-small btn-ghost" id="btnSkipOral" type="button" ${state.busy ? 'disabled' : ''}>Passer l’oral (question comptée fausse)</button>
-        ${state.browserFallback && !state.busy && browserSTTSupported()
-          ? '<button class="btn btn-small" id="btnBrowserFallback" type="button">Utiliser la reconnaissance du navigateur (secours)</button>'
-          : ''}
+        <button class="btn btn-small btn-ghost" id="btnSkipOral" type="button" ${state.busy ? 'disabled' : ''}>${esc(L('btn.skipOral'))}</button>
       </div>
     </div>`;
 }
@@ -799,91 +675,10 @@ function bindOralPanel() {
   if (mic) mic.addEventListener('click', onMicClick);
   const skip = $('#btnSkipOral');
   if (skip) skip.addEventListener('click', skipQuestion);
-  const fb = $('#btnBrowserFallback');
-  if (fb) fb.addEventListener('click', startBrowserFallback);
 }
 
 function onMicClick() {
-  if (!state.busy) { startOral(); return; }
-  if (state.listenEngine === 'recorder' && state.recorder) {
-    try { state.recorder.stop(); } catch { /* ignore */ }
-    setSttStatus('Arrêt de l’enregistrement…');
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Whisper status events
-// ---------------------------------------------------------------------------
-function handleWhisperEvent(ev) {
-  if (!ev || !ev.type) return;
-  if (ev.type === 'progress') {
-    let p = Number(ev.progress);
-    if (!Number.isFinite(p)) p = 0;
-    p = Math.max(0, Math.min(100, p));
-    const file = ev.file || ev.name || '';
-    const label = `${ev.status === 'done' ? '✓' : 'Téléchargement'} ${file ? file.split('/').pop() : 'modèle'} — ${Math.round(p)} %`;
-    state.whisper = { active: true, pct: Math.round(p), label, model: ev.model };
-    updateWhisperProgressUI();
-  } else if (ev.type === 'status') {
-    if (ev.status === 'loading') {
-      state.whisper = { active: true, pct: 0, label: 'Chargement du modèle Whisper…', model: ev.model };
-    } else if (ev.status === 'fallback-wasm') {
-      state.whisper = { active: true, pct: state.whisper.pct || 0, label: 'WebGPU indisponible — bascule sur WASM (q8)…', model: ev.model };
-    } else if (ev.status === 'ready') {
-      state.whisper = { active: false, pct: 100, label: `Whisper prêt (${ev.device || 'wasm'}).`, model: ev.model };
-      setTimeout(refreshWhisperCacheBadge, 400);
-    } else if (ev.status === 'transcribing') {
-      state.whisper = { active: true, pct: 100, label: 'Transcription en cours…', model: ev.model };
-    }
-    updateWhisperProgressUI();
-  } else if (ev.type === 'error') {
-    state.whisper = { active: false, pct: 0, label: '', model: null };
-    updateWhisperProgressUI();
-  }
-}
-
-function updateWhisperProgressUI() {
-  const w = state.whisper;
-  // Settings panel
-  if (el.whisperProgress) el.whisperProgress.hidden = !w.active && !w.label;
-  if (el.whisperProgressFill) el.whisperProgressFill.style.width = `${w.pct}%`;
-  if (el.whisperProgressLabel) el.whisperProgressLabel.textContent = w.label || '';
-  // Oral panel
-  const oral = $('#oralProgress');
-  if (oral) oral.hidden = !w.active && !state.busy;
-  const oralFill = $('#oralProgressFill');
-  if (oralFill) oralFill.style.width = `${w.pct}%`;
-  const oralLabel = $('#oralProgressLabel');
-  if (oralLabel) oralLabel.textContent = w.label || '';
-  const stt = $('#sttStatus');
-  if (stt && state.busy && w.active && state.listenEngine !== 'browser') stt.textContent = w.label || stt.textContent;
-}
-
-async function refreshWhisperCacheBadge() {
-  const st = await whisperCacheStatus();
-  const node = el.whisperCacheBadge;
-  if (!node) return;
-  node.dataset.state = st;
-  node.textContent = st === 'cached' ? 'Modèle en cache ✓' : st === 'empty' ? 'Pas encore en cache' : 'Cache navigateur';
-}
-
-async function preloadWhisper() {
-  if (isQuiet()) { toast('Mode silencieux actif : désactive-le pour précharger Whisper.'); return; }
-  const model = state.settings.whisperModel;
-  el.btnPreloadWhisper.disabled = true;
-  state.whisper = { active: true, pct: 0, label: 'Initialisation de Whisper…', model };
-  updateWhisperProgressUI();
-  try {
-    await whisper.preload(model);
-    toast('Whisper est prêt et mis en cache par le navigateur.');
-    refreshWhisperCacheBadge();
-  } catch (err) {
-    state.whisper = { active: false, pct: 0, label: `Échec : ${err.message || err}`, model };
-    updateWhisperProgressUI();
-    toast(`Impossible de charger Whisper : ${err.message || err}`, 5000);
-  } finally {
-    el.btnPreloadWhisper.disabled = false;
-  }
+  if (!state.busy) startOral();
 }
 
 // ---------------------------------------------------------------------------
@@ -894,15 +689,15 @@ function render() {
   if (!root) return;
 
   if (state.phase === 'loading') {
-    root.innerHTML = `<div class="loading-card"><div>Chargement des phrases…</div></div>`;
+    root.innerHTML = `<div class="loading-card"><div>${esc(L('loading.card'))}</div></div>`;
     return;
   }
   if (state.phase === 'error') {
     root.innerHTML = `<div class="loading-card">
-      <div><strong>Impossible de charger <code>data/sentences.json</code>.</strong></div>
+      <div><strong>${L('error.title')}</strong></div>
       <div class="info">${esc(state.loadError || '')}</div>
-      <div class="info">Sers le dossier avec un serveur HTTP (ex. <code>python3 -m http.server</code>) puis recharge la page.</div>
-      <button class="btn" id="btnReload" type="button">Réessayer</button>
+      <div class="info">${L('error.server')}</div>
+      <button class="btn" id="btnReload" type="button">${esc(L('btn.retry'))}</button>
     </div>`;
     $('#btnReload')?.addEventListener('click', () => location.reload());
     return;
@@ -912,18 +707,11 @@ function render() {
   const { item, task } = state.current;
   const isListen = task === 'listen_translate';
   let chip;
-  if (isListen) {
-    chip = isQuiet()
-      ? '📖 Lis le français → traduis en anglais (mode silencieux)'
-      : '🎧 Étape 1/2 · Dictée française → puis traduction anglaise';
-  } else {
-    chip = isQuiet()
-      ? '✍️ Traduis en français (mode silencieux)'
-      : '✍️ Étape 1/2 · Traduction française → puis confirmation orale';
-  }
+  if (isListen) chip = isQuiet() ? L('chip.listen.quiet') : L('chip.listen.normal');
+  else chip = isQuiet() ? L('chip.read.quiet') : L('chip.read.normal');
   const top = `
     <div class="card-top">
-      <span class="task-chip ${isListen ? '' : 'read'}">${chip}</span>
+      <span class="task-chip ${isListen ? '' : 'read'}">${esc(chip)}</span>
       <div class="score-pair">
         ${badgeHTML(item.id, 'listen_translate', { current: task === 'listen_translate' })}
         ${badgeHTML(item.id, 'read_speak', { current: task === 'read_speak' })}
@@ -953,106 +741,107 @@ function render() {
 function answerListenHTML(item) {
   if (isQuiet()) {
     return `
-      <p class="prompt">Lis la phrase française, puis traduis-la en anglais.
-        <small>Mode silencieux : sans audio ni micro.</small>
+      <p class="prompt">${esc(L('prompt.listen.quiet'))}
+        <small>${esc(L('small.quiet'))}</small>
       </p>
       <div class="source-sentence" lang="fr">${esc(item.l2)}</div>
       <form class="answer-form" id="answerForm" autocomplete="off" novalidate>
-        <label class="answer-label" for="answerInput">Ta traduction en anglais</label>
+        <label class="answer-label" for="answerInput">${esc(L('label.enTranslation'))}</label>
         <input class="answer-input" id="answerInput" name="answer" type="text"
           inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"
-          lang="en" placeholder="Écris la traduction anglaise…">
+          lang="en" placeholder="${esc(L('placeholder.enTranslation'))}">
         <div class="answer-actions">
-          <button class="btn" type="submit" id="btnCheck">Vérifier</button>
-          <button class="btn btn-ghost" type="button" id="btnSkip">Passer</button>
+          <button class="btn" type="submit" id="btnCheck">${esc(L('btn.check'))}</button>
+          <button class="btn btn-ghost" type="button" id="btnSkip">${esc(L('btn.skip'))}</button>
         </div>
       </form>`;
   }
   return `
-    <p class="prompt">Étape 1 · Écoute la phrase et écris-la en français.
-      <small>La traduction anglaise est l’étape 2 ; les deux étapes sont corrigées ensemble à la fin.</small>
+    <p class="prompt">${esc(L('prompt.listen.stage1'))}
+      <small>${esc(L('small.listen.stage1'))}</small>
     </p>
     <div class="audio-row">
-      <button class="btn btn-big" id="btnPlay" type="button">▶ Écouter</button>
+      <button class="btn btn-big" id="btnPlay" type="button">${esc(L('btn.listen'))}</button>
       <button class="slow-toggle" id="btnSlow" type="button" aria-pressed="${state.settings.slow}">
         <input type="checkbox" ${state.settings.slow ? 'checked' : ''} tabindex="-1" aria-hidden="true"> 🐢 0,75×
       </button>
-      <span class="audio-status" id="audioStatus">Prêt</span>
+      <span class="audio-status" id="audioStatus">${esc(L('audio.ready'))}</span>
     </div>
     <div id="ttsWarning" class="voice-warning" role="alert" hidden></div>
     <form class="answer-form" id="answerForm" autocomplete="off" novalidate>
-      <label class="answer-label" for="answerInput">Étape 1 · Ta dictée en français</label>
+      <label class="answer-label" for="answerInput">${esc(L('label.dictation'))}</label>
       <input class="answer-input" id="answerInput" name="answer" type="text"
         inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"
-        lang="fr" placeholder="Écris la phrase entendue en français…">
+        lang="fr" placeholder="${esc(L('placeholder.dictation'))}">
       <div class="answer-actions">
-        <button class="btn" type="submit" id="btnCheck">Continuer → traduction</button>
-        <button class="btn btn-ghost" type="button" id="btnSkip">Passer</button>
+        <button class="btn" type="submit" id="btnCheck">${esc(L('btn.continueToTranslation'))}</button>
+        <button class="btn btn-ghost" type="button" id="btnSkip">${esc(L('btn.skip'))}</button>
       </div>
     </form>`;
 }
 
 function answerQ1TranslateHTML() {
-  const item = state.current.item;
   return `
-    <p class="prompt">Étape 2 · Écris la traduction anglaise de la phrase entendue.
-      <small>La dictée et la traduction sont corrigées ensemble à la fin. Seuil : ${thresholdPctLabel()}, accents non pénalisés.</small>
+    <p class="prompt">${esc(L('prompt.q1.stage2'))}
+      <small>${esc(L('small.q1.stage2'))}</small>
     </p>
     <form class="answer-form" id="answerForm" autocomplete="off" novalidate>
-      <label class="answer-label" for="answerInput">Étape 2 · Ta traduction en anglais</label>
+      <label class="answer-label" for="answerInput">${esc(L('label.q1.stage2'))}</label>
       <input class="answer-input" id="answerInput" name="answer" type="text"
         inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"
-        lang="en" placeholder="Écris la traduction anglaise…">
+        lang="en" placeholder="${esc(L('placeholder.enTranslation'))}">
       <div class="answer-actions">
-        <button class="btn" type="submit" id="btnCheck">Vérifier les deux étapes</button>
-        <button class="btn btn-ghost" type="button" id="btnSkip">Passer</button>
-        <button class="btn btn-small btn-ghost" type="button" id="btnReplayStage">🔊 Réécouter</button>
+        <button class="btn" type="submit" id="btnCheck">${esc(L('btn.checkBoth'))}</button>
+        <button class="btn btn-ghost" type="button" id="btnSkip">${esc(L('btn.skip'))}</button>
+        <button class="btn btn-small btn-ghost" type="button" id="btnReplayStage">${esc(L('btn.replay'))}</button>
       </div>
     </form>`;
 }
 
+function readHintHTML(item) {
+  if (!state.hintShown) return '';
+  return `<span class="hint-text">${L('hint.startsWith', { word: `<strong>${esc(firstWord(item.l2))}</strong>` })}</span>`;
+}
+
 function answerReadHTML(item) {
-  const hint = state.hintShown
-    ? `<span class="hint-text">La phrase commence par <strong>${esc(firstWord(item.l2))}</strong>…</span>`
-    : '';
   if (isQuiet()) {
     return `
-      <p class="prompt">Traduis cette phrase en français.
-        <small>Mode silencieux : sans audio ni micro.</small>
+      <p class="prompt">${esc(L('prompt.read.quiet'))}
+        <small>${esc(L('small.quiet'))}</small>
       </p>
       <div class="source-sentence source-en" lang="en">${esc(item.l1)}</div>
       <div class="hint-row">
-        <button class="btn btn-small btn-ghost" id="btnHint" type="button">💡 Indice : premier mot</button>
-        ${hint}
+        <button class="btn btn-small btn-ghost" id="btnHint" type="button">${esc(L('btn.hint'))}</button>
+        ${readHintHTML(item)}
       </div>
       <form class="answer-form" id="answerForm" autocomplete="off" novalidate>
-        <label class="answer-label" for="answerInput">Ta traduction en français</label>
+        <label class="answer-label" for="answerInput">${esc(L('label.frTranslation'))}</label>
         <input class="answer-input" id="answerInput" name="answer" type="text"
           inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"
-          lang="fr" placeholder="Écris la traduction en français…">
+          lang="fr" placeholder="${esc(L('placeholder.frTranslation'))}">
         <div class="answer-actions">
-          <button class="btn" type="submit" id="btnCheck">Vérifier</button>
-          <button class="btn btn-ghost" type="button" id="btnSkip">Passer</button>
+          <button class="btn" type="submit" id="btnCheck">${esc(L('btn.check'))}</button>
+          <button class="btn btn-ghost" type="button" id="btnSkip">${esc(L('btn.skip'))}</button>
         </div>
       </form>`;
   }
   return `
-    <p class="prompt">Étape 1 · Traduis cette phrase en français, puis confirme à l’oral.
-      <small>Écris d’abord la traduction ; la confirmation orale est l’étape 2. Les deux étapes sont corrigées ensemble à la fin.</small>
+    <p class="prompt">${esc(L('prompt.read.stage1'))}
+      <small>${esc(L('small.read.stage1'))}</small>
     </p>
     <div class="source-sentence source-en" lang="en">${esc(item.l1)}</div>
     <div class="hint-row">
-      <button class="btn btn-small btn-ghost" id="btnHint" type="button">💡 Indice : premier mot</button>
-      ${hint}
+      <button class="btn btn-small btn-ghost" id="btnHint" type="button">${esc(L('btn.hint'))}</button>
+      ${readHintHTML(item)}
     </div>
     <form class="answer-form" id="answerForm" autocomplete="off" novalidate>
-      <label class="answer-label" for="answerInput">Étape 1 · Ta traduction en français</label>
+      <label class="answer-label" for="answerInput">${esc(L('label.q2.stage1'))}</label>
       <input class="answer-input" id="answerInput" name="answer" type="text"
         inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"
-        lang="fr" placeholder="Écris la traduction en français…">
+        lang="fr" placeholder="${esc(L('placeholder.frTranslation'))}">
       <div class="answer-actions">
-        <button class="btn" type="submit" id="btnCheck">Continuer → oral</button>
-        <button class="btn btn-ghost" type="button" id="btnSkip">Passer</button>
+        <button class="btn" type="submit" id="btnCheck">${esc(L('btn.continueToOral'))}</button>
+        <button class="btn btn-ghost" type="button" id="btnSkip">${esc(L('btn.skip'))}</button>
       </div>
     </form>`;
 }
@@ -1068,45 +857,47 @@ function syncIdleOralAudioStatus() {
   if (state.phase !== 'oral') return;
   const node = $('#oralAudioStatus');
   if (!node) return;
-  if (!tts.supported) { node.textContent = 'Synthèse vocale non prise en charge'; node.className = 'audio-status warn'; return; }
+  if (!tts.supported) { node.textContent = L('audio.unsupportedShort'); node.className = 'audio-status warn'; return; }
   const st = tts.status();
-  if (!st.voice) { node.textContent = '⚠️ Pas de voix française détectée'; node.className = 'audio-status warn'; }
-  else { node.textContent = `Voix : ${st.voice} (${st.lang})`; node.className = 'audio-status'; }
+  if (!st.voice) { node.textContent = L('audio.noFrenchShort'); node.className = 'audio-status warn'; }
+  else { node.textContent = L('oralAudio.voice', { voice: st.voice, lang: st.lang }); node.className = 'audio-status'; }
 }
 
 function playOralAudio() {
   if (isQuiet()) return;
   if (!state.current || state.phase !== 'oral') return;
-  if (!tts.supported) { setOralAudioStatus('Synthèse vocale non prise en charge', 'warn'); return; }
+  if (!tts.supported) { setOralAudioStatus(L('audio.unsupportedShort'), 'warn'); return; }
   tts.refresh();
   const rate = state.settings.slow ? 0.75 : 1;
   const st = tts.status();
-  if (!st.voice) setOralAudioStatus('⚠️ Lecture sans voix française (voix par défaut, souvent anglaise)…', 'warn');
-  else setOralAudioStatus(`${rate < 1 ? 'Lecture lente (0,75×)' : 'Lecture'}… · ${st.voice} (${st.lang})`, 'playing');
+  if (!st.voice) setOralAudioStatus(L('audio.defaultNoFrench'), 'warn');
+  else setOralAudioStatus(rate < 1
+    ? L('audio.playingSlowVoice', { voice: st.voice, lang: st.lang })
+    : L('audio.playingVoice', { voice: st.voice, lang: st.lang }), 'playing');
   tts.speak(state.current.item.l2, {
     rate,
     onEnd: (res) => {
       if (state.phase !== 'oral') return;
       if (!res.ok) setOralAudioStatus(ttsErrorText(res.error), 'warn');
-      else if (!res.french) setOralAudioStatus('⚠️ Phrase lue SANS voix française (voix par défaut, probablement anglaise)', 'warn');
-      else setOralAudioStatus(`Voix : ${res.voice || 'française'} (${res.lang || 'fr'})`, '');
+      else if (!res.french) setOralAudioStatus(L('audio.noFrenchUsed', { used: L('audio.defaultVoice') }), 'warn');
+      else setOralAudioStatus(L('oralAudio.voice', { voice: res.voice || L('audio.frenchWord'), lang: res.lang || 'fr' }), '');
     },
   });
 }
 
 function oralPhaseHTML(item) {
   return `
-    <p class="prompt">Étape 2 · Confirme la phrase française à l’oral.
-      <small>La traduction écrite et la confirmation orale sont corrigées ensemble à la fin. Moyenne ≥ ${thresholdPctLabel()} · chaque mot ≥ ${floorPctLabel()}.</small>
+    <p class="prompt">${esc(L('prompt.oral'))}
+      <small>${esc(L('small.oral', { threshold: thresholdPctLabel() }))}</small>
     </p>
     <div class="source-sentence source-en" lang="en">${esc(item.l1)}</div>
-    <div class="mini-written"><span class="lbl">Ta traduction</span> <span lang="fr">${esc(state.writtenText)}</span></div>
+    <div class="mini-written"><span class="lbl">${esc(L('mini.written'))}</span> <span lang="fr">${esc(state.writtenText)}</span></div>
     <div class="audio-row">
-      <button class="btn" id="btnPlayOral" type="button">🔊 Écouter la phrase en français</button>
+      <button class="btn" id="btnPlayOral" type="button">${esc(L('btn.playOralFrench'))}</button>
       <button class="slow-toggle" id="btnSlowOral" type="button" aria-pressed="${state.settings.slow}">
         <input type="checkbox" ${state.settings.slow ? 'checked' : ''} tabindex="-1" aria-hidden="true"> 🐢 0,75×
       </button>
-      <span class="audio-status" id="oralAudioStatus">Voix…</span>
+      <span class="audio-status" id="oralAudioStatus">${esc(L('oralAudio.initial'))}</span>
     </div>
     <div id="oralPanelSlot">${oralPanelHTML()}</div>`;
 }
@@ -1115,53 +906,49 @@ function stageBlockHTML(st, idx) {
   const icon = st.skipped ? '⏭️' : (st.pass ? '✓' : '✗');
   const cls = st.skipped ? 'skip' : (st.pass ? 'pass' : 'fail');
   const isExact = st.exact === true;
-  const th = passThreshold(), fl = oralFloor();
   let pill;
-  if (st.skipped) pill = '<span class="pct-pill">passé</span>';
-  else if (isExact) pill = `<span class="pct-pill">${st.pass ? 'exact' : 'faux'}</span>`;
-  else if (Array.isArray(st.words)) pill = `<span class="pct-pill">moyenne ${pct(st.score ?? 0)}</span>`;
+  if (st.skipped) pill = `<span class="pct-pill">${esc(L('pill.passed'))}</span>`;
+  else if (isExact) pill = `<span class="pct-pill">${esc(st.pass ? L('pill.exact') : L('pill.false'))}</span>`;
   else pill = `<span class="pct-pill">${pct(st.sim ?? 0)}</span>`;
 
   const lang = st.key === 'translation' ? 'en' : 'fr';
+  const skippedText = `<em>${esc(L('skipped.placeholder'))}</em>`;
   let body = '';
-  if (Array.isArray(st.words)) {
-    const chips = st.words.map((w) => {
-      const c = w.confidence;
-      const band = c >= th ? 'ok' : (c >= fl ? 'mid' : 'bad');
-      return `<span class="word-chip ${band}" title="Probabilité que ce mot attendu ait été prononcé correctement"><span class="w">${esc(w.word)}</span><b>${Math.round(c * 100)} %</b></span>`;
-    }).join('');
-    body = `
-      <div class="compare-row"><span class="lbl">Attendu</span><span class="val expected" lang="fr">${esc(st.expected)}</span></div>
-      <div class="word-chips">${chips}</div>
-      <div class="oral-summary">Moyenne <strong>${pct(st.score ?? 0)}</strong> (seuil ${pct(th)}) · minimum <strong>${pct(st.min ?? 0)}</strong> (plancher ${pct(fl)}) <span class="engine-tag">${esc(engineLabel(st.engine))}${st.model ? ' · ' + esc(shortModel(st.model)) : ''}</span></div>`;
-  } else if (isExact) {
+  if (isExact) {
     const showUser = !st.skipped && st.user != null;
     let expectedHTML = esc(st.expected);
-    let userHTML = st.skipped ? '<em>— passé —</em>' : esc(clip(st.user ?? '', 260));
+    let userHTML = st.skipped ? skippedText : esc(clip(st.user ?? '', 260));
     let note = '';
     if (showUser && !st.pass) {
       const d = writtenDiff(st.user, st.expected);
       expectedHTML = d.expectedHtml;
       userHTML = d.userHtml;
-      note = 'Les mots surlignés diffèrent de la réponse attendue (accents, casse et ponctuation ignorés).';
+      note = L('note.wordsDiffer');
     } else if (showUser) {
       note = accentNoteFor(st.user, st.expected);
     }
     body = `
-      <div class="compare-row"><span class="lbl">Attendu</span><span class="val expected" lang="${lang}">${expectedHTML}${note ? `<span class="accent-note">${esc(note)}</span>` : ''}</span></div>
-      <div class="compare-row"><span class="lbl">Ta réponse</span><span class="val">${userHTML}</span></div>`;
+      <div class="compare-row"><span class="lbl">${esc(L('compare.expected'))}</span><span class="val expected" lang="${lang}">${expectedHTML}${note ? `<span class="accent-note">${esc(note)}</span>` : ''}</span></div>
+      <div class="compare-row"><span class="lbl">${esc(L('compare.yourAnswer'))}</span><span class="val">${userHTML}</span></div>`;
   } else {
-    const note = st.user != null ? accentNoteFor(st.user, st.expected) : '';
-    const userVal = st.skipped ? '<em>— passé —</em>' : esc(clip(st.user ?? '', 220));
+    let note = st.user != null ? accentNoteFor(st.user, st.expected) : '';
+    let expectedHTML = esc(st.expected);
+    let userVal = st.skipped ? skippedText : esc(clip(st.user ?? '', 220));
+    if (!st.skipped && st.user != null && st.key === 'oral' && !st.pass) {
+      const d = writtenDiff(st.user, st.expected);
+      expectedHTML = d.expectedHtml;
+      userVal = d.userHtml;
+      note = L('note.oralDiff', { sim: pct(st.sim ?? 0), threshold: pct(passThreshold()) });
+    }
     const engine = st.engine ? ` <span class="engine-tag">${esc(engineLabel(st.engine))}</span>` : '';
     body = `
-      <div class="compare-row"><span class="lbl">Attendu</span><span class="val expected" lang="${lang}">${esc(st.expected)}${note ? `<span class="accent-note">${esc(note)}</span>` : ''}</span></div>
-      <div class="compare-row"><span class="lbl">Entendu</span><span class="val">${userVal}${engine}</span></div>`;
+      <div class="compare-row"><span class="lbl">${esc(L('compare.expected'))}</span><span class="val expected" lang="${lang}">${expectedHTML}${note ? `<span class="accent-note">${esc(note)}</span>` : ''}</span></div>
+      <div class="compare-row"><span class="lbl">${esc(L('compare.heard'))}</span><span class="val">${userVal}${engine}</span></div>`;
   }
 
   return `
     <div class="stage-block ${cls}">
-      <h4><span class="stage-icon" aria-hidden="true">${icon}</span> ${idx + 1}. ${esc(st.label)} ${pill}</h4>
+      <h4><span class="stage-icon" aria-hidden="true">${icon}</span> ${idx + 1}. ${esc(L(st.labelKey) || st.label || '')} ${pill}</h4>
       <div class="answer-compare">${body}</div>
     </div>`;
 }
@@ -1171,20 +958,20 @@ function resultHTML(item) {
   if (!r) return '';
   const sc = state.lastScoreChange;
   const scoreLine = sc
-    ? `Score ${taskLabel(sc.task)} : ${sc.before}/10 → ${sc.after}/10 (${sc.delta >= 0 ? '+' : ''}${sc.delta})`
+    ? L('score.line', { task: taskLabel(sc.task), before: sc.before, after: sc.after, delta: `${sc.delta >= 0 ? '+' : ''}${sc.delta}` })
     : '';
 
   const twoStages = r.stages.length > 1;
   let title;
-  if (r.overridden) title = '✅ Compté juste manuellement';
-  else if (r.pass) title = twoStages ? '✅ Juste ! Les deux étapes sont justes.' : '✅ Juste !';
-  else title = r.skipped ? '❌ Faux — question passée' : '❌ Faux';
+  if (r.overridden) title = L('result.overridden');
+  else if (r.pass) title = twoStages ? L('result.justTwo') : L('result.justOne');
+  else title = r.skipped ? L('result.wrongSkipped') : L('result.wrong');
   const subtitle = r.overridden
-    ? '<p class="result-rule">Tu as compté cette question juste : le dernier essai enregistré est passé de faux à juste.</p>'
+    ? `<p class="result-rule">${esc(L('result.overriddenRule'))}</p>`
     : (twoStages
-      ? (r.pass ? '' : '<p class="result-rule">Il faut que les deux étapes soient justes pour que la question compte.</p>')
+      ? (r.pass ? '' : `<p class="result-rule">${esc(L('result.twoStagesRule'))}</p>`)
       : '');
-  const quietNote = r.quiet ? '<p class="result-rule">Mode silencieux : seule la traduction est évaluée.</p>' : '';
+  const quietNote = r.quiet ? `<p class="result-rule">${esc(L('result.quietRule'))}</p>` : '';
   const source = r.task === 'listen_translate' && r.quiet
     ? `<div class="source-sentence" lang="fr">${esc(item.l2)}</div>`
     : '';
@@ -1192,15 +979,15 @@ function resultHTML(item) {
 
   return `
     <div class="feedback ${r.pass ? 'pass' : 'fail'}">
-      <h3>${title}</h3>
+      <h3>${esc(title)}</h3>
       ${subtitle}
       ${quietNote}
       ${source}
       <div class="stage-list">${stages}</div>
       <div class="feedback-actions">
-        <button class="btn btn-big" id="btnContinue" type="button">Continuer →</button>
-        ${!r.pass && !r.overridden ? '<button class="btn btn-good" id="btnMarkCorrect" type="button">✅ Compter juste</button>' : ''}
-        ${r.task === 'listen_translate' && !r.quiet ? '<button class="btn btn-ghost" id="btnReplay" type="button">🔊 Réécouter</button>' : ''}
+        <button class="btn btn-big" id="btnContinue" type="button">${esc(L('btn.continue'))}</button>
+        ${!r.pass && !r.overridden ? `<button class="btn btn-good" id="btnMarkCorrect" type="button">${esc(L('btn.markCorrect'))}</button>` : ''}
+        ${r.task === 'listen_translate' && !r.quiet ? `<button class="btn btn-ghost" id="btnReplay" type="button">${esc(L('btn.replay'))}</button>` : ''}
         <div class="score-change" id="scoreChange">${esc(scoreLine)}</div>
       </div>
     </div>`;
@@ -1272,12 +1059,12 @@ function renderProgress() {
   const combos = sum.maxScore / scoring.WINDOW;
   const taskMax = state.items.length * scoring.WINDOW;
   el.progressSummary.innerHTML = `
-    <div class="summary-card"><div class="k">Maîtrise globale</div><div class="v">${Math.round(sum.mastery * 100)} %</div><div class="s">${sum.totalScore} / ${sum.maxScore} points</div></div>
-    <div class="summary-card"><div class="k">Combos maîtrisés</div><div class="v">${sum.mastered} / ${combos}</div><div class="s">10/10 sur 10 essais</div></div>
-    <div class="summary-card"><div class="k">En cours</div><div class="v">${sum.learning}</div><div class="s">score entre 1 et 9</div></div>
-    <div class="summary-card"><div class="k">Intacts</div><div class="v">${sum.untouched}</div><div class="s">jamais réussis (score 0)</div></div>
-    <div class="summary-card"><div class="k">${esc(listenTaskLabel())}</div><div class="v">${sum.perTask.listen_translate} / ${taskMax}</div><div class="s">total des scores question 1</div></div>
-    <div class="summary-card"><div class="k">${esc(readTaskLabel())}</div><div class="v">${sum.perTask.read_speak} / ${taskMax}</div><div class="s">total des scores question 2</div></div>`;
+    <div class="summary-card"><div class="k">${esc(L('summary.mastery'))}</div><div class="v">${Math.round(sum.mastery * 100)} %</div><div class="s">${esc(L('summary.points', { a: sum.totalScore, b: sum.maxScore }))}</div></div>
+    <div class="summary-card"><div class="k">${esc(L('summary.mastered'))}</div><div class="v">${sum.mastered} / ${combos}</div><div class="s">${esc(L('summary.attempts'))}</div></div>
+    <div class="summary-card"><div class="k">${esc(L('summary.learning'))}</div><div class="v">${sum.learning}</div><div class="s">${esc(L('summary.learningSub'))}</div></div>
+    <div class="summary-card"><div class="k">${esc(L('summary.untouched'))}</div><div class="v">${sum.untouched}</div><div class="s">${esc(L('summary.untouchedSub'))}</div></div>
+    <div class="summary-card"><div class="k">${esc(listenTaskLabel())}</div><div class="v">${sum.perTask.listen_translate} / ${taskMax}</div><div class="s">${esc(L('summary.task1Sub'))}</div></div>
+    <div class="summary-card"><div class="k">${esc(readTaskLabel())}</div><div class="v">${sum.perTask.read_speak} / ${taskMax}</div><div class="s">${esc(L('summary.task2Sub'))}</div></div>`;
 
   const q = (el.progressSearch?.value || '').trim().toLowerCase();
   const filter = el.progressFilter?.value || 'all';
@@ -1291,7 +1078,7 @@ function renderProgress() {
       <div class="pbadges">${badgeHTML(item.id, 'listen_translate')}${badgeHTML(item.id, 'read_speak')}</div>
     </li>`;
   }
-  el.progressList.innerHTML = rows || `<li class="empty-list">Aucune phrase ne correspond à ce filtre.</li>`;
+  el.progressList.innerHTML = rows || `<li class="empty-list">${esc(L('progress.empty'))}</li>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1321,26 +1108,50 @@ function syncSettingsUI() {
   el.setSlow.checked = !!s.slow;
   el.setThreshold.value = String(Math.round(passThreshold() * 100));
   el.thresholdValue.textContent = thresholdPctLabel();
-  el.setFloor.value = String(Math.round(oralFloor() * 100));
-  el.floorValue.textContent = floorPctLabel();
-  el.setWhisperModel.value = s.whisperModel;
   el.setAutoPlay.disabled = !!s.quiet;
   el.setSlow.disabled = !!s.quiet;
   el.btnTestVoice.disabled = !!s.quiet;
+  el.btnLang.textContent = L('lang.switch');
+  el.btnLang.setAttribute('aria-label', L('lang.switchAria'));
   updateTTSInfo();
   const browserOK = browserSTTSupported();
   el.sttInfo.textContent = s.quiet
-    ? 'Mode silencieux actif : la reconnaissance vocale (STT) et la synthèse vocale (TTS) sont désactivées.'
-    : (browserOK
-      ? 'Reconnaissance du navigateur : disponible (0 Mo). Whisper sert de secours automatique en cas d’échec réseau ou d’indisponibilité.'
-      : 'Reconnaissance du navigateur : indisponible sur ce navigateur. Whisper (CDN + cache) sera utilisé automatiquement.');
+    ? L('stt.info.quiet')
+    : (browserOK ? L('stt.info.ok') : L('stt.info.missing'));
   el.sttInfo.dataset.warn = browserOK ? '' : '1';
+}
+
+/** Re-apply the selected UI language everywhere (static HTML + current view). */
+function updateLanguageUI() {
+  state.settings.lang = state.settings.lang === 'en' ? 'en' : 'fr';
+  applyStaticI18n(state.settings.lang);
+  syncSettingsUI();
+  updateMastery();
+  if (state.tab === 'progress') renderProgress();
+  if (state.current) {
+    const input = $('#answerInput');
+    const saved = input ? input.value : null;
+    const selStart = input && typeof input.selectionStart === 'number' ? input.selectionStart : null;
+    const selEnd = input && typeof input.selectionEnd === 'number' ? input.selectionEnd : null;
+    render();
+    const nextInput = $('#answerInput');
+    if (nextInput && saved != null) {
+      nextInput.value = saved;
+      if (selStart != null) { try { nextInput.setSelectionRange(selStart, selEnd ?? selStart); } catch { /* ignore */ } }
+      nextInput.focus({ preventScroll: true });
+    }
+  }
 }
 
 function bindStaticEvents() {
   el.tabPractice.addEventListener('click', () => showTab('practice'));
   el.tabProgress.addEventListener('click', () => showTab('progress'));
   el.btnSettings.addEventListener('click', () => toggleSettings());
+  el.btnLang.addEventListener('click', () => {
+    state.settings.lang = state.settings.lang === 'fr' ? 'en' : 'fr';
+    persistSettings();
+    updateLanguageUI();
+  });
 
   document.addEventListener('pointerdown', () => { state.audioUnlocked = true; }, { once: true, capture: true });
 
@@ -1350,9 +1161,7 @@ function bindStaticEvents() {
     syncSettingsUI();
     if (state.current) resetCurrentCard();
     if (state.tab === 'progress') renderProgress();
-    toast(state.settings.quiet
-      ? 'Mode silencieux activé : TTS et STT désactivés.'
-      : 'Mode silencieux désactivé : TTS et STT réactivés.');
+    toast(state.settings.quiet ? L('toast.quietOn') : L('toast.quietOff'));
   });
 
   el.setThreshold.addEventListener('input', () => {
@@ -1361,15 +1170,6 @@ function bindStaticEvents() {
     p = Math.max(50, Math.min(100, Math.round(p)));
     state.settings.threshold = p / 100;
     el.thresholdValue.textContent = `${p} %`;
-    persistSettings();
-  });
-
-  el.setFloor.addEventListener('input', () => {
-    let p = Number(el.setFloor.value);
-    if (!Number.isFinite(p)) p = 50;
-    p = Math.max(0, Math.min(100, Math.round(p)));
-    state.settings.oralFloor = p / 100;
-    el.floorValue.textContent = `${p} %`;
     persistSettings();
   });
 
@@ -1388,11 +1188,6 @@ function bindStaticEvents() {
     }
     if (state.phase === 'answer' && state.current?.task === 'listen_translate' && state.audioUnlocked && !isQuiet()) playCurrentAudio();
   });
-  el.setWhisperModel.addEventListener('change', () => {
-    state.settings.whisperModel = el.setWhisperModel.value;
-    persistSettings();
-    refreshWhisperCacheBadge();
-  });
 
   el.btnTestVoice.addEventListener('click', async () => {
     tts.refresh();
@@ -1401,27 +1196,26 @@ function bindStaticEvents() {
     if (!res.ok) {
       toast(ttsErrorText(res.error), 5500);
     } else if (!res.french) {
-      const used = res.voice ? `${res.voice}${res.lang ? ` (${res.lang})` : ''}` : 'voix par défaut du navigateur';
-      toast(`⚠️ Test lu SANS voix française (${used}) : le navigateur utilise probablement une voix anglaise.`, 6500);
+      const used = res.voice ? `${res.voice}${res.lang ? ` (${res.lang})` : ''}` : L('audio.defaultVoice');
+      toast(L('toast.testNoFrench', { used }), 6500);
     } else {
-      toast(`Voix française utilisée : ${res.voice} (${res.lang}).`);
+      toast(L('toast.testFrenchUsed', { voice: res.voice, lang: res.lang }));
     }
   });
   el.btnRefreshVoices.addEventListener('click', () => {
     tts.refresh();
     updateTTSInfo();
-    toast('Liste des voix actualisée.');
+    toast(L('toast.voicesRefreshed'));
   });
-  el.btnPreloadWhisper.addEventListener('click', preloadWhisper);
   el.btnResetProgress.addEventListener('click', () => {
-    if (!confirm('Réinitialiser toute la progression (tous les scores 0–10) ? Cette action est irréversible.')) return;
+    if (!confirm(L('confirm.reset'))) return;
     scoring.resetProgress();
     state.progress = {};
     updateMastery();
     if (state.tab === 'progress') renderProgress();
     state.lastAutoPlayKey = '';
     nextCard();
-    toast('Progression réinitialisée.');
+    toast(L('toast.resetDone'));
   });
 
   el.progressSearch.addEventListener('input', renderProgress);
@@ -1446,6 +1240,7 @@ async function init() {
   el.btnSettings = $('#btnSettings');
   el.tabPractice = $('#tabPractice');
   el.tabProgress = $('#tabProgress');
+  el.btnLang = $('#btnLang');
   el.practiceView = $('#practiceView');
   el.progressView = $('#progressView');
   el.progressSummary = $('#progressSummary');
@@ -1457,37 +1252,30 @@ async function init() {
   el.setSlow = $('#setSlow');
   el.setThreshold = $('#setThreshold');
   el.thresholdValue = $('#thresholdValue');
-  el.setFloor = $('#setFloor');
-  el.floorValue = $('#floorValue');
-  el.setWhisperModel = $('#setWhisperModel');
   el.ttsInfo = $('#ttsInfo');
   el.sttInfo = $('#sttInfo');
-  el.whisperCacheBadge = $('#whisperCacheBadge');
-  el.whisperProgress = $('#whisperProgress');
-  el.whisperProgressFill = $('#whisperProgressFill');
-  el.whisperProgressLabel = $('#whisperProgressLabel');
   el.btnTestVoice = $('#btnTestVoice');
   el.btnRefreshVoices = $('#btnRefreshVoices');
-  el.btnPreloadWhisper = $('#btnPreloadWhisper');
   el.btnResetProgress = $('#btnResetProgress');
   el.toast = $('#toast');
 
   state.progress = scoring.loadProgress();
   state.settings = scoring.loadSettings();
+  if (state.settings.lang !== 'fr' && state.settings.lang !== 'en') {
+    state.settings.lang = /^en\b/i.test(navigator.language || '') ? 'en' : 'fr';
+  }
 
   tts.onChange(handleTTSChange);
-  whisper.onEvent(handleWhisperEvent);
 
   bindStaticEvents();
-  syncSettingsUI();
-  refreshWhisperCacheBadge();
+  updateLanguageUI();
   render(); // loading state
 
   try {
     const res = await fetch(new URL('../data/sentences.json', import.meta.url), { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    if (!Array.isArray(data) || !data.length) throw new Error('Fichier de phrases vide ou invalide');
+    if (!Array.isArray(data) || !data.length) throw new Error(L('error.invalidData'));
     state.items = data;
     state.byId = new Map(data.map((it) => [it.id, it]));
     el.sentenceCount.textContent = String(data.length);

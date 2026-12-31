@@ -166,12 +166,11 @@ export function resetProgress(storage) {
 }
 
 export const DEFAULT_SETTINGS = {
+  lang: null,                // 'fr' | 'en' — detected from the browser on first load
   quiet: false,              // silent mode: TTS and STT disabled (reading/writing only)
   autoPlay: true,
   slow: false,
-  threshold: 0.9,            // oral: minimum average word confidence (0.5..1.0)
-  oralFloor: 0.5,            // oral: minimum confidence for each word (0..1)
-  whisperModel: 'onnx-community/whisper-tiny',
+  threshold: 0.9,            // oral: minimum transcript similarity (0.5..1.0)
 };
 
 export function loadSettings(storage) {

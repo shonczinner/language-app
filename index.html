@@ -13,95 +13,80 @@
     <div class="brand">
       <div class="logo" aria-hidden="true">É</div>
       <div>
-        <h1>Écoute &amp; Écris</h1>
-        <p class="tagline">1000 lemmas · <span id="sentenceCount">…</span> sentences · rolling 10-attempt score</p>
+        <h1 data-i18n="brand.h1">Écoute &amp; Écris</h1>
+        <p class="tagline"><span data-i18n="brand.tag1">1000 lemmas</span> · <span id="sentenceCount">…</span> <span data-i18n="brand.tag2">phrases</span> · <span data-i18n="brand.tag3">score glissant sur 10 essais</span></p>
       </div>
     </div>
-    <nav class="tabs" aria-label="Navigation">
-      <button id="tabPractice" class="tab active" type="button">Entraînement</button>
-      <button id="tabProgress" class="tab" type="button">Progression</button>
-      <button id="btnSettings" class="tab tab-ghost" type="button" aria-expanded="false" aria-controls="settingsPanel">Réglages</button>
+    <nav class="tabs" data-i18n-aria-label="nav.aria" aria-label="Navigation">
+      <button id="tabPractice" class="tab active" type="button" data-i18n="nav.practice">Entraînement</button>
+      <button id="tabProgress" class="tab" type="button" data-i18n="nav.progress">Progression</button>
+      <button id="btnSettings" class="tab tab-ghost" type="button" aria-expanded="false" aria-controls="settingsPanel" data-i18n="nav.settings">Réglages</button>
+      <button id="btnLang" class="tab tab-ghost lang-toggle" type="button" data-i18n="lang.switch" data-i18n-aria-label="lang.switchAria" aria-label="Afficher l’interface en anglais">EN</button>
     </nav>
   </header>
 
-  <div class="mastery-strip" aria-label="Progression globale">
-    <div class="mastery-label"><span>Maîtrise globale</span><strong id="masteryPct">0 %</strong></div>
+  <div class="mastery-strip" data-i18n-aria-label="mastery.aria" aria-label="Progression globale">
+    <div class="mastery-label"><span data-i18n="mastery.global">Maîtrise globale</span><strong id="masteryPct">0 %</strong></div>
     <div class="bar" id="masteryBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="masteryFill"></div></div>
     <div class="mastery-meta" id="masteryMeta">0 / 0 combos maîtrisés</div>
   </div>
 
-  <section id="settingsPanel" class="panel settings" hidden aria-label="Réglages">
+  <section id="settingsPanel" class="panel settings" hidden aria-label="Réglages" data-i18n-aria-label="nav.settings">
     <div class="settings-grid">
       <fieldset class="setting-group">
-        <legend>Mode silencieux &amp; seuil de réussite</legend>
-        <label class="check"><input type="checkbox" id="setQuiet"> <span><strong>Mode silencieux</strong> <small>Sans audio ni micro — Q1 : français → anglais · Q2 : anglais → français</small></span></label>
-        <label class="field-label" for="setThreshold">Seuil global de l’oral (moyenne des mots) : <strong id="thresholdValue">90 %</strong></label>
+        <legend data-i18n="settings.quietThreshold.legend">Mode silencieux &amp; seuil de réussite</legend>
+        <label class="check"><input type="checkbox" id="setQuiet"> <span><strong data-i18n="settings.quiet.title">Mode silencieux</strong> <small data-i18n="settings.quiet.desc">Sans audio ni micro — Q1 : français → anglais · Q2 : anglais → français</small></span></label>
+        <label class="field-label" for="setThreshold"><span data-i18n="settings.threshold.label">Seuil de réussite de l’oral</span> : <strong id="thresholdValue">90 %</strong></label>
         <input type="range" id="setThreshold" min="50" max="100" step="5" value="90" class="threshold-range">
-        <label class="field-label" for="setFloor">Minimum par mot à l’oral : <strong id="floorValue">50 %</strong></label>
-        <input type="range" id="setFloor" min="0" max="100" step="5" value="50" class="threshold-range">
-        <p class="hint"><strong>Écrit :</strong> réponse exacte (accents, casse et ponctuation ignorés). <strong>Oral :</strong> moyenne des mots ≥ seuil global et chaque mot ≥ minimum.</p>
+        <p class="hint" data-i18n-html="settings.threshold.hint"><strong>Écrit :</strong> réponse exacte (accents, casse et ponctuation ignorés). <strong>Oral :</strong> la meilleure de 5 transcriptions du navigateur doit atteindre le seuil.</p>
       </fieldset>
 
       <fieldset class="setting-group">
-        <legend>Lecture audio</legend>
-        <label class="check"><input type="checkbox" id="setAutoPlay"> <span>Écouter automatiquement chaque nouvelle phrase</span></label>
-        <label class="check"><input type="checkbox" id="setSlow"> <span>Vitesse lente (0,75×)</span></label>
+        <legend data-i18n="settings.audio.legend">Lecture audio</legend>
+        <label class="check"><input type="checkbox" id="setAutoPlay"> <span data-i18n="settings.autoplay">Écouter automatiquement chaque nouvelle phrase</span></label>
+        <label class="check"><input type="checkbox" id="setSlow"> <span data-i18n="settings.slow">Vitesse lente (0,75×)</span></label>
         <div class="setting-row">
           <div id="ttsInfo" class="info">Voix : vérification…</div>
           <div class="row-buttons">
-            <button id="btnTestVoice" class="btn btn-small" type="button">Tester la voix</button>
-            <button id="btnRefreshVoices" class="btn btn-small btn-ghost" type="button">Rafraîchir</button>
+            <button id="btnTestVoice" class="btn btn-small" type="button" data-i18n="btn.testVoice">Tester la voix</button>
+            <button id="btnRefreshVoices" class="btn btn-small btn-ghost" type="button" data-i18n="btn.refreshVoices">Rafraîchir</button>
           </div>
         </div>
       </fieldset>
 
       <fieldset class="setting-group">
-        <legend>Reconnaissance vocale (confirmation orale)</legend>
+        <legend data-i18n="settings.stt.legend">Reconnaissance vocale (oral)</legend>
         <div id="sttInfo" class="info">Reconnaissance : vérification…</div>
-        <label class="field-label" for="setWhisperModel">Modèle Whisper pour l’oral (désactivé en mode silencieux)</label>
-        <select id="setWhisperModel">
-          <option value="onnx-community/whisper-tiny">Whisper Tiny — ~40–75 Mo (rapide)</option>
-          <option value="onnx-community/whisper-base">Whisper Base — ~80–150 Mo (plus précis)</option>
-          <option value="onnx-community/whisper-small">Whisper Small — ~250–500 Mo (lent à télécharger)</option>
-        </select>
-        <div class="setting-row">
-          <div class="row-buttons">
-            <button id="btnPreloadWhisper" class="btn btn-small" type="button">Précharger Whisper</button>
-          </div>
-          <span id="whisperCacheBadge" class="cache-badge" data-state="unknown">Cache : vérification…</span>
-        </div>
-        <div id="whisperProgress" class="whisper-progress" hidden>
-          <div class="bar"><div class="bar-fill" id="whisperProgressFill"></div></div>
-          <div id="whisperProgressLabel" class="info small"></div>
-        </div>
-        <p class="hint">L’oral est noté en confrontant l’enregistrement à la phrase attendue (probabilité de chaque mot). Whisper est chargé depuis le CDN Hugging Face et mis en cache par le navigateur — aucun modèle n’est stocké sur ce site. La reconnaissance intégrée du navigateur (0 Mo) ne sert qu’en secours si Whisper ne peut pas se charger. Tiny est le plus léger ; Base/Small donnent de meilleures probabilités.</p>
+        <p class="hint" data-i18n-html="settings.stt.p1">L’oral utilise l’API <code>SpeechRecognition</code> du navigateur (0 Mo, rien à installer). Elle fonctionne dans <strong>Chrome, Edge et Safari</strong> (ordinateur et mobile) et demande une connexion Internet ainsi qu’un microphone autorisé.</p>
+        <p class="hint" data-i18n-html="settings.stt.p2"><strong>Firefox :</strong> cette API n’y est pas disponible. Ouvre le site dans Chrome, Edge ou Safari, active le <strong>mode silencieux</strong>, ou passe l’étape orale (question comptée fausse) puis <strong>✅ Compter juste</strong>.</p>
+        <p class="hint" data-i18n-html="settings.stt.p3"><strong>Si ça échoue :</strong> autorise le microphone dans la barre d’adresse, vérifie la connexion Internet, désactive les bloqueurs de scripts, et assure-toi que Chrome/Edge n’est pas en mode « sans réseau ».</p>
       </fieldset>
 
       <fieldset class="setting-group">
-        <legend>Correction &amp; données</legend>
-        <p class="info">Les accents ne sont <strong>pas</strong> pénalisés : « ete » est accepté pour « été ». La bonne réponse est toujours affichée avec ses accents. Une question n’est juste que si <strong>toutes ses étapes</strong> sont justes : écrit = correspondance exacte ; oral = moyenne des probabilités par mot ≥ seuil global et chaque mot ≥ minimum par mot.</p>
-        <p class="info">Question 1 : audio français → dictée française → traduction anglaise. Question 2 : texte anglais → traduction française écrite → confirmation orale (Whisper, score de chaque mot ; reconnaissance du navigateur en secours si Whisper ne se charge pas).</p>
-        <p class="info">Les scores sont enregistrés uniquement dans ce navigateur (<code>localStorage</code>), fenêtre glissante de 10 essais par phrase × tâche.</p>
-        <button id="btnResetProgress" class="btn btn-small btn-danger" type="button">Réinitialiser toute la progression</button>
+        <legend data-i18n="settings.data.legend">Correction &amp; données</legend>
+        <p class="info" data-i18n-html="settings.data.p1">Les accents ne sont <strong>pas</strong> pénalisés : « ete » est accepté pour « été ». La bonne réponse est toujours affichée avec ses accents. Une question n’est juste que si <strong>toutes ses étapes</strong> sont justes : écrit = correspondance exacte ; oral = transcription du navigateur ≥ seuil.</p>
+        <p class="info" data-i18n="settings.data.p2">Question 1 : audio français → dictée française → traduction anglaise. Question 2 : texte anglais → traduction française écrite → confirmation orale.</p>
+        <p class="info" data-i18n-html="settings.data.p3">Les scores sont enregistrés uniquement dans ce navigateur (<code>localStorage</code>), fenêtre glissante de 10 essais par phrase × tâche.</p>
+        <button id="btnResetProgress" class="btn btn-small btn-danger" type="button" data-i18n="btn.resetProgress">Réinitialiser toute la progression</button>
       </fieldset>
     </div>
   </section>
 
   <main>
-    <section id="practiceView" aria-label="Entraînement">
+    <section id="practiceView" aria-label="Entraînement" data-i18n-aria-label="nav.practice">
       <div id="card" class="card" aria-live="polite"></div>
     </section>
 
-    <section id="progressView" hidden aria-label="Progression">
+    <section id="progressView" hidden aria-label="Progression" data-i18n-aria-label="progress.aria">
       <div id="progressSummary" class="summary-grid"></div>
       <div class="progress-toolbar">
-        <h2>Progression par phrase</h2>
-        <input id="progressSearch" type="search" placeholder="Filtrer (français, anglais, id…)" aria-label="Filtrer les phrases">
-        <select id="progressFilter" aria-label="Filtre de score">
-          <option value="all">Toutes les phrases</option>
-          <option value="weak">À revoir (&lt; 5/10)</option>
-          <option value="due">Non maîtrisées (&lt; 10/10)</option>
-          <option value="mastered">Maîtrisées (10/10 × 2)</option>
+        <h2 data-i18n="progress.title">Progression par phrase</h2>
+        <input id="progressSearch" type="search" placeholder="Filtrer (français, anglais, id…)" aria-label="Filtrer les phrases" data-i18n-placeholder="progress.searchPlaceholder" data-i18n-aria-label="progress.searchAria">
+        <select id="progressFilter" aria-label="Filtre de score" data-i18n-aria-label="progress.filterAria">
+          <option value="all" data-i18n="filter.all">Toutes les phrases</option>
+          <option value="weak" data-i18n="filter.weak">À revoir (&lt; 5/10)</option>
+          <option value="due" data-i18n="filter.due">Non maîtrisées (&lt; 10/10)</option>
+          <option value="mastered" data-i18n="filter.mastered">Maîtrisées (10/10 × 2)</option>
         </select>
       </div>
       <ul id="progressList" class="progress-list"></ul>
@@ -109,7 +94,7 @@
   </main>
 
   <footer class="footer">
-    <span>Audio : synthèse vocale du navigateur (0 octet) · Secours : Whisper Transformers.js via CDN Hugging Face (cache navigateur)</span>
+    <span data-i18n="footer.text">Audio : synthèse vocale du navigateur · Oral : reconnaissance vocale du navigateur (0 octet, aucun modèle téléchargé)</span>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

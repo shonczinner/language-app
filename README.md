@@ -1,9 +1,10 @@
 # Écoute & Écris — French listening, dictation & writing drills
 
 A tiny static app (GitHub Pages friendly, **~210 KB uncompressed / ~52 KB gzipped over the wire**) for drilling
-French with **1,000 lemmas**, a **rolling 10-attempt score** per sentence × task, zero-storage
-browser TTS, and ground-truth oral scoring: a cached Transformers.js Whisper model scores
-the probability of every expected word against the recording.
+French with **1,000 lemmas**, a **rolling 10-attempt score** per sentence × task, and
+zero-storage browser audio: TTS via `speechSynthesis` and oral confirmation via the
+browser `SpeechRecognition` API. The whole interface (buttons, prompts, feedback, errors) can be
+switched between **French and English** with the EN/FR button. No models are downloaded or stored.
 
 ## What is implemented
 
@@ -14,22 +15,26 @@ the probability of every expected word against the recording.
 | Rolling 10-attempt scorer `0–10` per sentence × task + overall mastery + weighted sampling | `js/scoring.js`, tests in `tests/core.test.mjs` |
 | Core UI: two-stage Question 1 (French dictation → English translation) and Question 2 (French written translation → oral confirmation), quiet mode, progress panel, settings | `index.html`, `css/styles.css`, `js/app.js` |
 | Zero-storage TTS via `window.speechSynthesis`, 0.75× slow mode, French-voice selection (`fr`, `fr-FR`, `fr_CA`…) and prominent warnings when no French voice exists | `js/tts.js`, `js/app.js`, `css/styles.css` |
-| Oral scoring: Transformers.js Whisper in a module Web Worker (WebGPU → WASM fallback), **teacher-forced against the known sentence** → per-word probabilities, Hugging Face CDN weights, browser cache, progress bar + cache indicator | `js/whisper-worker.js`, `js/oral.js`, `js/stt.js` (`WhisperClient`, `startRecording`, `blobTo16kMono`) |
-| Browser `SpeechRecognition` / `webkitSpeechRecognition` (up to 5 alternatives) only as fallback if Whisper cannot load | `js/stt.js` (`listenBrowser`) |
+| Oral check: browser `SpeechRecognition` / `webkitSpeechRecognition` (`fr-FR`, up to 5 alternatives, best transcript graded against the sentence with the configurable threshold) | `js/stt.js` (`listenBrowser`), `js/app.js` |
 | Written grading: accent/case/punctuation-insensitive **exact match** with word diff (no fuzzy tolerance; **✅ Compter juste** override on failed/skipped result pages) | `js/normalize.js`, `js/app.js` |
+| Bilingual UI (FR/EN) for all static and dynamic text, placeholders and aria-labels; persisted, defaults to the browser language | `js/i18n.js`, `index.html`, `js/app.js` |
 | GitHub Pages workflow | `.github/workflows/pages.yml` |
 
 ## Using the app
 
 Open the site (see *Run locally* or *Deploy*), then:
 
+- **EN / FR** (top-right) — switches every visible string (header, tabs, settings, prompts,
+  labels, placeholders, feedback, stage names, toasts, errors, progress panel) instantly and
+  re-renders the current card without losing what you typed. The choice is saved in settings;
+  on first visit the UI follows the browser language (English browsers get English UI). Only
+  the learning material (French `l2` and its English translation `l1`) is unaffected.
 - **Entraînement** — one drill at a time, drawn by weighted sampling
   `weight = (1 − p)² + 0.02`; a `0/10` combo is ~50× more likely than a `10/10` one
   (0.02 floor so mastered items still resurface occasionally). The same sentence is never
   shown twice in a row when alternatives exist.
-- **Réglages** — quiet mode, oral global threshold (default 90 %) and per-word floor
-  (default 50 %), slow mode, auto-play, voice status/test, Whisper model + preload, reset
-  progress.
+- **Réglages** — quiet mode, oral threshold (default 90 %), slow mode, auto-play, voice
+  status/test, STT availability/advice, reset progress.
 - **Progression** — overall mastery, mastered / in-progress / untouched combo counts,
   per-task score totals, and the filterable list of all 528 sentences with both badges.
 
@@ -38,7 +43,7 @@ Open the site (see *Run locally* or *Deploy*), then:
 Each sentence has **two questions**, each with **two stages**. A question counts as right
 (`1`) only when **both stages are right at the same time**; otherwise it counts `0`.
 There is **no borderline state**. Feedback with both stages, correctly accented answers,
-word diffs / per-word oral scores is always shown after the attempt — or immediately
+word diffs and the heard oral transcript are always shown after the attempt — or immediately
 after **Passer**, which records `0` and reveals the expected answers. On any failed or
 skipped result, **✅ Compter juste** lets you override the grade: the last recorded attempt
 is flipped from `0` to `1` (no extra attempt is added to the 10-attempt window).
@@ -60,22 +65,17 @@ couleur de ce mur`, and the result page highlights the mismatching words.
      one-word hint) → type the French translation `l2` (exact). Submitting moves to stage 2
      without revealing anything.
    - **Stage 2 — Confirmation orale**: the French sentence can be replayed with **🔊 Écouter
-     la phrase en français** (+ 🐢 0,75×), then record yourself reading it aloud (up to
-     10 s). The recording is scored by **Whisper against the known expected sentence**:
-     the decoder is teacher-forced with `l2` and each expected token's probability given
-     the audio is read from the logits; sub-word tokens are merged into a confidence per
-     word (geometric mean).
-     - **Pass rule:** average word confidence ≥ **seuil global** (default **90 %**) **and**
-       every expected word ≥ **minimum par mot** (default **50 %**). Both are sliders in
-       Réglages; the result shows every word with its probability (green / amber / red),
-       the average, the minimum and the thresholds used.
-     - The oral score does not depend on what free transcription would have heard: if you
-       said `ce mur` correctly, the expected tokens `ce` and `mur` get high probabilities
-       even if a free decode would have written `sa mère`.
-     - If Whisper cannot be loaded at all (CDN blocked / offline), a button offers the
-       browser `SpeechRecognition` fallback: it grades the best of up to 5 alternatives
-       (transcript similarity ≥ threshold).
-   - Pass requires written French **and** the oral score to pass. Written French is still
+     la phrase en français** (+ 🐢 0,75×), then tap **🎙️ Parler** and read it aloud. The
+     browser's `SpeechRecognition` (0 MB, `fr-FR`) returns up to **5 alternatives**; each
+     is compared to the expected `l2` with the accent-insensitive word similarity, and the
+     **best** one is kept. Oral passes if that similarity ≥ **seuil de réussite de l’oral**
+     (slider in Réglages, default **90 %**). The result shows the heard transcript, the
+     similarity %, the threshold and marks the differing words.
+     - **✅ Compter juste** on any failed/skipped result flips the last recorded attempt
+       from `0` to `1`, so an STT mishearing never traps you.
+     - Browser STT needs a supported browser (Chrome, Edge, Safari), Internet access (Chrome
+       sends audio to Google's speech service) and microphone permission.
+   - Pass requires written French **and** the oral check to pass. Written French is still
      completed even if it is wrong; **Passer l’oral** records `0` and shows both stage
      results.
 
@@ -171,7 +171,7 @@ python3 -m http.server 8080      # or: npm run serve
 An HTTP server is required (ES modules + `fetch` of `data/sentences.json` do not work from
 `file://`).
 
-Tests (pure scoring + normalisation logic, Node 20+):
+Tests (scoring, normalisation, oral helpers, i18n dictionary parity and full key coverage, Node 20+):
 
 ```bash
 node --test tests/*.test.mjs     # or: npm test
@@ -188,31 +188,33 @@ Actions**, then push to `main` (or run the workflow manually).
 
 Published footprint: `index.html` + `css/styles.css` + `js/*.js` + `data/sentences.json`
 ≈ **210 KB uncompressed** (~52 KB gzipped on the wire; measured cold load 1.6 s, warm
-reload 1.0 s on GitHub Pages), well below the 1 GB site / 2 MB repo guidelines. Whisper weights are
-**never** committed: they stream from `https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0`
-(Transformers.js v4) and the model `onnx-community/whisper-tiny` (or `-base` / `-small`)
-from the Hugging Face CDN, then live in the browser Cache Storage bucket
-`transformers-cache` (about 60–75 MB for tiny q8). The UI shows download progress and a
-cache indicator; **Précharger Whisper** fetches the model ahead of time.
+reload 1.0 s on GitHub Pages), well below the 1 GB site / 2 MB repo guidelines. No model weights are downloaded or committed at all.
 
-### Oral scoring pipeline
+### Oral check (browser SpeechRecognition)
 
-1. The oral stage records up to 10 s with `MediaRecorder` (button toggles ⏹ stop), decodes
-   the clip to 16 kHz mono Float32 (`blobTo16kMono`), and sends it plus the expected
-   sentence to the Whisper worker.
-2. Worker loads `AutoProcessor` + `AutoModelForSpeechSeq2Seq` for the selected model
-   (WebGPU + fp16 when `navigator.gpu` yields an adapter, otherwise WASM + q8; progress
-   events drive the progress bar and the cache badge).
-3. **Teacher-forced scoring**: the audio is encoded once; the decoder receives
-   `<|startoftranscript|><|fr|><|transcribe|><|notimestamps|>` + the tokens of the expected
-   sentence (`l2`). For each expected token, its softmax probability is read from the
-   logits at the preceding position. Tokens are grouped per expected word
-   (`tokenizeWithWordRanges`) and combined with a geometric mean → word confidence.
-4. The app applies `judgeOral`: average ≥ threshold **and** every word ≥ floor.
-5. If Whisper cannot load, the oral panel offers the browser `SpeechRecognition` fallback
-   (`maxAlternatives = 5`, best alternative graded with the same threshold).
-6. Microphone refusal (`not-allowed`) is reported directly; the user can retry or pass the
-   stage (question counted wrong).
+1. Tap **🎙️ Parler**: `SpeechRecognition` / `webkitSpeechRecognition` listens in `fr-FR`
+   for up to 10 s with `maxAlternatives = 5`; interim text is shown live.
+2. Each final alternative is graded against the expected `l2` with the accent-insensitive
+   fuzzy word similarity (`js/normalize.js`); the best alternative wins.
+3. Oral passes when similarity ≥ the threshold slider (default 90 %). On failure, the
+   transcript is shown with a word diff and **✅ Compter juste** is available.
+4. Errors are explained: `not-allowed` → allow the microphone in the address bar;
+   `network` → check Internet / blockers (Chrome & Edge stream audio to the browser's
+   speech service); `audio-capture` → no microphone; `no-speech` → retry; unsupported
+   browser → see the advice below.
+
+### If speech recognition doesn't work
+
+- **Firefox** does not implement `SpeechRecognition`. Open the site in **Chrome, Edge or
+  Safari** (desktop or mobile) for Question 2's oral step — or tick **Mode silencieux**
+  (oral step skipped, written translation only), or press **Passer l’oral** and then
+  **✅ Compter juste**.
+- **Chrome / Edge**: recognition needs an Internet connection (audio is sent to the
+  browser's speech servers; it does not work offline). Check that microphone permission is
+  allowed for the site, disable script blockers for the page, and retry. On Linux, install
+  a speech-dispatcher/backend if the browser reports no speech service.
+- **Safari**: supported on macOS/iOS 14.5+; allow the microphone when prompted.
+- The site must be served over HTTPS (GitHub Pages) or `localhost` for microphone access.
 
 ## Browser notes / limits
 
@@ -234,13 +236,7 @@ cache indicator; **Précharger Whisper** fetches the model ahead of time.
     Content → Manage Voices → French; Linux: install `speech-dispatcher` with
     `espeak-ng`/`festival`/Piper), then press **Rafraîchir** in Réglages — or use
     Chrome/Edge.
-- Oral scoring uses Whisper in every browser (the browser `SpeechRecognition` API exposes
-  no per-word probabilities and cannot condition on the expected sentence); it is only a
-  fallback when Whisper cannot load. Chrome's `SpeechRecognition` also sends audio to
-  Google's servers, whereas Whisper runs locally in the tab once its weights are cached.
-- Whisper Tiny is the lightest but its word probabilities are noisier (a clear sentence
-  can still average ~80–85 %); Base/Small score better and may be worth the extra
-  download. On WASM a clip takes a few seconds to tens of seconds depending on the device;
-  recording stops automatically after 10 s (or tap ⏹). First use downloads the model from
-  the Hugging Face CDN (cached afterwards in `transformers-cache`).
+- Oral check uses the browser's `SpeechRecognition` API only; there is no Whisper
+  fallback. Chrome/Edge send audio to the browser's speech service (needs Internet);
+  Firefox has no such API, so use Chrome/Edge/Safari, quiet mode, or Passer + Compter juste.
 - Progress lives only in this browser's `localStorage`; there is no account or backend.
