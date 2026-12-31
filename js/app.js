@@ -781,10 +781,12 @@ function answerListenHTML(item) {
 }
 
 function answerQ1TranslateHTML() {
+  const dictation = state.q1?.dictationText ?? '';
   return `
     <p class="prompt">${esc(L('prompt.q1.stage2'))}
       <small>${esc(L('small.q1.stage2'))}</small>
     </p>
+    <div class="mini-written"><span class="lbl">${esc(L('mini.dictation'))}</span> <span lang="fr" id="q1Dictation">${esc(dictation)}</span></div>
     <form class="answer-form" id="answerForm" autocomplete="off" novalidate>
       <label class="answer-label" for="answerInput">${esc(L('label.q1.stage2'))}</label>
       <input class="answer-input" id="answerInput" name="answer" type="text"
