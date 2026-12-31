@@ -1,6 +1,6 @@
 # Écoute & Écris — French listening, dictation & writing drills
 
-A tiny static app (GitHub Pages friendly, **~150 KB of published files**) for drilling
+A tiny static app (GitHub Pages friendly, **~210 KB uncompressed / ~52 KB gzipped over the wire**) for drilling
 French with **1,000 lemmas**, a **rolling 10-attempt score** per sentence × task, zero-storage
 browser TTS, and a two-tier STT router with a cached Whisper fallback.
 
@@ -151,7 +151,8 @@ One-time setup on GitHub: **Settings → Pages → Build and deployment → Sour
 Actions**, then push to `main` (or run the workflow manually).
 
 Published footprint: `index.html` + `css/styles.css` + `js/*.js` + `data/sentences.json`
-≈ **150 KB** (well below the 1 GB site / 2 MB repo guidelines). Whisper weights are
+≈ **210 KB uncompressed** (~52 KB gzipped on the wire; measured cold load 1.6 s, warm
+reload 1.0 s on GitHub Pages), well below the 1 GB site / 2 MB repo guidelines. Whisper weights are
 **never** committed: they stream from `https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0`
 (Transformers.js v4) and the model `onnx-community/whisper-tiny` (or `-base` / `-small`)
 from the Hugging Face CDN, then live in the browser Cache Storage bucket
