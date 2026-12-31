@@ -860,6 +860,24 @@ function answerReadHTML(item) {
     </form>`;
 }
 
+function playResultAudio() {
+  if (!state.current || state.phase !== 'result') return;
+  if (!tts.supported) { toast(ttsErrorText('unsupported'), 5500); return; }
+  tts.refresh();
+  const st = tts.status();
+  if (!st.voice) showVoiceToast(L('toast.noFrenchBefore'));
+  tts.speak(state.current.item.l2, {
+    rate: state.settings.slow ? 0.75 : 1,
+    onEnd: (res) => {
+      if (!res.ok) toast(ttsErrorText(res.error), 5500);
+      else if (!res.french) {
+        const used = res.voice ? `${res.voice}${res.lang ? ` (${res.lang})` : ''}` : L('audio.defaultVoice');
+        showVoiceToast(L('audio.noFrenchUsed', { used }));
+      }
+    },
+  });
+}
+
 function oralPhaseHTML(item) {
   return `
     <p class="prompt">${esc(L('prompt.oral'))}
