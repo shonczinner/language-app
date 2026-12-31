@@ -4,6 +4,7 @@ import {
   startRecording, blobTo16kMono, whisperCacheStatus,
 } from './stt.js';
 import { gradeAnswer, normalizeAnswer } from './normalize.js';
+import { judgeOral } from './oral.js';
 import * as scoring from './scoring.js';
 
 // ---------------------------------------------------------------------------
@@ -30,6 +31,7 @@ const state = {
   writtenText: '',
   oralInterim: '',
   oralError: null,
+  browserFallback: false,
   listening: false,
   listenEngine: null,     // 'browser' | 'recorder' | null
   busy: false,
@@ -58,8 +60,54 @@ function passThreshold() {
   const t = Number(state.settings.threshold);
   return Number.isFinite(t) && t >= 0.5 && t <= 1 ? t : DEFAULT_SETTINGS.threshold;
 }
+function oralFloor() {
+  const f = Number(state.settings.oralFloor);
+  return Number.isFinite(f) && f >= 0 && f <= 1 ? f : DEFAULT_SETTINGS.oralFloor;
+}
 function thresholdPctLabel() {
   return `${Math.round(passThreshold() * 100)} %`;
+}
+function floorPctLabel() {
+  return `${Math.round(oralFloor() * 100)} %`;
+}
+
+/** Written grading is exact (after accent/case/punctuation/elision normalisation). */
+function gradeWritten(user, expected) {
+  return { pass: normalizeAnswer(user) === normalizeAnswer(expected) };
+}
+
+// Simple LCS word diff for written answers (marks wrong / missing words).
+function markTokens(text, matchedSet, side) {
+  const toks = String(text || '').trim().split(/\s+/).filter(Boolean);
+  return toks.map((tok, i) => {
+    const safe = esc(tok);
+    if (matchedSet.has(i)) return safe;
+    return `<mark class="${side === 'user' ? 'mark-wrong' : 'mark-miss'}">${safe}</mark>`;
+  }).join(' ');
+}
+function writtenDiff(userText, expectedText) {
+  const u = String(userText || '').trim().split(/\s+/).filter(Boolean);
+  const e = String(expectedText || '').trim().split(/\s+/).filter(Boolean);
+  const un = u.map((t) => normalizeAnswer(t));
+  const en = e.map((t) => normalizeAnswer(t));
+  const n = un.length, m = en.length;
+  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i][j] = un[i] === en[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const ui = new Set(), ei = new Set();
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (un[i] === en[j]) { ui.add(i); ei.add(j); i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+    else j++;
+  }
+  return {
+    userHtml: markTokens(userText, ui, 'user'),
+    expectedHtml: markTokens(expectedText, ei, 'expected'),
+  };
 }
 function isQuiet() { return !!state.settings.quiet; }
 
@@ -216,6 +264,7 @@ function handleTTSChange() {
     setVoiceWarning(currentVoiceWarning());
   }
   syncIdleAudioStatus();
+  syncIdleOralAudioStatus();
 }
 
 function showVoiceToast(msg) {
@@ -308,6 +357,7 @@ function resetCardState() {
   state.writtenText = '';
   state.oralInterim = '';
   state.oralError = null;
+  state.browserFallback = false;
   state.listening = false;
   state.listenEngine = null;
   state.busy = false;
@@ -397,24 +447,22 @@ function skipQuestion() {
   if (!state.current || state.phase === 'result') return;
   cancelOral();
   const { item, task } = state.current;
-  const th = passThreshold();
 
   if (task === 'listen_translate') {
     if (isQuiet()) {
       finishQuestion('listen_translate', false, [
-        { key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: null, sim: 0, pass: false, skipped: true },
+        { key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: null, pass: false, skipped: true, exact: true },
       ], { skipped: true, quiet: true, source: item.l2 });
       return;
     }
-    const dict = state.q1?.dictationText ?? (state.phase === 'answer' ? null : null);
+    const dict = state.q1?.dictationText ?? null;
     const stages = [];
     if (dict != null) {
-      const d = gradeAnswer(dict, item.l2, th);
-      stages.push({ key: 'dictation', label: 'Dictée française', expected: item.l2, user: dict, sim: d.similarity, pass: d.verdict === 'pass' });
+      stages.push({ key: 'dictation', label: 'Dictée française', expected: item.l2, user: dict, pass: gradeWritten(dict, item.l2).pass, exact: true });
     } else {
-      stages.push({ key: 'dictation', label: 'Dictée française', expected: item.l2, user: null, sim: 0, pass: false, skipped: true });
+      stages.push({ key: 'dictation', label: 'Dictée française', expected: item.l2, user: null, pass: false, skipped: true, exact: true });
     }
-    stages.push({ key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: null, sim: 0, pass: false, skipped: true });
+    stages.push({ key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: null, pass: false, skipped: true, exact: true });
     finishQuestion('listen_translate', false, stages, { skipped: true });
     return;
   }
@@ -422,19 +470,18 @@ function skipQuestion() {
   // read_speak
   if (isQuiet()) {
     finishQuestion('read_speak', false, [
-      { key: 'written', label: 'Traduction française', expected: item.l2, user: null, sim: 0, pass: false, skipped: true },
+      { key: 'written', label: 'Traduction française', expected: item.l2, user: null, pass: false, skipped: true, exact: true },
     ], { skipped: true, quiet: true });
     return;
   }
   const stages = [];
   const written = state.phase === 'oral' && state.writtenText ? state.writtenText : null;
   if (written != null) {
-    const w = gradeAnswer(written, item.l2, th);
-    stages.push({ key: 'written', label: 'Traduction française', expected: item.l2, user: written, sim: w.similarity, pass: w.verdict === 'pass' });
+    stages.push({ key: 'written', label: 'Traduction française', expected: item.l2, user: written, pass: gradeWritten(written, item.l2).pass, exact: true });
   } else {
-    stages.push({ key: 'written', label: 'Traduction française', expected: item.l2, user: null, sim: 0, pass: false, skipped: true });
+    stages.push({ key: 'written', label: 'Traduction française', expected: item.l2, user: null, pass: false, skipped: true, exact: true });
   }
-  stages.push({ key: 'oral', label: 'Confirmation orale', expected: item.l2, user: null, sim: 0, pass: false, skipped: true });
+  stages.push({ key: 'oral', label: 'Confirmation orale', expected: item.l2, user: null, pass: false, skipped: true });
   finishQuestion('read_speak', false, stages, { skipped: true });
 }
 
@@ -444,15 +491,14 @@ function submitAnswer() {
   const userText = (input?.value || '').trim();
   if (!userText) { input?.focus(); return; }
   const { item, task } = state.current;
-  const th = passThreshold();
 
   if (state.phase === 'answer') {
     if (task === 'listen_translate') {
       if (isQuiet()) {
-        // Quiet mode: read the French sentence, write the English translation.
-        const t = gradeAnswer(userText, item.l1, th);
-        finishQuestion('listen_translate', t.verdict === 'pass', [
-          { key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: userText, sim: t.similarity, pass: t.verdict === 'pass' },
+        // Quiet mode: read the French sentence, write the English translation (exact).
+        const pass = gradeWritten(userText, item.l1).pass;
+        finishQuestion('listen_translate', pass, [
+          { key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: userText, pass, exact: true },
         ], { quiet: true, source: item.l2 });
       } else {
         // Stage 1 complete -> go to the English translation stage (no grading yet).
@@ -466,15 +512,16 @@ function submitAnswer() {
 
     // read_speak
     if (isQuiet()) {
-      const w = gradeAnswer(userText, item.l2, th);
-      finishQuestion('read_speak', w.verdict === 'pass', [
-        { key: 'written', label: 'Traduction française', expected: item.l2, user: userText, sim: w.similarity, pass: w.verdict === 'pass' },
+      const pass = gradeWritten(userText, item.l2).pass;
+      finishQuestion('read_speak', pass, [
+        { key: 'written', label: 'Traduction française', expected: item.l2, user: userText, pass, exact: true },
       ], { quiet: true });
     } else {
       // Stage 1 complete -> go to oral confirmation (no grading yet).
       state.writtenText = userText;
       state.oralInterim = '';
       state.oralError = null;
+      state.browserFallback = false;
       state.phase = 'oral';
       render();
     }
@@ -483,12 +530,11 @@ function submitAnswer() {
 
   if (state.phase === 'q1_translate') {
     const dictationText = state.q1?.dictationText ?? '';
-    const d = gradeAnswer(dictationText, item.l2, th);
-    const t = gradeAnswer(userText, item.l1, th);
-    const pass = d.verdict === 'pass' && t.verdict === 'pass';
-    finishQuestion('listen_translate', pass, [
-      { key: 'dictation', label: 'Dictée française', expected: item.l2, user: dictationText, sim: d.similarity, pass: d.verdict === 'pass' },
-      { key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: userText, sim: t.similarity, pass: t.verdict === 'pass' },
+    const dPass = gradeWritten(dictationText, item.l2).pass;
+    const tPass = gradeWritten(userText, item.l1).pass;
+    finishQuestion('listen_translate', dPass && tPass, [
+      { key: 'dictation', label: 'Dictée française', expected: item.l2, user: dictationText, pass: dPass, exact: true },
+      { key: 'translation', label: 'Traduction anglaise', expected: item.l1, user: userText, pass: tPass, exact: true },
     ]);
   }
 }
@@ -518,57 +564,42 @@ function oralErrorMessage(err) {
     case 'no-speech':
       return 'Aucune parole détectée. Réessaie en parlant plus fort.';
     case 'unsupported':
-      return 'La reconnaissance vocale n’est pas supportée par ce navigateur.';
+      return 'L’enregistrement audio n’est pas supporté par ce navigateur.';
     case 'whisper-worker':
-      return 'Whisper n’a pas pu être chargé (CDN bloqué ou hors-ligne ?). Vérifie la connexion puis réessaie, ou passe l’étape.';
+      return 'Whisper n’a pas pu être chargé (CDN bloqué ou hors-ligne ?). Tu peux réessayer, utiliser la reconnaissance du navigateur, ou passer l’étape.';
     case 'whisper':
-      return `Whisper a échoué : ${err.message || 'erreur inconnue'}. Tu peux réessayer ou passer l’étape.`;
+      return `Whisper a échoué : ${err.message || 'erreur inconnue'}. Tu peux réessayer, utiliser la reconnaissance du navigateur, ou passer l’étape.`;
     default:
-      return `Erreur de reconnaissance vocale (${code}). Tu peux réessayer ou passer l’étape.`;
+      return `Erreur pendant la vérification orale (${code}). Tu peux réessayer ou passer l’étape.`;
   }
 }
 
 async function startOral() {
   if (isQuiet()) return;
   if (!state.current || state.current.task !== 'read_speak' || state.phase !== 'oral' || state.busy) return;
+  try { tts.stop(); } catch { /* do not record the TTS playback into the mic */ }
   const runId = ++state.oralRunId;
   state.busy = true;
   state.oralError = null;
   state.oralInterim = '';
+  state.browserFallback = false;
   state.listening = true;
-  state.listenEngine = browserSTTSupported() ? 'browser' : 'recorder';
+  state.listenEngine = 'recorder';
   renderOralPanelState();
 
-  let rec = null;
   try {
-    if (browserSTTSupported()) {
-      try {
-        rec = await listenBrowser({
-          lang: 'fr-FR',
-          timeoutMs: 10000,
-          onInterim: (text) => { if (runId === state.oralRunId) { state.oralInterim = text; setInterim(text); } },
-        });
-      } catch (err) {
-        if (runId !== state.oralRunId) return;
-        state.listening = false;
-        if (!shouldFallbackToWhisper(err)) throw err;
-        setSttStatus(`Reconnaissance du navigateur indisponible (${err.code}) — bascule sur Whisper…`);
-        rec = await runWhisperCapture(runId);
-      }
-    } else {
-      rec = await runWhisperCapture(runId);
-    }
+    const result = await runWhisperCapture(runId);
     if (runId !== state.oralRunId) return;
     state.busy = false;
     state.listening = false;
     state.listenEngine = null;
     state.recorder = null;
-    if (!rec || !rec.text || !rec.text.trim()) {
-      state.oralError = 'Aucune parole détectée. Réessaie en parlant plus fort.';
+    if (!result || !result.words || !result.words.length) {
+      state.oralError = 'Aucun mot évalué. Réessaie en parlant plus fort.';
       render();
       return;
     }
-    finishOral(rec);
+    finishOralScore(result);
   } catch (err) {
     if (runId !== state.oralRunId) return;
     state.busy = false;
@@ -576,15 +607,15 @@ async function startOral() {
     state.listenEngine = null;
     state.recorder = null;
     state.oralError = oralErrorMessage(err);
+    // Browser SpeechRecognition is only a fallback when Whisper cannot be used.
+    state.browserFallback = browserSTTSupported() && ['whisper', 'whisper-worker'].includes(err?.code);
     render();
   }
 }
 
 async function runWhisperCapture(runId) {
   const model = state.settings.whisperModel;
-  state.listening = true;
-  state.listenEngine = 'recorder';
-  renderOralPanelState();
+  const item = state.current.item;
   setSttStatus('🔴 Enregistrement… parle maintenant (arrêt automatique après 10 s)');
   setOralProgress(0, 'Enregistrement en cours…');
   let ctrl;
@@ -605,27 +636,82 @@ async function runWhisperCapture(runId) {
   if (runId !== state.oralRunId) return null;
   state.listening = false;
   renderOralPanelState();
-  setSttStatus(`Transcription avec Whisper ${shortModel(model)}…`);
+  setSttStatus(`Analyse de la prononciation avec Whisper ${shortModel(model)} (probabilité de chaque mot attendu)…`);
   setOralProgress(4, 'Décodage de l’enregistrement…');
   const audio = await blobTo16kMono(blob);
   if (runId !== state.oralRunId) return null;
-  const text = await whisper.transcribe(audio, { model, language: 'fr' });
+  const result = await whisper.score(audio, { model, text: item.l2, language: 'fr' });
   if (runId !== state.oralRunId) return null;
-  setOralProgress(100, 'Transcription terminée');
+  state.whisper = { active: false, pct: 100, label: 'Analyse terminée.', model };
+  updateWhisperProgressUI();
   refreshWhisperCacheBadge();
-  return { text, engine: 'whisper' };
+  return result;
 }
 
-function finishOral(rec) {
+function finishOralScore(result) {
   const { item } = state.current;
-  const th = passThreshold();
-  const w = gradeAnswer(state.writtenText, item.l2, th);
-  const o = gradeAnswer(rec.text, item.l2, th);
-  const pass = w.verdict === 'pass' && o.verdict === 'pass';
-  finishQuestion('read_speak', pass, [
-    { key: 'written', label: 'Traduction française', expected: item.l2, user: state.writtenText, sim: w.similarity, pass: w.verdict === 'pass' },
-    { key: 'oral', label: 'Confirmation orale', expected: item.l2, user: rec.text, sim: o.similarity, pass: o.verdict === 'pass', engine: rec.engine },
+  const wPass = gradeWritten(state.writtenText, item.l2).pass;
+  const verdict = judgeOral(result.words, passThreshold(), oralFloor());
+  const words = result.words.map((w) => ({ word: w.word, confidence: w.confidence }));
+  finishQuestion('read_speak', wPass && verdict.pass, [
+    { key: 'written', label: 'Traduction française', expected: item.l2, user: state.writtenText, pass: wPass, exact: true },
+    {
+      key: 'oral', label: 'Confirmation orale', expected: item.l2, user: null,
+      words, score: verdict.score, min: verdict.min, pass: verdict.pass,
+      engine: 'whisper', model: result.model,
+    },
   ]);
+}
+
+/** Fallback only: browser SpeechRecognition (best of up to 5 alternatives) when Whisper cannot load. */
+async function startBrowserFallback() {
+  if (isQuiet() || state.busy || !browserSTTSupported()) return;
+  if (!state.current || state.current.task !== 'read_speak' || state.phase !== 'oral') return;
+  try { tts.stop(); } catch { /* do not record the TTS playback into the mic */ }
+  const item = state.current.item;
+  const runId = ++state.oralRunId;
+  state.busy = true;
+  state.oralError = null;
+  state.oralInterim = '';
+  state.listening = true;
+  state.listenEngine = 'browser';
+  renderOralPanelState();
+  try {
+    const rec = await listenBrowser({
+      lang: 'fr-FR',
+      timeoutMs: 10000,
+      onInterim: (text) => { if (runId === state.oralRunId) { state.oralInterim = text; setInterim(text); } },
+    });
+    if (runId !== state.oralRunId) return;
+    state.busy = false;
+    state.listening = false;
+    state.listenEngine = null;
+    const alts = (rec.alternatives && rec.alternatives.length ? rec.alternatives : [{ transcript: rec.text, confidence: null }])
+      .filter((a) => a.transcript && a.transcript.trim());
+    if (!alts.length) {
+      state.oralError = 'Aucune parole détectée. Réessaie en parlant plus fort.';
+      render();
+      return;
+    }
+    const th = passThreshold();
+    let best = null;
+    for (const a of alts) {
+      const g = gradeAnswer(a.transcript, item.l2, th);
+      if (!best || g.similarity > best.sim) best = { transcript: a.transcript.trim(), sim: g.similarity, pass: g.verdict === 'pass' };
+    }
+    const wPass = gradeWritten(state.writtenText, item.l2).pass;
+    finishQuestion('read_speak', wPass && best.pass, [
+      { key: 'written', label: 'Traduction française', expected: item.l2, user: state.writtenText, pass: wPass, exact: true },
+      { key: 'oral', label: 'Confirmation orale', expected: item.l2, user: best.transcript, sim: best.sim, pass: best.pass, engine: 'browser' },
+    ]);
+  } catch (err) {
+    if (runId !== state.oralRunId) return;
+    state.busy = false;
+    state.listening = false;
+    state.listenEngine = null;
+    state.oralError = oralErrorMessage(err);
+    render();
+  }
 }
 
 // Partial DOM updates while listening (avoids re-rendering the whole card)
@@ -661,9 +747,7 @@ function oralPanelHTML() {
   else if (state.busy && engine === 'recorder') statusText = '🔴 Enregistrement en cours… parle maintenant.';
   else if (state.busy) statusText = state.whisper.active ? `Whisper : ${state.whisper.label || 'traitement…'}` : 'Traitement en cours…';
   else if (state.oralError) { statusText = state.oralError; statusCls = 'error'; }
-  else statusText = browserSTTSupported()
-    ? 'Prêt · le navigateur reconnaît la parole (0 Mo) ; Whisper prend le relais en cas d’échec.'
-    : 'Prêt · reconnaissance du navigateur indisponible, Whisper sera utilisé (CDN + cache navigateur).';
+  else statusText = `Prêt · Whisper ${shortModel(state.settings.whisperModel)} note la probabilité de chaque mot attendu (moyenne ≥ ${thresholdPctLabel()}, chaque mot ≥ ${floorPctLabel()}).`;
 
   const canStop = state.busy && engine === 'recorder';
   const micLabel = state.busy
@@ -674,7 +758,7 @@ function oralPanelHTML() {
   return `
     <div class="oral-panel" id="oralPanelSlotInner">
       <h3>🎤 Étape 2 · Confirme à l’oral</h3>
-      <p class="sub">Lis la phrase française à voix haute. La reconnaissance vocale compare ce que tu dis à la phrase attendue (seuil ${thresholdPctLabel()}, accents et ponctuation ignorés).</p>
+      <p class="sub">Lis la phrase française à voix haute. Whisper compare l’enregistrement à la phrase attendue et donne une probabilité à chaque mot (accents et ponctuation ignorés). La question est juste si la moyenne des mots atteint ${thresholdPctLabel()} et si aucun mot n’est sous ${floorPctLabel()}.</p>
       <div class="mic-row">
         <button class="btn btn-record ${state.busy ? 'recording' : ''}" id="btnMic" type="button" ${micDisabled ? 'disabled' : ''}>
           <span class="rec-dot" aria-hidden="true"></span>${micLabel}
@@ -688,6 +772,9 @@ function oralPanelHTML() {
       </div>
       <div class="fallback-actions">
         <button class="btn btn-small btn-ghost" id="btnSkipOral" type="button" ${state.busy ? 'disabled' : ''}>Passer l’oral (question comptée fausse)</button>
+        ${state.browserFallback && !state.busy && browserSTTSupported()
+          ? '<button class="btn btn-small" id="btnBrowserFallback" type="button">Utiliser la reconnaissance du navigateur (secours)</button>'
+          : ''}
       </div>
     </div>`;
 }
@@ -697,6 +784,8 @@ function bindOralPanel() {
   if (mic) mic.addEventListener('click', onMicClick);
   const skip = $('#btnSkipOral');
   if (skip) skip.addEventListener('click', skipQuestion);
+  const fb = $('#btnBrowserFallback');
+  if (fb) fb.addEventListener('click', startBrowserFallback);
 }
 
 function onMicClick() {
@@ -843,6 +932,7 @@ function render() {
     setVoiceWarning(currentVoiceWarning());
     syncIdleAudioStatus();
   }
+  if (state.phase === 'oral' && !isQuiet()) syncIdleOralAudioStatus();
 }
 
 function answerListenHTML(item) {
@@ -952,31 +1042,112 @@ function answerReadHTML(item) {
     </form>`;
 }
 
+function setOralAudioStatus(text, cls = '') {
+  const node = $('#oralAudioStatus');
+  if (!node) return;
+  node.textContent = text;
+  node.className = `audio-status ${cls}`;
+}
+
+function syncIdleOralAudioStatus() {
+  if (state.phase !== 'oral') return;
+  const node = $('#oralAudioStatus');
+  if (!node) return;
+  if (!tts.supported) { node.textContent = 'Synthèse vocale non prise en charge'; node.className = 'audio-status warn'; return; }
+  const st = tts.status();
+  if (!st.voice) { node.textContent = '⚠️ Pas de voix française détectée'; node.className = 'audio-status warn'; }
+  else { node.textContent = `Voix : ${st.voice} (${st.lang})`; node.className = 'audio-status'; }
+}
+
+function playOralAudio() {
+  if (isQuiet()) return;
+  if (!state.current || state.phase !== 'oral') return;
+  if (!tts.supported) { setOralAudioStatus('Synthèse vocale non prise en charge', 'warn'); return; }
+  tts.refresh();
+  const rate = state.settings.slow ? 0.75 : 1;
+  const st = tts.status();
+  if (!st.voice) setOralAudioStatus('⚠️ Lecture sans voix française (voix par défaut, souvent anglaise)…', 'warn');
+  else setOralAudioStatus(`${rate < 1 ? 'Lecture lente (0,75×)' : 'Lecture'}… · ${st.voice} (${st.lang})`, 'playing');
+  tts.speak(state.current.item.l2, {
+    rate,
+    onEnd: (res) => {
+      if (state.phase !== 'oral') return;
+      if (!res.ok) setOralAudioStatus(ttsErrorText(res.error), 'warn');
+      else if (!res.french) setOralAudioStatus('⚠️ Phrase lue SANS voix française (voix par défaut, probablement anglaise)', 'warn');
+      else setOralAudioStatus(`Voix : ${res.voice || 'française'} (${res.lang || 'fr'})`, '');
+    },
+  });
+}
+
 function oralPhaseHTML(item) {
   return `
     <p class="prompt">Étape 2 · Confirme la phrase française à l’oral.
-      <small>La traduction écrite et la confirmation orale sont corrigées ensemble à la fin. Seuil : ${thresholdPctLabel()}.</small>
+      <small>La traduction écrite et la confirmation orale sont corrigées ensemble à la fin. Moyenne ≥ ${thresholdPctLabel()} · chaque mot ≥ ${floorPctLabel()}.</small>
     </p>
     <div class="source-sentence source-en" lang="en">${esc(item.l1)}</div>
     <div class="mini-written"><span class="lbl">Ta traduction</span> <span lang="fr">${esc(state.writtenText)}</span></div>
+    <div class="audio-row">
+      <button class="btn" id="btnPlayOral" type="button">🔊 Écouter la phrase en français</button>
+      <button class="slow-toggle" id="btnSlowOral" type="button" aria-pressed="${state.settings.slow}">
+        <input type="checkbox" ${state.settings.slow ? 'checked' : ''} tabindex="-1" aria-hidden="true"> 🐢 0,75×
+      </button>
+      <span class="audio-status" id="oralAudioStatus">Voix…</span>
+    </div>
     <div id="oralPanelSlot">${oralPanelHTML()}</div>`;
 }
 
 function stageBlockHTML(st, idx) {
   const icon = st.skipped ? '⏭️' : (st.pass ? '✓' : '✗');
   const cls = st.skipped ? 'skip' : (st.pass ? 'pass' : 'fail');
-  const pill = st.skipped ? '<span class="pct-pill">passé</span>' : `<span class="pct-pill">${pct(st.sim)}</span>`;
-  const note = st.user != null ? accentNoteFor(st.user, st.expected) : '';
-  const userVal = st.skipped ? '<em>— passé —</em>' : esc(clip(st.user ?? '', 220));
-  const engine = st.engine ? ` <span class="engine-tag">${esc(engineLabel(st.engine))}</span>` : '';
-  const userLabel = st.key === 'oral' ? 'Entendu' : 'Ta réponse';
+  const isExact = st.exact === true;
+  const th = passThreshold(), fl = oralFloor();
+  let pill;
+  if (st.skipped) pill = '<span class="pct-pill">passé</span>';
+  else if (isExact) pill = `<span class="pct-pill">${st.pass ? 'exact' : 'faux'}</span>`;
+  else if (Array.isArray(st.words)) pill = `<span class="pct-pill">moyenne ${pct(st.score ?? 0)}</span>`;
+  else pill = `<span class="pct-pill">${pct(st.sim ?? 0)}</span>`;
+
+  const lang = st.key === 'translation' ? 'en' : 'fr';
+  let body = '';
+  if (Array.isArray(st.words)) {
+    const chips = st.words.map((w) => {
+      const c = w.confidence;
+      const band = c >= th ? 'ok' : (c >= fl ? 'mid' : 'bad');
+      return `<span class="word-chip ${band}" title="Probabilité que ce mot attendu ait été prononcé correctement"><span class="w">${esc(w.word)}</span><b>${Math.round(c * 100)} %</b></span>`;
+    }).join('');
+    body = `
+      <div class="compare-row"><span class="lbl">Attendu</span><span class="val expected" lang="fr">${esc(st.expected)}</span></div>
+      <div class="word-chips">${chips}</div>
+      <div class="oral-summary">Moyenne <strong>${pct(st.score ?? 0)}</strong> (seuil ${pct(th)}) · minimum <strong>${pct(st.min ?? 0)}</strong> (plancher ${pct(fl)}) <span class="engine-tag">${esc(engineLabel(st.engine))}${st.model ? ' · ' + esc(shortModel(st.model)) : ''}</span></div>`;
+  } else if (isExact) {
+    const showUser = !st.skipped && st.user != null;
+    let expectedHTML = esc(st.expected);
+    let userHTML = st.skipped ? '<em>— passé —</em>' : esc(clip(st.user ?? '', 260));
+    let note = '';
+    if (showUser && !st.pass) {
+      const d = writtenDiff(st.user, st.expected);
+      expectedHTML = d.expectedHtml;
+      userHTML = d.userHtml;
+      note = 'Les mots surlignés diffèrent de la réponse attendue (accents, casse et ponctuation ignorés).';
+    } else if (showUser) {
+      note = accentNoteFor(st.user, st.expected);
+    }
+    body = `
+      <div class="compare-row"><span class="lbl">Attendu</span><span class="val expected" lang="${lang}">${expectedHTML}${note ? `<span class="accent-note">${esc(note)}</span>` : ''}</span></div>
+      <div class="compare-row"><span class="lbl">Ta réponse</span><span class="val">${userHTML}</span></div>`;
+  } else {
+    const note = st.user != null ? accentNoteFor(st.user, st.expected) : '';
+    const userVal = st.skipped ? '<em>— passé —</em>' : esc(clip(st.user ?? '', 220));
+    const engine = st.engine ? ` <span class="engine-tag">${esc(engineLabel(st.engine))}</span>` : '';
+    body = `
+      <div class="compare-row"><span class="lbl">Attendu</span><span class="val expected" lang="${lang}">${esc(st.expected)}${note ? `<span class="accent-note">${esc(note)}</span>` : ''}</span></div>
+      <div class="compare-row"><span class="lbl">Entendu</span><span class="val">${userVal}${engine}</span></div>`;
+  }
+
   return `
     <div class="stage-block ${cls}">
       <h4><span class="stage-icon" aria-hidden="true">${icon}</span> ${idx + 1}. ${esc(st.label)} ${pill}</h4>
-      <div class="answer-compare">
-        <div class="compare-row"><span class="lbl">Attendu</span><span class="val expected" lang="${st.key === 'translation' ? 'en' : 'fr'}">${esc(st.expected)}${note ? `<span class="accent-note">${esc(note)}</span>` : ''}</span></div>
-        <div class="compare-row"><span class="lbl">${userLabel}</span><span class="val">${userVal}${engine}</span></div>
-      </div>
+      <div class="answer-compare">${body}</div>
     </div>`;
 }
 
@@ -1043,6 +1214,21 @@ function bindCardEvents() {
     const master = $('#setSlow');
     if (master) master.checked = state.settings.slow;
     if (e.target?.id === 'btnSlow' || e.target?.closest?.('#btnSlow')) playCurrentAudio();
+  });
+  $('#btnPlayOral')?.addEventListener('click', () => { state.audioUnlocked = true; playOralAudio(); });
+  $('#btnSlowOral')?.addEventListener('click', (e) => {
+    state.settings.slow = !state.settings.slow;
+    persistSettings();
+    for (const id of ['#btnSlowOral', '#btnSlow']) {
+      const btn = $(id);
+      if (!btn) continue;
+      btn.setAttribute('aria-pressed', String(state.settings.slow));
+      const cb = btn.querySelector('input');
+      if (cb) cb.checked = state.settings.slow;
+    }
+    const master = $('#setSlow');
+    if (master) master.checked = state.settings.slow;
+    if (e.target?.id === 'btnSlowOral' || e.target?.closest?.('#btnSlowOral')) playOralAudio();
   });
   $('#btnSkip')?.addEventListener('click', skipQuestion);
   $('#btnHint')?.addEventListener('click', () => { state.hintShown = true; render(); focusAnswer(); });
@@ -1119,6 +1305,8 @@ function syncSettingsUI() {
   el.setSlow.checked = !!s.slow;
   el.setThreshold.value = String(Math.round(passThreshold() * 100));
   el.thresholdValue.textContent = thresholdPctLabel();
+  el.setFloor.value = String(Math.round(oralFloor() * 100));
+  el.floorValue.textContent = floorPctLabel();
   el.setWhisperModel.value = s.whisperModel;
   el.setAutoPlay.disabled = !!s.quiet;
   el.setSlow.disabled = !!s.quiet;
@@ -1153,10 +1341,19 @@ function bindStaticEvents() {
 
   el.setThreshold.addEventListener('input', () => {
     let p = Number(el.setThreshold.value);
-    if (!Number.isFinite(p)) p = 80;
+    if (!Number.isFinite(p)) p = 90;
     p = Math.max(50, Math.min(100, Math.round(p)));
     state.settings.threshold = p / 100;
     el.thresholdValue.textContent = `${p} %`;
+    persistSettings();
+  });
+
+  el.setFloor.addEventListener('input', () => {
+    let p = Number(el.setFloor.value);
+    if (!Number.isFinite(p)) p = 50;
+    p = Math.max(0, Math.min(100, Math.round(p)));
+    state.settings.oralFloor = p / 100;
+    el.floorValue.textContent = `${p} %`;
     persistSettings();
   });
 
@@ -1244,6 +1441,8 @@ async function init() {
   el.setSlow = $('#setSlow');
   el.setThreshold = $('#setThreshold');
   el.thresholdValue = $('#thresholdValue');
+  el.setFloor = $('#setFloor');
+  el.floorValue = $('#floorValue');
   el.setWhisperModel = $('#setWhisperModel');
   el.ttsInfo = $('#ttsInfo');
   el.sttInfo = $('#sttInfo');

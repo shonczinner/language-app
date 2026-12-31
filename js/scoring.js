@@ -154,7 +154,8 @@ export const DEFAULT_SETTINGS = {
   quiet: false,              // silent mode: TTS and STT disabled (reading/writing only)
   autoPlay: true,
   slow: false,
-  threshold: 0.8,            // pass threshold (0.5..1.0) for every stage
+  threshold: 0.9,            // oral: minimum average word confidence (0.5..1.0)
+  oralFloor: 0.5,            // oral: minimum confidence for each word (0..1)
   whisperModel: 'onnx-community/whisper-tiny',
 };
 

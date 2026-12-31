@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {
   normalizeAnswer, stripAccents, similarity, gradeAnswer, isExactIgnoringAccents,
 } from '../js/normalize.js';
+import { geometricMean, meanConfidence, judgeOral, tokenProbability, displayWord } from '../js/oral.js';
 import {
   WINDOW, zeroHistory, getHistory, getScore, recordAttempt, overallMastery,
   comboWeight, pickWeighted, pickCombo, summarize, TASKS,
@@ -159,8 +160,41 @@ test('task ids stay stable (used as localStorage keys)', () => {
   assert.deepEqual(TASKS, ['listen_translate', 'read_speak']);
 });
 
-test('default settings: quiet mode off, threshold 80 %, no legacy listen mode', () => {
+test('default settings: quiet mode off, oral threshold 90 %, floor 50 %, no legacy listen mode', () => {
   assert.equal(DEFAULT_SETTINGS.quiet, false);
-  assert.equal(DEFAULT_SETTINGS.threshold, 0.8);
+  assert.equal(DEFAULT_SETTINGS.threshold, 0.9);
+  assert.equal(DEFAULT_SETTINGS.oralFloor, 0.5);
   assert.equal('listenMode' in DEFAULT_SETTINGS, false);
+});
+
+test('oral helpers: token probabilities, geometric word confidence, judge rule (mean >= threshold AND every word >= floor)', () => {
+  // softmax over 3 vocab entries: logits [0, ln(3), 0] -> probs [1/5, 3/5, 1/5]
+  const logits = [0, Math.log(3), 0];
+  assert.ok(Math.abs(tokenProbability(logits, 0, 3, 1) - 0.6) < 1e-9);
+  assert.ok(Math.abs(tokenProbability(logits, 0, 3, 0) - 0.2) < 1e-9);
+  assert.equal(tokenProbability(logits, 0, 3, 5), 0);
+  assert.equal(tokenProbability(null, 0, 3, 0), 0);
+
+  assert.ok(Math.abs(geometricMean([1, 1]) - 1) < 1e-12);
+  assert.ok(Math.abs(geometricMean([0.25, 1]) - 0.5) < 1e-12);
+  assert.equal(geometricMean([]), 0);
+  assert.equal(geometricMean([0, 0.9]), 0);
+  assert.ok(Math.abs(meanConfidence([{ confidence: 0.8 }, { confidence: 1 }]) - 0.9) < 1e-12);
+
+  const good = [{ word: 'ce', confidence: 0.95 }, { word: 'mur', confidence: 0.92 }];
+  assert.equal(judgeOral(good, 0.9, 0.5).pass, true);
+  // mean passes (0.917) but one word below floor (0.4) -> fail
+  const lowWord = [{ word: 'ce', confidence: 1.0 }, { word: 'mur', confidence: 1.0 }, { word: 'de', confidence: 0.4 }];
+  const j = judgeOral(lowWord, 0.9, 0.5);
+  assert.equal(j.pass, false);
+  assert.ok(j.score > 0.79 && j.score < 0.81 && j.min === 0.4);
+  // mean below threshold -> fail even if all words above floor
+  assert.equal(judgeOral([{ word: 'a', confidence: 0.85 }, { word: 'b', confidence: 0.85 }], 0.9, 0.5).pass, false);
+  // thresholds are adjustable
+  assert.equal(judgeOral([{ word: 'a', confidence: 0.75 }, { word: 'b', confidence: 0.75 }], 0.7, 0.5).pass, true);
+  assert.equal(judgeOral([{ word: 'a', confidence: 0.75 }, { word: 'b', confidence: 0.4 }], 0.7, 0.5).pass, false);
+  assert.equal(judgeOral([], 0.9, 0.5).pass, false);
+
+  assert.equal(displayWord('froide.'), 'froide');
+  assert.equal(displayWord('«bonjour»'), 'bonjour');
 });

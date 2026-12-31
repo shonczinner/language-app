@@ -30,11 +30,12 @@ export function listenBrowser({ lang = 'fr-FR', timeoutMs = 10000, onInterim, on
     try { rec = new SR(); } catch (e) { reject(new STTError('unsupported', String(e?.message || e))); return; }
     rec.lang = lang;
     rec.interimResults = true;
-    rec.maxAlternatives = 1;
+    rec.maxAlternatives = 5;
     rec.continuous = false;
 
     let finalText = '';
     let interimText = '';
+    let alternatives = [];
     let settled = false;
 
     const finish = (err, text) => {
@@ -43,7 +44,11 @@ export function listenBrowser({ lang = 'fr-FR', timeoutMs = 10000, onInterim, on
       clearTimeout(timer);
       try { rec.onresult = rec.onerror = rec.onend = null; rec.stop(); } catch { /* ignore */ }
       if (err) reject(err);
-      else resolve({ text: (text ?? finalText).trim(), engine: 'browser' });
+      else {
+        const resolvedText = (text ?? finalText).trim();
+        if (!alternatives.length && resolvedText) alternatives = [{ transcript: resolvedText, confidence: null }];
+        resolve({ text: resolvedText, alternatives, engine: 'browser' });
+      }
     };
 
     const timer = setTimeout(() => {
@@ -55,8 +60,19 @@ export function listenBrowser({ lang = 'fr-FR', timeoutMs = 10000, onInterim, on
       let interim = '';
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const res = e.results[i];
-        if (res.isFinal) finalText += res[0].transcript;
-        else interim += res[0].transcript;
+        if (res.isFinal) {
+          finalText += res[0].transcript;
+          // Keep every alternative: the app grades the best one against the expected sentence.
+          for (let k = 0; k < res.length; k++) {
+            const alt = res[k];
+            alternatives.push({
+              transcript: String(alt.transcript || '').trim(),
+              confidence: typeof alt.confidence === 'number' && alt.confidence > 0 ? alt.confidence : null,
+            });
+          }
+        } else {
+          interim += res[0].transcript;
+        }
       }
       interimText = interim;
       try { onInterim?.((finalText + interim).trim()); } catch { /* ignore */ }
@@ -193,10 +209,20 @@ export class WhisperClient {
 
   preload(model) { return this._call({ type: 'preload', model }); }
 
-  async transcribe(audio, { model, language = 'fr' } = {}) {
+  /**
+   * Ground-truth oral scoring: the worker feeds the expected sentence to the
+   * Whisper decoder and returns per-word probabilities from the model's logits.
+   * Resolves to { words: [{word, confidence}], device, model }.
+   */
+  async score(audio, { model, text, language = 'fr' } = {}) {
     if (!model) throw new STTError('whisper', 'No Whisper model selected.');
-    const res = await this._call({ type: 'transcribe', model, language, audio });
-    return (res.text || '').trim();
+    if (!text) throw new STTError('whisper', 'No expected text to score against.');
+    const res = await this._call({ type: 'score', model, language, text, audio });
+    return {
+      words: Array.isArray(res.words) ? res.words : [],
+      device: res.device || null,
+      model: res.model || model,
+    };
   }
 }
 

@@ -35,9 +35,11 @@
       <fieldset class="setting-group">
         <legend>Mode silencieux &amp; seuil de réussite</legend>
         <label class="check"><input type="checkbox" id="setQuiet"> <span><strong>Mode silencieux</strong><small>Désactive le TTS et le STT (aucun son, aucun micro). Question 1 : lis le français → écris l’anglais. Question 2 : lis l’anglais → écris le français.</small></span></label>
-        <label class="field-label" for="setThreshold">Seuil de réussite : <strong id="thresholdValue">80 %</strong></label>
-        <input type="range" id="setThreshold" min="50" max="100" step="5" value="80" class="threshold-range">
-        <p class="hint">Chaque étape est comparée à la phrase attendue (accents ignorés). Une étape est juste si la similarité atteint le seuil, sinon elle est fausse — pas de demi-mesure ni de validation manuelle.</p>
+        <label class="field-label" for="setThreshold">Seuil global de l’oral (moyenne des mots) : <strong id="thresholdValue">90 %</strong></label>
+        <input type="range" id="setThreshold" min="50" max="100" step="5" value="90" class="threshold-range">
+        <label class="field-label" for="setFloor">Minimum par mot à l’oral : <strong id="floorValue">50 %</strong></label>
+        <input type="range" id="setFloor" min="0" max="100" step="5" value="50" class="threshold-range">
+        <p class="hint"><strong>Écrit :</strong> correspondance exacte avec la phrase attendue (accents, casse, ponctuation et élisions ignorés ; toute faute de mot ou de grammaire compte faux) — pas de validation manuelle. <strong>Oral :</strong> Whisper note la probabilité de chaque mot attendu ; la question est juste si la moyenne atteint le seuil global et si aucun mot n’est sous le minimum par mot.</p>
       </fieldset>
 
       <fieldset class="setting-group">
@@ -56,7 +58,7 @@
       <fieldset class="setting-group">
         <legend>Reconnaissance vocale (confirmation orale)</legend>
         <div id="sttInfo" class="info">Reconnaissance : vérification…</div>
-        <label class="field-label" for="setWhisperModel">Modèle Whisper de secours (fallback / hors-ligne, désactivé en mode silencieux)</label>
+        <label class="field-label" for="setWhisperModel">Modèle Whisper pour l’oral (désactivé en mode silencieux)</label>
         <select id="setWhisperModel">
           <option value="onnx-community/whisper-tiny">Whisper Tiny — ~40–75 Mo (rapide)</option>
           <option value="onnx-community/whisper-base">Whisper Base — ~80–150 Mo (plus précis)</option>
@@ -72,13 +74,13 @@
           <div class="bar"><div class="bar-fill" id="whisperProgressFill"></div></div>
           <div id="whisperProgressLabel" class="info small"></div>
         </div>
-        <p class="hint">Le navigateur essaie d'abord sa reconnaissance intégrée (0 Mo). En cas d'échec ou d'absence de support, Whisper est chargé depuis le CDN Hugging Face et mis en cache par le navigateur — aucun modèle n'est stocké sur ce site.</p>
+        <p class="hint">L’oral est noté en confrontant l’enregistrement à la phrase attendue (probabilité de chaque mot). Whisper est chargé depuis le CDN Hugging Face et mis en cache par le navigateur — aucun modèle n’est stocké sur ce site. La reconnaissance intégrée du navigateur (0 Mo) ne sert qu’en secours si Whisper ne peut pas se charger. Tiny est le plus léger ; Base/Small donnent de meilleures probabilités.</p>
       </fieldset>
 
       <fieldset class="setting-group">
         <legend>Correction &amp; données</legend>
-        <p class="info">Les accents ne sont <strong>pas</strong> pénalisés : « ete » est accepté pour « été ». La bonne réponse est toujours affichée avec ses accents. Une étape est <strong>juste</strong> si sa similarité atteint le seuil (80 % par défaut), sinon elle est <strong>fausse</strong>. Une question n’est juste que si toutes ses étapes sont justes.</p>
-        <p class="info">Question 1 : audio français → dictée française → traduction anglaise. Question 2 : texte anglais → traduction française écrite → confirmation orale (STT).</p>
+        <p class="info">Les accents ne sont <strong>pas</strong> pénalisés : « ete » est accepté pour « été ». La bonne réponse est toujours affichée avec ses accents. Une question n’est juste que si <strong>toutes ses étapes</strong> sont justes : écrit = correspondance exacte ; oral = moyenne des probabilités par mot ≥ seuil global et chaque mot ≥ minimum par mot.</p>
+        <p class="info">Question 1 : audio français → dictée française → traduction anglaise. Question 2 : texte anglais → traduction française écrite → confirmation orale (Whisper, score de chaque mot ; reconnaissance du navigateur en secours si Whisper ne se charge pas).</p>
         <p class="info">Les scores sont enregistrés uniquement dans ce navigateur (<code>localStorage</code>), fenêtre glissante de 10 essais par phrase × tâche.</p>
         <button id="btnResetProgress" class="btn btn-small btn-danger" type="button">Réinitialiser toute la progression</button>
       </fieldset>
