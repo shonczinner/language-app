@@ -1,0 +1,184 @@
+# Écoute & Écris — French listening, dictation & writing drills
+
+A tiny static app (GitHub Pages friendly, **~150 KB of published files**) for drilling
+French with **1,000 lemmas**, a **rolling 10-attempt score** per sentence × task, zero-storage
+browser TTS, and a two-tier STT router with a cached Whisper fallback.
+
+## What is implemented
+
+| Plan item | Where |
+|---|---|
+| Offline dataset pipeline (Lexique top-1000 lemmas → validated sentences → minimum set cover) | `scripts/top_lemmas.py`, `scripts/make_lexicon.py`, `scripts/fr_lexicon.py`, `scripts/build_dataset.py`, `scripts/validate_dataset.py`, `scripts/raw/*.txt` |
+| Dataset | `data/sentences.json` — **528 sentences, 1000/1000 lemmas covered, 96 KB** |
+| Rolling 10-attempt scorer `0–10` per sentence × task + overall mastery + weighted sampling | `js/scoring.js`, tests in `tests/core.test.mjs` |
+| Core UI: dictation, listening translation, written translation + oral confirmation, progress panel, settings | `index.html`, `css/styles.css`, `js/app.js` |
+| Zero-storage TTS via `window.speechSynthesis`, 0.75× slow mode, French-voice check | `js/tts.js` |
+| STT tier 1: browser `SpeechRecognition` / `webkitSpeechRecognition` | `js/stt.js` (`listenBrowser`) |
+| STT tier 2: Transformers.js Whisper in a module Web Worker (WebGPU → WASM fallback), Hugging Face CDN weights, browser cache, progress bar + cache indicator | `js/whisper-worker.js`, `js/stt.js` (`WhisperClient`, `startRecording`, `blobTo16kMono`) |
+| Accent-insensitive grading, display always with accents, word-level fuzzy Levenshtein (≥ .80 pass, .60–.79 borderline, < .60 fail) | `js/normalize.js` |
+| GitHub Pages workflow | `.github/workflows/pages.yml` |
+
+## Using the app
+
+Open the site (see *Run locally* or *Deploy*), then:
+
+- **Entraînement** — one drill at a time, drawn by weighted sampling
+  `weight = (1 − p)² + 0.02`; a `0/10` combo is ~50× more likely than a `10/10` one
+  (0.02 floor so mastered items still resurface occasionally). The same sentence is never
+  shown twice in a row when alternatives exist.
+- **Réglages** — choose the listening exercise, slow mode, auto-play, Whisper model,
+  preload Whisper, voice status, reset progress.
+- **Progression** — overall mastery, mastered / in-progress / untouched combo counts,
+  per-task score totals, and the filterable list of all 528 sentences with both badges.
+
+### Exercise types
+
+1. **`listen_translate` (Écoute)** — two modes selectable in *Réglages*:
+   - **Dictée française** *(default)*: hear French TTS → type the French sentence →
+     graded against `l2`; the English meaning and the correctly accented sentence are
+     revealed.
+   - **Traduction anglaise**: hear French TTS → type the English translation → graded
+     against `l1`; the original French sentence is revealed.
+   - Replay any time with **▶ Écouter**; toggle **🐢 0,75×** for slow playback.
+2. **`read_speak` (Écris & parle)** — the English sentence `l1` is shown (optional
+   one-word hint). Type the French translation, graded against `l2` (accents ignored).
+   - Written pass → **oral confirmation** step: record yourself saying the French
+     sentence. Browser SpeechRecognition is tried first; if unsupported or it fails with a
+     recoverable error (network, no audio capture, service not allowed…), the recording is
+     sent to the Whisper worker instead. The transcript is graded against `l2` with the
+     same 80 % / 60 % thresholds.
+   - Written fail → scored `0`, correct French revealed. Written borderline → retry or
+     override. Oral borderline → retry oral, count right, or count wrong.
+   - **Continuer sans micro** validates the written answer alone (useful on desktop
+     without a microphone).
+
+### Accents
+
+Typing without accents is never penalised: `ete` matches `été`, `ca` matches `ça`,
+`oeur` matches `cœur`; case, punctuation, apostrophes and hyphens are also normalised
+(`l eau` = `l'eau` = `leau`, `peut etre` = `peut-être`). **The expected answer is always
+displayed with its proper accents**, and when only accents/punctuation differed the
+feedback says so explicitly.
+
+### Word bank
+
+There is intentionally **no visible word bank**: all writing answers are free typing.
+The dataset schema only carries `id`, `l2`, `l1`, `lemmas`.
+
+## Scoring engine
+
+`localStorage` key `langapp.v1.progress`:
+
+```json
+{
+  "s001": {
+    "listen_translate": [0,0,0,0,0,0,0,0,0,0],
+    "read_speak": [0,0,0,0,0,0,0,0,0,0]
+  }
+}
+```
+
+- On each graded attempt: `history.push(result); history.shift();` where result ∈ {0, 1}.
+- `score = sum(history)` ∈ `0…10`, `p = score / 10`.
+- Starts at 0; first right → 1; ten straight rights → 10; one miss at 10 → 9.
+- `read_speak` records only once, at the end of the combo (after the oral step), so a
+  written pass followed by an oral fail records 0.
+- Overall mastery = `Σ scores / (N × 2 × 10)`.
+- Badges: `Dictée 3/10` (or `Écoute → EN 3/10`) and `Écris & parle 4/10` are shown on every
+  card, and for every sentence in the Progression view.
+
+## Dataset pipeline
+
+Source of truth for the vocabulary: **Lexique 3.83** (French film + book frequencies),
+filtered to a clean top-1000 lemma list (`data/top1000.json`, POS: nouns, verbs, adjectives,
+adverbs, pronouns, prepositions, conjunctions, articles). Vulgar/insulting words, pure
+interjections and clitic artefacts (`j'`, `l'`, `s'`…) are excluded and replaced by the next
+clean lemmas. `data/lexicon_forms.json` is a compact inflected-form → lemma map (10.5k forms,
+240 KB) derived from Lexique so validation works offline.
+
+`scripts/raw/*.txt` contains **752 hand-written candidate sentences** (4–10 words, each with
+an English translation), written against the allowed lemma list. `scripts/build_dataset.py`:
+
+1. Lemmatises every token (elisions `l'`, `j'`, `qu'`… resolve to `le`, `je`, `que`;
+   ambiguous forms such as `est`, `suis`, `été`, `partie` contribute all their possible
+   top-1000 lemmas).
+2. Rejects sentences with unknown/out-of-list tokens, length outside 4–10 words, missing
+   translation, or duplicates.
+3. Solves **minimum set cover** over the 1,000 lemmas (ILP via `scipy.optimize.milp`/HiGHS
+   when SciPy is available, greedy fallback otherwise), then prunes any redundant sentence.
+4. Orders sentences by first appearance in the thematic raw files and assigns ids
+   `s001…`.
+
+Result: **528 sentences**, every one 4–10 words and natural, covering **1000/1000 lemmas**.
+This is higher than the original 180–250 target: with a hard 4–10-word limit and only ~3.5
+content lemmas per natural sentence, any exact cover of 1,000 lemmas needs several hundred
+sentences (the ILP proves 528 is the minimum for this candidate pool). The file is still
+only 96 KB, so the published site stays far under the 2 MB target.
+
+```bash
+# regenerate top-1000 list (needs Lexique383.tsv in /tmp/opencode or set LEXIQUE_TSV)
+python3 scripts/top_lemmas.py
+python3 scripts/make_lexicon.py
+# rebuild sentences.json (exact ILP if scipy is importable, else greedy)
+python3 scripts/build_dataset.py
+# validate: coverage, length, vocabulary, duplicates
+python3 scripts/validate_dataset.py
+```
+
+## Run locally
+
+```bash
+python3 -m http.server 8080      # or: npm run serve
+# open http://localhost:8080
+```
+
+An HTTP server is required (ES modules + `fetch` of `data/sentences.json` do not work from
+`file://`).
+
+Tests (pure scoring + normalisation logic, Node 20+):
+
+```bash
+node --test tests/*.test.mjs     # or: npm test
+```
+
+## Deploy to GitHub Pages
+
+The repo is a static site; `.github/workflows/pages.yml` runs the unit tests and dataset
+validation, stages only `index.html`, `css/`, `js/`, `data/sentences.json` and `.nojekyll`
+into `_site/`, and deploys that artifact with `actions/deploy-pages`.
+
+One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub
+Actions**, then push to `main` (or run the workflow manually).
+
+Published footprint: `index.html` + `css/styles.css` + `js/*.js` + `data/sentences.json`
+≈ **150 KB** (well below the 1 GB site / 2 MB repo guidelines). Whisper weights are
+**never** committed: they stream from `https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0`
+(Transformers.js v4) and the model `onnx-community/whisper-tiny` (or `-base` / `-small`)
+from the Hugging Face CDN, then live in the browser Cache Storage bucket
+`transformers-cache` (about 60–75 MB for tiny q8). The UI shows download progress and a
+cache indicator; **Précharger Whisper** fetches the model ahead of time.
+
+### STT routing details
+
+1. Browser tries `SpeechRecognition` / `webkitSpeechRecognition` (`fr-FR`, 10 s timeout).
+2. If unsupported, or it errors with `network`, `audio-capture`, `service-not-allowed`,
+   `language-not-supported` or `start-failed`, the app records up to 10 s with
+   `MediaRecorder` (button toggles ⏹ stop), decodes to 16 kHz mono Float32, and sends it to
+   the Whisper worker.
+3. Worker tries WebGPU + fp16 when `navigator.gpu` yields an adapter; otherwise (or on
+   failure) WASM + q8. Progress events drive the progress bar.
+4. `not-allowed` (microphone permission) and `no-speech` are reported directly instead of
+   downloading a model; the user can retry or continue without a mic.
+
+## Browser notes / limits
+
+- TTS quality depends on installed French voices (Android/iOS/macOS/Windows usually have
+  one; some Linux setups have none). The settings panel reports the selected voice and
+  warns when no French voice exists.
+- Chrome's `SpeechRecognition` sends audio to Google's servers; it is free and zero-storage
+  but may be unavailable offline — that is what the Whisper fallback is for. Firefox
+  typically lacks `SpeechRecognition` and goes straight to Whisper.
+- Whisper Tiny on WASM is CPU-bound (a few seconds to tens of seconds per clip depending
+  on the device); Base/Small are more accurate but heavier. Recording stops automatically
+  after 10 s; tap ⏹ to stop earlier.
+- Progress lives only in this browser's `localStorage`; there is no account or backend.

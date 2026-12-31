@@ -1,0 +1,148 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  normalizeAnswer, stripAccents, similarity, gradeAnswer, isExactIgnoringAccents,
+} from '../js/normalize.js';
+import {
+  WINDOW, zeroHistory, getHistory, getScore, recordAttempt, overallMastery,
+  comboWeight, pickWeighted, pickCombo, summarize, TASKS,
+  loadProgress, saveProgress, resetProgress, PROGRESS_KEY,
+} from '../js/scoring.js';
+
+function memoryStorage() {
+  const m = new Map();
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k),
+    _map: m,
+  };
+}
+
+test('normalisation ignores accents, case, punctuation and elision spacing', () => {
+  assert.equal(stripAccents('Été, où ça ? Cœur'), 'Ete, ou ca ? Coeur');
+  assert.equal(normalizeAnswer('  Je bois de l’eau froide. '), 'je bois de leau froide');
+  assert.equal(normalizeAnswer("L'homme dont je te parle est ici !"), 'lhomme dont je te parle est ici');
+  assert.ok(isExactIgnoringAccents('ete', 'été'));
+  assert.ok(isExactIgnoringAccents('Je bois de l eau froide', "Je bois de l'eau froide."));
+  assert.ok(isExactIgnoringAccents('peut etre', 'peut-être'));
+  assert.ok(isExactIgnoringAccents("I'm drinking water", 'I am drinking water'));
+});
+
+test('similarity thresholds: pass >= .80, borderline .60-.79, fail < .60', () => {
+  assert.equal(gradeAnswer('Je bois de l eau froide', "Je bois de l'eau froide.").verdict, 'pass');
+  assert.equal(gradeAnswer('je bois de leau froide', "Je bois de l'eau froide.").verdict, 'pass');
+  assert.equal(gradeAnswer('Je bois une eau froide', "Je bois de l'eau froide.").verdict, 'pass'); // 4/5 words
+  assert.equal(gradeAnswer('Je mange du pain', "Je bois de l'eau froide.").verdict, 'fail');
+  const b = gradeAnswer('Je bois eau froide', "Je bois de l'eau froide.");
+  assert.ok(b.similarity >= 0.6 && b.similarity < 0.8, `expected borderline, got ${b.similarity}`);
+  assert.equal(b.verdict, 'borderline');
+  assert.equal(gradeAnswer('', "Je bois de l'eau froide.").verdict, 'fail');
+  // one-letter typo still passes
+  assert.equal(gradeAnswer('Je bois de l eau frode', "Je bois de l'eau froide.").verdict, 'pass');
+  assert.ok(similarity('bonjour', 'bonjour') === 1);
+});
+
+test('rolling score: 10-attempt pessimistic window', () => {
+  const p = {};
+  assert.deepEqual(getHistory(p, 's001', 'listen_translate'), zeroHistory());
+  assert.equal(getScore(p, 's001', 'listen_translate'), 0);
+
+  let r = recordAttempt(p, 's001', 'listen_translate', 0);
+  assert.equal(r.score, 0);
+  r = recordAttempt(p, 's001', 'listen_translate', 1);
+  assert.equal(r.score, 1);
+  assert.deepEqual(r.history.slice(-3), [0, 0, 1]);
+
+  for (let i = 0; i < 9; i++) r = recordAttempt(p, 's001', 'listen_translate', 1);
+  assert.equal(r.score, 10);
+  assert.equal(r.p, 1);
+
+  // one miss at 10 -> 9 (the oldest 1 is shifted out, 0 enters)
+  r = recordAttempt(p, 's001', 'listen_translate', 0);
+  assert.equal(r.score, 9);
+  assert.equal(r.history.length, WINDOW);
+  // the next right -> 9 as well (0 still inside the window)
+  r = recordAttempt(p, 's001', 'listen_translate', 1);
+  assert.equal(r.score, 9);
+  // ten more rights -> back to 10
+  for (let i = 0; i < 10; i++) r = recordAttempt(p, 's001', 'listen_translate', 1);
+  assert.equal(r.score, 10);
+
+  // coarser: 10 consecutive rights from scratch = 10
+  const q = {};
+  for (let i = 0; i < 10; i++) r = recordAttempt(q, 's002', 'read_speak', 1);
+  assert.equal(r.score, 10);
+  r = recordAttempt(q, 's002', 'read_speak', 0);
+  assert.equal(r.score, 9);
+});
+
+test('tasks are independent per sentence and overall mastery is normalised', () => {
+  const p = {};
+  for (let i = 0; i < 10; i++) recordAttempt(p, 'a', 'listen_translate', 1);
+  assert.equal(getScore(p, 'a', 'listen_translate'), 10);
+  assert.equal(getScore(p, 'a', 'read_speak'), 0);
+  const items = [{ id: 'a' }, { id: 'b' }];
+  assert.equal(overallMastery(p, items), 10 / (2 * 2 * 10));
+  assert.equal(overallMastery(p, []), 0);
+});
+
+test('weighting favours low scores and keeps every combo reachable', () => {
+  assert.ok(comboWeight(0) > comboWeight(5));
+  assert.ok(comboWeight(5) > comboWeight(10));
+  assert.ok(comboWeight(10) > 0);
+  assert.equal(comboWeight(10), 0.02);
+  // deterministic draw
+  assert.deepEqual(pickWeighted([{ id: 'x', weight: 1 }, { id: 'y', weight: 3 }], () => 0.1), { id: 'x', weight: 1 });
+  assert.deepEqual(pickWeighted([{ id: 'x', weight: 1 }, { id: 'y', weight: 3 }], () => 0.9), { id: 'y', weight: 3 });
+
+  const items = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  const p = {};
+  for (let i = 0; i < 10; i++) recordAttempt(p, 'a', 'listen_translate', 1);
+  // with a fixed rng that always lands in the first 10% of the wheel, 'a' should mostly lose to low-score combos
+  let aPicked = 0;
+  const rng = () => 0.5;
+  for (let i = 0; i < 200; i++) {
+    const c = pickCombo(p, items, { rng });
+    if (c.id === 'a' && c.task === 'listen_translate') aPicked++;
+  }
+  assert.ok(aPicked < 100, `expected a to be picked less often, got ${aPicked}`);
+  // excludeId respected when alternatives exist
+  for (let i = 0; i < 20; i++) {
+    const c = pickCombo(p, items, { excludeId: 'b', onlyTask: 'read_speak', rng: () => 0.42 });
+    assert.notEqual(c.id, 'b');
+    assert.equal(c.task, 'read_speak');
+  }
+});
+
+test('summarize and persistence helpers', () => {
+  const items = [{ id: 'a' }, { id: 'b' }];
+  const p = {};
+  for (let i = 0; i < 10; i++) recordAttempt(p, 'a', 'listen_translate', 1);
+  recordAttempt(p, 'a', 'read_speak', 1);
+  const s = summarize(p, items);
+  assert.equal(s.mastered, 1);
+  assert.equal(s.learning, 1);
+  assert.equal(s.untouched, 2);
+  assert.equal(s.maxScore, 40);
+  assert.equal(s.mastery, 11 / 40);
+  assert.equal(s.perTask.listen_translate, 10);
+  assert.equal(s.perTask.read_speak, 1);
+
+  const st = memoryStorage();
+  assert.deepEqual(loadProgress(st), {});
+  assert.equal(saveProgress(p, st), true);
+  assert.deepEqual(loadProgress(st), p);
+  assert.ok(st._map.has(PROGRESS_KEY));
+  resetProgress(st);
+  assert.deepEqual(loadProgress(st), {});
+  // corrupt data does not throw
+  st.setItem(PROGRESS_KEY, '{oops');
+  assert.deepEqual(loadProgress(st), {});
+  assert.deepEqual(loadProgress(null), {});
+});
+
+test('task ids stay stable (used as localStorage keys)', () => {
+  assert.deepEqual(TASKS, ['listen_translate', 'read_speak']);
+});

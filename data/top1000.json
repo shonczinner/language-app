@@ -1,0 +1,5002 @@
+[
+{
+"lemma": "de",
+"pos": "prep",
+"freq": 64149.8
+},
+{
+"lemma": "être",
+"pos": "v",
+"freq": 47322.0
+},
+{
+"lemma": "la",
+"pos": "art",
+"freq": 38580.4
+},
+{
+"lemma": "je",
+"pos": "pron",
+"freq": 36846.0
+},
+{
+"lemma": "ne",
+"pos": "adv",
+"freq": 36129.7
+},
+{
+"lemma": "et",
+"pos": "conj",
+"freq": 33788.8
+},
+{
+"lemma": "le",
+"pos": "art",
+"freq": 31963.7
+},
+{
+"lemma": "à",
+"pos": "prep",
+"freq": 31399.4
+},
+{
+"lemma": "avoir",
+"pos": "aux",
+"freq": 31360.0
+},
+{
+"lemma": "il",
+"pos": "pron",
+"freq": 29055.0
+},
+{
+"lemma": "pas",
+"pos": "adv",
+"freq": 26983.3
+},
+{
+"lemma": "un",
+"pos": "art",
+"freq": 25638.3
+},
+{
+"lemma": "les",
+"pos": "art",
+"freq": 23382.7
+},
+{
+"lemma": "une",
+"pos": "art",
+"freq": 17495.8
+},
+{
+"lemma": "tu",
+"pos": "pron",
+"freq": 17198.8
+},
+{
+"lemma": "vous",
+"pos": "pron",
+"freq": 17096.9
+},
+{
+"lemma": "des",
+"pos": "art",
+"freq": 16680.6
+},
+{
+"lemma": "en",
+"pos": "prep",
+"freq": 14422.2
+},
+{
+"lemma": "faire",
+"pos": "v",
+"freq": 14142.5
+},
+{
+"lemma": "qui",
+"pos": "pron",
+"freq": 13439.8
+},
+{
+"lemma": "on",
+"pos": "pron",
+"freq": 13424.8
+},
+{
+"lemma": "pour",
+"pos": "prep",
+"freq": 13276.8
+},
+{
+"lemma": "dans",
+"pos": "prep",
+"freq": 12954.7
+},
+{
+"lemma": "aller",
+"pos": "v",
+"freq": 12847.7
+},
+{
+"lemma": "elle",
+"pos": "pron",
+"freq": 11512.0
+},
+{
+"lemma": "ça",
+"pos": "pron",
+"freq": 11411.3
+},
+{
+"lemma": "du",
+"pos": "art",
+"freq": 11276.9
+},
+{
+"lemma": "dire",
+"pos": "v",
+"freq": 10778.6
+},
+{
+"lemma": "mais",
+"pos": "conj",
+"freq": 9642.8
+},
+{
+"lemma": "se",
+"pos": "pron",
+"freq": 9401.5
+},
+{
+"lemma": "me",
+"pos": "pron",
+"freq": 9193.8
+},
+{
+"lemma": "plus",
+"pos": "adv",
+"freq": 9077.0
+},
+{
+"lemma": "au",
+"pos": "art",
+"freq": 9060.2
+},
+{
+"lemma": "nous",
+"pos": "pron",
+"freq": 8640.0
+},
+{
+"lemma": "pouvoir",
+"pos": "v",
+"freq": 8184.3
+},
+{
+"lemma": "ce",
+"pos": "pron",
+"freq": 8177.7
+},
+{
+"lemma": "sur",
+"pos": "prep",
+"freq": 7840.6
+},
+{
+"lemma": "avec",
+"pos": "prep",
+"freq": 7705.3
+},
+{
+"lemma": "y",
+"pos": "pron",
+"freq": 7433.3
+},
+{
+"lemma": "que",
+"pos": "pron",
+"freq": 7416.8
+},
+{
+"lemma": "vouloir",
+"pos": "v",
+"freq": 6889.4
+},
+{
+"lemma": "bien",
+"pos": "adv",
+"freq": 6748.9
+},
+{
+"lemma": "lui",
+"pos": "pron",
+"freq": 6533.9
+},
+{
+"lemma": "voir",
+"pos": "v",
+"freq": 6521.2
+},
+{
+"lemma": "savoir",
+"pos": "v",
+"freq": 6520.3
+},
+{
+"lemma": "son",
+"pos": "adj",
+"freq": 6436.6
+},
+{
+"lemma": "mon",
+"pos": "adj",
+"freq": 6157.0
+},
+{
+"lemma": "tout",
+"pos": "adj",
+"freq": 6120.1
+},
+{
+"lemma": "ils",
+"pos": "pron",
+"freq": 5884.6
+},
+{
+"lemma": "comme",
+"pos": "conj",
+"freq": 5755.4
+},
+{
+"lemma": "moi",
+"pos": "pron",
+"freq": 5553.2
+},
+{
+"lemma": "par",
+"pos": "prep",
+"freq": 5480.1
+},
+{
+"lemma": "non",
+"pos": "adv",
+"freq": 5176.0
+},
+{
+"lemma": "sa",
+"pos": "adj",
+"freq": 5008.7
+},
+{
+"lemma": "te",
+"pos": "pron",
+"freq": 4780.4
+},
+{
+"lemma": "devoir",
+"pos": "v",
+"freq": 4550.8
+},
+{
+"lemma": "venir",
+"pos": "v",
+"freq": 4278.4
+},
+{
+"lemma": "où",
+"pos": "pron",
+"freq": 4245.4
+},
+{
+"lemma": "cette",
+"pos": "adj",
+"freq": 4222.9
+},
+{
+"lemma": "ma",
+"pos": "adj",
+"freq": 4014.1
+},
+{
+"lemma": "ou",
+"pos": "conj",
+"freq": 4013.8
+},
+{
+"lemma": "rien",
+"pos": "pron",
+"freq": 3897.8
+},
+{
+"lemma": "ses",
+"pos": "adj",
+"freq": 3863.1
+},
+{
+"lemma": "oui",
+"pos": "adv",
+"freq": 3844.9
+},
+{
+"lemma": "prendre",
+"pos": "v",
+"freq": 3380.2
+},
+{
+"lemma": "quand",
+"pos": "conj",
+"freq": 3308.0
+},
+{
+"lemma": "sans",
+"pos": "prep",
+"freq": 3227.6
+},
+{
+"lemma": "là",
+"pos": "adv",
+"freq": 3186.2
+},
+{
+"lemma": "parler",
+"pos": "v",
+"freq": 3056.6
+},
+{
+"lemma": "suivre",
+"pos": "v",
+"freq": 3039.7
+},
+{
+"lemma": "si",
+"pos": "adv",
+"freq": 3032.1
+},
+{
+"lemma": "toi",
+"pos": "pron",
+"freq": 2969.8
+},
+{
+"lemma": "falloir",
+"pos": "v",
+"freq": 2904.2
+},
+{
+"lemma": "ici",
+"pos": "adv",
+"freq": 2894.8
+},
+{
+"lemma": "chose",
+"pos": "n",
+"freq": 2831.3
+},
+{
+"lemma": "alors",
+"pos": "adv",
+"freq": 2811.4
+},
+{
+"lemma": "ces",
+"pos": "adj",
+"freq": 2770.0
+},
+{
+"lemma": "aussi",
+"pos": "adv",
+"freq": 2762.2
+},
+{
+"lemma": "encore",
+"pos": "adv",
+"freq": 2756.0
+},
+{
+"lemma": "aux",
+"pos": "art",
+"freq": 2743.2
+},
+{
+"lemma": "très",
+"pos": "adv",
+"freq": 2710.7
+},
+{
+"lemma": "passer",
+"pos": "v",
+"freq": 2660.8
+},
+{
+"lemma": "croire",
+"pos": "v",
+"freq": 2659.2
+},
+{
+"lemma": "petit",
+"pos": "adj",
+"freq": 2648.8
+},
+{
+"lemma": "deux",
+"pos": "adj",
+"freq": 2566.9
+},
+{
+"lemma": "homme",
+"pos": "n",
+"freq": 2522.4
+},
+{
+"lemma": "jamais",
+"pos": "adv",
+"freq": 2483.2
+},
+{
+"lemma": "aimer",
+"pos": "v",
+"freq": 2450.7
+},
+{
+"lemma": "jour",
+"pos": "n",
+"freq": 2403.7
+},
+{
+"lemma": "penser",
+"pos": "v",
+"freq": 2355.3
+},
+{
+"lemma": "bon",
+"pos": "adj",
+"freq": 2344.1
+},
+{
+"lemma": "votre",
+"pos": "adj",
+"freq": 2322.0
+},
+{
+"lemma": "temps",
+"pos": "n",
+"freq": 2320.4
+},
+{
+"lemma": "trouver",
+"pos": "v",
+"freq": 2308.0
+},
+{
+"lemma": "même",
+"pos": "adv",
+"freq": 2266.3
+},
+{
+"lemma": "regarder",
+"pos": "v",
+"freq": 2195.2
+},
+{
+"lemma": "laisser",
+"pos": "v",
+"freq": 2185.6
+},
+{
+"lemma": "toujours",
+"pos": "adv",
+"freq": 2166.1
+},
+{
+"lemma": "mes",
+"pos": "adj",
+"freq": 2125.3
+},
+{
+"lemma": "donner",
+"pos": "v",
+"freq": 2105.7
+},
+{
+"lemma": "mettre",
+"pos": "v",
+"freq": 2088.6
+},
+{
+"lemma": "attendre",
+"pos": "v",
+"freq": 2058.2
+},
+{
+"lemma": "femme",
+"pos": "n",
+"freq": 2045.1
+},
+{
+"lemma": "fois",
+"pos": "n",
+"freq": 2039.2
+},
+{
+"lemma": "ton",
+"pos": "adj",
+"freq": 2033.8
+},
+{
+"lemma": "arriver",
+"pos": "v",
+"freq": 1975.5
+},
+{
+"lemma": "peu",
+"pos": "n",
+"freq": 1918.2
+},
+{
+"lemma": "demander",
+"pos": "v",
+"freq": 1894.2
+},
+{
+"lemma": "grand",
+"pos": "adj",
+"freq": 1883.4
+},
+{
+"lemma": "vie",
+"pos": "n",
+"freq": 1874.5
+},
+{
+"lemma": "seul",
+"pos": "adj",
+"freq": 1806.7
+},
+{
+"lemma": "rester",
+"pos": "v",
+"freq": 1797.3
+},
+{
+"lemma": "quoi",
+"pos": "adj",
+"freq": 1769.1
+},
+{
+"lemma": "main",
+"pos": "n",
+"freq": 1729.0
+},
+{
+"lemma": "notre",
+"pos": "adj",
+"freq": 1703.6
+},
+{
+"lemma": "autre",
+"pos": "adj",
+"freq": 1656.2
+},
+{
+"lemma": "trop",
+"pos": "adv",
+"freq": 1649.5
+},
+{
+"lemma": "oeil",
+"pos": "n",
+"freq": 1647.6
+},
+{
+"lemma": "heure",
+"pos": "n",
+"freq": 1633.8
+},
+{
+"lemma": "appeler",
+"pos": "v",
+"freq": 1630.8
+},
+{
+"lemma": "père",
+"pos": "n",
+"freq": 1619.1
+},
+{
+"lemma": "peut-être",
+"pos": "adv",
+"freq": 1605.7
+},
+{
+"lemma": "partir",
+"pos": "v",
+"freq": 1597.7
+},
+{
+"lemma": "connaître",
+"pos": "v",
+"freq": 1590.3
+},
+{
+"lemma": "monde",
+"pos": "n",
+"freq": 1572.1
+},
+{
+"lemma": "an",
+"pos": "n",
+"freq": 1552.4
+},
+{
+"lemma": "pourquoi",
+"pos": "adv",
+"freq": 1533.6
+},
+{
+"lemma": "maintenant",
+"pos": "adv",
+"freq": 1525.6
+},
+{
+"lemma": "chez",
+"pos": "prep",
+"freq": 1522.7
+},
+{
+"lemma": "ta",
+"pos": "adj",
+"freq": 1517.7
+},
+{
+"lemma": "sortir",
+"pos": "v",
+"freq": 1511.8
+},
+{
+"lemma": "comprendre",
+"pos": "v",
+"freq": 1508.3
+},
+{
+"lemma": "enfant",
+"pos": "n",
+"freq": 1461.3
+},
+{
+"lemma": "arrêter",
+"pos": "v",
+"freq": 1456.3
+},
+{
+"lemma": "mère",
+"pos": "n",
+"freq": 1448.1
+},
+{
+"lemma": "entendre",
+"pos": "v",
+"freq": 1447.8
+},
+{
+"lemma": "quelque",
+"pos": "adj",
+"freq": 1442.4
+},
+{
+"lemma": "fille",
+"pos": "n",
+"freq": 1433.8
+},
+{
+"lemma": "après",
+"pos": "prep",
+"freq": 1415.5
+},
+{
+"lemma": "tête",
+"pos": "n",
+"freq": 1399.3
+},
+{
+"lemma": "déjà",
+"pos": "adv",
+"freq": 1384.1
+},
+{
+"lemma": "sûr",
+"pos": "adj",
+"freq": 1356.5
+},
+{
+"lemma": "sous",
+"pos": "prep",
+"freq": 1348.2
+},
+{
+"lemma": "nuit",
+"pos": "n",
+"freq": 1324.8
+},
+{
+"lemma": "coup",
+"pos": "n",
+"freq": 1309.5
+},
+{
+"lemma": "mourir",
+"pos": "v",
+"freq": 1307.5
+},
+{
+"lemma": "beau",
+"pos": "adj",
+"freq": 1291.9
+},
+{
+"lemma": "sentir",
+"pos": "v",
+"freq": 1254.2
+},
+{
+"lemma": "tenir",
+"pos": "v",
+"freq": 1245.9
+},
+{
+"lemma": "vraiment",
+"pos": "adv",
+"freq": 1242.9
+},
+{
+"lemma": "vrai",
+"pos": "adj",
+"freq": 1237.1
+},
+{
+"lemma": "cela",
+"pos": "pron",
+"freq": 1234.4
+},
+{
+"lemma": "entre",
+"pos": "prep",
+"freq": 1206.7
+},
+{
+"lemma": "moins",
+"pos": "adv",
+"freq": 1196.9
+},
+{
+"lemma": "vers",
+"pos": "prep",
+"freq": 1183.9
+},
+{
+"lemma": "dont",
+"pos": "pron",
+"freq": 1183.8
+},
+{
+"lemma": "maison",
+"pos": "n",
+"freq": 1181.1
+},
+{
+"lemma": "air",
+"pos": "n",
+"freq": 1176.0
+},
+{
+"lemma": "chercher",
+"pos": "v",
+"freq": 1161.5
+},
+{
+"lemma": "soir",
+"pos": "n",
+"freq": 1138.3
+},
+{
+"lemma": "leurs",
+"pos": "adj",
+"freq": 1130.1
+},
+{
+"lemma": "moment",
+"pos": "n",
+"freq": 1121.8
+},
+{
+"lemma": "revenir",
+"pos": "v",
+"freq": 1109.2
+},
+{
+"lemma": "avant",
+"pos": "prep",
+"freq": 1103.8
+},
+{
+"lemma": "nos",
+"pos": "adj",
+"freq": 1103.8
+},
+{
+"lemma": "ami",
+"pos": "n",
+"freq": 1102.1
+},
+{
+"lemma": "tuer",
+"pos": "v",
+"freq": 1099.2
+},
+{
+"lemma": "puis",
+"pos": "conj",
+"freq": 1092.6
+},
+{
+"lemma": "comment",
+"pos": "adv",
+"freq": 1087.9
+},
+{
+"lemma": "beaucoup",
+"pos": "adv",
+"freq": 1087.4
+},
+{
+"lemma": "quelques",
+"pos": "adj",
+"freq": 1069.9
+},
+{
+"lemma": "monsieur",
+"pos": "n",
+"freq": 1064.0
+},
+{
+"lemma": "donc",
+"pos": "conj",
+"freq": 1058.4
+},
+{
+"lemma": "mieux",
+"pos": "adv",
+"freq": 1050.1
+},
+{
+"lemma": "premier",
+"pos": "adj",
+"freq": 1049.6
+},
+{
+"lemma": "trois",
+"pos": "adj",
+"freq": 1041.1
+},
+{
+"lemma": "ni",
+"pos": "conj",
+"freq": 1040.0
+},
+{
+"lemma": "besoin",
+"pos": "n",
+"freq": 1037.9
+},
+{
+"lemma": "depuis",
+"pos": "prep",
+"freq": 1026.6
+},
+{
+"lemma": "elles",
+"pos": "pron",
+"freq": 1025.7
+},
+{
+"lemma": "gens",
+"pos": "n",
+"freq": 1003.7
+},
+{
+"lemma": "cet",
+"pos": "adj",
+"freq": 997.4
+},
+{
+"lemma": "rendre",
+"pos": "v",
+"freq": 976.9
+},
+{
+"lemma": "finir",
+"pos": "v",
+"freq": 975.6
+},
+{
+"lemma": "devenir",
+"pos": "v",
+"freq": 972.1
+},
+{
+"lemma": "vivre",
+"pos": "v",
+"freq": 970.5
+},
+{
+"lemma": "essayer",
+"pos": "v",
+"freq": 967.1
+},
+{
+"lemma": "nom",
+"pos": "n",
+"freq": 965.7
+},
+{
+"lemma": "porte",
+"pos": "n",
+"freq": 951.3
+},
+{
+"lemma": "perdre",
+"pos": "v",
+"freq": 923.4
+},
+{
+"lemma": "quel",
+"pos": "adj",
+"freq": 923.0
+},
+{
+"lemma": "mort",
+"pos": "n",
+"freq": 912.8
+},
+{
+"lemma": "jouer",
+"pos": "v",
+"freq": 907.4
+},
+{
+"lemma": "ouvrir",
+"pos": "v",
+"freq": 905.8
+},
+{
+"lemma": "contre",
+"pos": "prep",
+"freq": 904.9
+},
+{
+"lemma": "accord",
+"pos": "n",
+"freq": 902.4
+},
+{
+"lemma": "devant",
+"pos": "prep",
+"freq": 898.5
+},
+{
+"lemma": "personne",
+"pos": "pron",
+"freq": 889.8
+},
+{
+"lemma": "peur",
+"pos": "n",
+"freq": 868.9
+},
+{
+"lemma": "jeune",
+"pos": "adj",
+"freq": 866.2
+},
+{
+"lemma": "amour",
+"pos": "n",
+"freq": 862.2
+},
+{
+"lemma": "commencer",
+"pos": "v",
+"freq": 858.7
+},
+{
+"lemma": "côté",
+"pos": "n",
+"freq": 852.5
+},
+{
+"lemma": "tomber",
+"pos": "v",
+"freq": 849.2
+},
+{
+"lemma": "entrer",
+"pos": "v",
+"freq": 848.5
+},
+{
+"lemma": "aider",
+"pos": "v",
+"freq": 847.4
+},
+{
+"lemma": "vite",
+"pos": "adv",
+"freq": 843.5
+},
+{
+"lemma": "tes",
+"pos": "adj",
+"freq": 835.2
+},
+{
+"lemma": "dernier",
+"pos": "adj",
+"freq": 834.2
+},
+{
+"lemma": "mot",
+"pos": "n",
+"freq": 833.3
+},
+{
+"lemma": "vos",
+"pos": "adj",
+"freq": 829.3
+},
+{
+"lemma": "assez",
+"pos": "adv",
+"freq": 827.9
+},
+{
+"lemma": "tant",
+"pos": "adv",
+"freq": 816.8
+},
+{
+"lemma": "rentrer",
+"pos": "v",
+"freq": 812.4
+},
+{
+"lemma": "juste",
+"pos": "adj",
+"freq": 810.3
+},
+{
+"lemma": "mal",
+"pos": "adv",
+"freq": 803.4
+},
+{
+"lemma": "sembler",
+"pos": "v",
+"freq": 802.1
+},
+{
+"lemma": "eux",
+"pos": "pron",
+"freq": 799.6
+},
+{
+"lemma": "tirer",
+"pos": "v",
+"freq": 798.4
+},
+{
+"lemma": "vieux",
+"pos": "adj",
+"freq": 795.1
+},
+{
+"lemma": "porter",
+"pos": "v",
+"freq": 794.9
+},
+{
+"lemma": "écouter",
+"pos": "v",
+"freq": 785.0
+},
+{
+"lemma": "raison",
+"pos": "n",
+"freq": 776.7
+},
+{
+"lemma": "oublier",
+"pos": "v",
+"freq": 773.9
+},
+{
+"lemma": "place",
+"pos": "n",
+"freq": 769.9
+},
+{
+"lemma": "fait",
+"pos": "n",
+"freq": 767.6
+},
+{
+"lemma": "eau",
+"pos": "n",
+"freq": 765.6
+},
+{
+"lemma": "pendant",
+"pos": "prep",
+"freq": 762.8
+},
+{
+"lemma": "quelqu'un",
+"pos": "pron",
+"freq": 757.9
+},
+{
+"lemma": "quelle",
+"pos": "adj",
+"freq": 756.9
+},
+{
+"lemma": "manger",
+"pos": "v",
+"freq": 748.4
+},
+{
+"lemma": "terre",
+"pos": "n",
+"freq": 747.4
+},
+{
+"lemma": "plaire",
+"pos": "v",
+"freq": 747.0
+},
+{
+"lemma": "voix",
+"pos": "n",
+"freq": 743.5
+},
+{
+"lemma": "question",
+"pos": "n",
+"freq": 740.3
+},
+{
+"lemma": "chaque",
+"pos": "adj",
+"freq": 732.6
+},
+{
+"lemma": "corps",
+"pos": "n",
+"freq": 730.5
+},
+{
+"lemma": "fils",
+"pos": "n",
+"freq": 727.8
+},
+{
+"lemma": "rue",
+"pos": "n",
+"freq": 720.8
+},
+{
+"lemma": "histoire",
+"pos": "n",
+"freq": 719.5
+},
+{
+"lemma": "répondre",
+"pos": "v",
+"freq": 718.3
+},
+{
+"lemma": "idée",
+"pos": "n",
+"freq": 718.2
+},
+{
+"lemma": "asseoir",
+"pos": "v",
+"freq": 718.0
+},
+{
+"lemma": "voiture",
+"pos": "n",
+"freq": 712.5
+},
+{
+"lemma": "retrouver",
+"pos": "v",
+"freq": 711.4
+},
+{
+"lemma": "leur",
+"pos": "pron",
+"freq": 711.3
+},
+{
+"lemma": "argent",
+"pos": "n",
+"freq": 709.5
+},
+{
+"lemma": "car",
+"pos": "conj",
+"freq": 706.5
+},
+{
+"lemma": "visage",
+"pos": "n",
+"freq": 706.2
+},
+{
+"lemma": "enfin",
+"pos": "adv",
+"freq": 706.1
+},
+{
+"lemma": "chambre",
+"pos": "n",
+"freq": 702.0
+},
+{
+"lemma": "loin",
+"pos": "adv",
+"freq": 700.7
+},
+{
+"lemma": "pied",
+"pos": "n",
+"freq": 700.5
+},
+{
+"lemma": "tard",
+"pos": "adv",
+"freq": 694.6
+},
+{
+"lemma": "année",
+"pos": "n",
+"freq": 691.8
+},
+{
+"lemma": "marcher",
+"pos": "v",
+"freq": 690.0
+},
+{
+"lemma": "maman",
+"pos": "n",
+"freq": 684.6
+},
+{
+"lemma": "travailler",
+"pos": "v",
+"freq": 682.2
+},
+{
+"lemma": "monter",
+"pos": "v",
+"freq": 681.9
+},
+{
+"lemma": "seulement",
+"pos": "adv",
+"freq": 677.2
+},
+{
+"lemma": "ainsi",
+"pos": "adv",
+"freq": 677.1
+},
+{
+"lemma": "matin",
+"pos": "n",
+"freq": 671.8
+},
+{
+"lemma": "famille",
+"pos": "n",
+"freq": 659.3
+},
+{
+"lemma": "changer",
+"pos": "v",
+"freq": 658.5
+},
+{
+"lemma": "travail",
+"pos": "n",
+"freq": 653.3
+},
+{
+"lemma": "dormir",
+"pos": "v",
+"freq": 651.1
+},
+{
+"lemma": "ville",
+"pos": "n",
+"freq": 648.1
+},
+{
+"lemma": "écrire",
+"pos": "v",
+"freq": 647.7
+},
+{
+"lemma": "presque",
+"pos": "adv",
+"freq": 647.4
+},
+{
+"lemma": "affaire",
+"pos": "n",
+"freq": 647.2
+},
+{
+"lemma": "coeur",
+"pos": "n",
+"freq": 640.7
+},
+{
+"lemma": "bras",
+"pos": "n",
+"freq": 637.2
+},
+{
+"lemma": "apprendre",
+"pos": "v",
+"freq": 635.2
+},
+{
+"lemma": "noir",
+"pos": "adj",
+"freq": 627.0
+},
+{
+"lemma": "part",
+"pos": "n",
+"freq": 626.3
+},
+{
+"lemma": "poser",
+"pos": "v",
+"freq": 626.2
+},
+{
+"lemma": "longtemps",
+"pos": "adv",
+"freq": 625.9
+},
+{
+"lemma": "autres",
+"pos": "pron",
+"freq": 624.8
+},
+{
+"lemma": "bonjour",
+"pos": "n",
+"freq": 622.1
+},
+{
+"lemma": "gros",
+"pos": "adj",
+"freq": 620.4
+},
+{
+"lemma": "mois",
+"pos": "n",
+"freq": 617.2
+},
+{
+"lemma": "tous",
+"pos": "pron",
+"freq": 615.4
+},
+{
+"lemma": "problème",
+"pos": "n",
+"freq": 615.1
+},
+{
+"lemma": "boire",
+"pos": "v",
+"freq": 613.4
+},
+{
+"lemma": "long",
+"pos": "adj",
+"freq": 608.9
+},
+{
+"lemma": "frère",
+"pos": "n",
+"freq": 606.7
+},
+{
+"lemma": "lever",
+"pos": "v",
+"freq": 606.7
+},
+{
+"lemma": "lire",
+"pos": "v",
+"freq": 605.9
+},
+{
+"lemma": "montrer",
+"pos": "v",
+"freq": 603.9
+},
+{
+"lemma": "peine",
+"pos": "n",
+"freq": 599.3
+},
+{
+"lemma": "servir",
+"pos": "v",
+"freq": 596.0
+},
+{
+"lemma": "garder",
+"pos": "v",
+"freq": 595.9
+},
+{
+"lemma": "quitter",
+"pos": "v",
+"freq": 595.0
+},
+{
+"lemma": "occuper",
+"pos": "v",
+"freq": 594.9
+},
+{
+"lemma": "tourner",
+"pos": "v",
+"freq": 581.2
+},
+{
+"lemma": "plein",
+"pos": "adj",
+"freq": 579.2
+},
+{
+"lemma": "guerre",
+"pos": "n",
+"freq": 576.2
+},
+{
+"lemma": "paraître",
+"pos": "v",
+"freq": 570.2
+},
+{
+"lemma": "celui",
+"pos": "pron",
+"freq": 569.3
+},
+{
+"lemma": "payer",
+"pos": "v",
+"freq": 566.9
+},
+{
+"lemma": "demain",
+"pos": "adv",
+"freq": 560.0
+},
+{
+"lemma": "continuer",
+"pos": "v",
+"freq": 552.7
+},
+{
+"lemma": "suite",
+"pos": "n",
+"freq": 551.7
+},
+{
+"lemma": "blanc",
+"pos": "adj",
+"freq": 549.3
+},
+{
+"lemma": "point",
+"pos": "n",
+"freq": 548.9
+},
+{
+"lemma": "train",
+"pos": "n",
+"freq": 543.9
+},
+{
+"lemma": "minute",
+"pos": "n",
+"freq": 543.7
+},
+{
+"lemma": "envoyer",
+"pos": "v",
+"freq": 537.8
+},
+{
+"lemma": "descendre",
+"pos": "v",
+"freq": 537.6
+},
+{
+"lemma": "retourner",
+"pos": "v",
+"freq": 536.2
+},
+{
+"lemma": "souvenir",
+"pos": "v",
+"freq": 530.5
+},
+{
+"lemma": "instant",
+"pos": "n",
+"freq": 529.6
+},
+{
+"lemma": "jeter",
+"pos": "v",
+"freq": 529.0
+},
+{
+"lemma": "fin",
+"pos": "n",
+"freq": 527.9
+},
+{
+"lemma": "bout",
+"pos": "n",
+"freq": 526.4
+},
+{
+"lemma": "lit",
+"pos": "n",
+"freq": 522.5
+},
+{
+"lemma": "nouveau",
+"pos": "n",
+"freq": 522.4
+},
+{
+"lemma": "type",
+"pos": "n",
+"freq": 519.0
+},
+{
+"lemma": "aujourd'hui",
+"pos": "adv",
+"freq": 518.4
+},
+{
+"lemma": "raconter",
+"pos": "v",
+"freq": 515.7
+},
+{
+"lemma": "garçon",
+"pos": "n",
+"freq": 514.0
+},
+{
+"lemma": "sang",
+"pos": "n",
+"freq": 512.0
+},
+{
+"lemma": "ceux",
+"pos": "pron",
+"freq": 511.9
+},
+{
+"lemma": "madame",
+"pos": "n",
+"freq": 510.8
+},
+{
+"lemma": "façon",
+"pos": "n",
+"freq": 507.8
+},
+{
+"lemma": "tour",
+"pos": "n",
+"freq": 502.5
+},
+{
+"lemma": "combien",
+"pos": "adv",
+"freq": 498.6
+},
+{
+"lemma": "table",
+"pos": "n",
+"freq": 498.2
+},
+{
+"lemma": "cas",
+"pos": "n",
+"freq": 497.9
+},
+{
+"lemma": "chance",
+"pos": "n",
+"freq": 497.0
+},
+{
+"lemma": "force",
+"pos": "n",
+"freq": 496.7
+},
+{
+"lemma": "plutôt",
+"pos": "adv",
+"freq": 491.1
+},
+{
+"lemma": "semaine",
+"pos": "n",
+"freq": 488.4
+},
+{
+"lemma": "fond",
+"pos": "n",
+"freq": 486.2
+},
+{
+"lemma": "fou",
+"pos": "adj",
+"freq": 485.6
+},
+{
+"lemma": "livre",
+"pos": "n",
+"freq": 484.6
+},
+{
+"lemma": "regard",
+"pos": "n",
+"freq": 484.5
+},
+{
+"lemma": "rappeler",
+"pos": "v",
+"freq": 484.0
+},
+{
+"lemma": "gagner",
+"pos": "v",
+"freq": 475.3
+},
+{
+"lemma": "ailleurs",
+"pos": "adv",
+"freq": 475.1
+},
+{
+"lemma": "envie",
+"pos": "n",
+"freq": 472.1
+},
+{
+"lemma": "pourtant",
+"pos": "adv",
+"freq": 471.5
+},
+{
+"lemma": "feu",
+"pos": "n",
+"freq": 470.1
+},
+{
+"lemma": "truc",
+"pos": "n",
+"freq": 469.1
+},
+{
+"lemma": "reprendre",
+"pos": "v",
+"freq": 467.1
+},
+{
+"lemma": "excuser",
+"pos": "v",
+"freq": 461.0
+},
+{
+"lemma": "rire",
+"pos": "v",
+"freq": 460.8
+},
+{
+"lemma": "toucher",
+"pos": "v",
+"freq": 460.5
+},
+{
+"lemma": "doute",
+"pos": "n",
+"freq": 458.2
+},
+{
+"lemma": "soleil",
+"pos": "n",
+"freq": 457.7
+},
+{
+"lemma": "route",
+"pos": "n",
+"freq": 454.8
+},
+{
+"lemma": "derrière",
+"pos": "prep",
+"freq": 454.5
+},
+{
+"lemma": "mauvais",
+"pos": "adj",
+"freq": 453.3
+},
+{
+"lemma": "ordre",
+"pos": "n",
+"freq": 452.6
+},
+{
+"lemma": "manquer",
+"pos": "v",
+"freq": 451.6
+},
+{
+"lemma": "lieu",
+"pos": "n",
+"freq": 449.6
+},
+{
+"lemma": "autour",
+"pos": "adv",
+"freq": 448.6
+},
+{
+"lemma": "ciel",
+"pos": "n",
+"freq": 447.5
+},
+{
+"lemma": "pays",
+"pos": "n",
+"freq": 444.1
+},
+{
+"lemma": "celle",
+"pos": "pron",
+"freq": 440.7
+},
+{
+"lemma": "parfois",
+"pos": "adv",
+"freq": 440.2
+},
+{
+"lemma": "surtout",
+"pos": "adv",
+"freq": 440.1
+},
+{
+"lemma": "acheter",
+"pos": "v",
+"freq": 439.1
+},
+{
+"lemma": "heureux",
+"pos": "adj",
+"freq": 438.4
+},
+{
+"lemma": "espérer",
+"pos": "v",
+"freq": 436.0
+},
+{
+"lemma": "prêt",
+"pos": "adj",
+"freq": 435.9
+},
+{
+"lemma": "fermer",
+"pos": "v",
+"freq": 435.8
+},
+{
+"lemma": "imaginer",
+"pos": "v",
+"freq": 435.4
+},
+{
+"lemma": "expliquer",
+"pos": "v",
+"freq": 434.9
+},
+{
+"lemma": "quatre",
+"pos": "adj",
+"freq": 433.6
+},
+{
+"lemma": "importer",
+"pos": "v",
+"freq": 432.5
+},
+{
+"lemma": "silence",
+"pos": "n",
+"freq": 432.0
+},
+{
+"lemma": "compter",
+"pos": "v",
+"freq": 431.5
+},
+{
+"lemma": "rencontrer",
+"pos": "v",
+"freq": 429.5
+},
+{
+"lemma": "pièce",
+"pos": "n",
+"freq": 427.5
+},
+{
+"lemma": "souvent",
+"pos": "adv",
+"freq": 422.5
+},
+{
+"lemma": "décider",
+"pos": "v",
+"freq": 421.9
+},
+{
+"lemma": "sorte",
+"pos": "n",
+"freq": 421.9
+},
+{
+"lemma": "plaisir",
+"pos": "n",
+"freq": 420.2
+},
+{
+"lemma": "près",
+"pos": "prep",
+"freq": 419.5
+},
+{
+"lemma": "prier",
+"pos": "v",
+"freq": 418.9
+},
+{
+"lemma": "dès",
+"pos": "prep",
+"freq": 418.8
+},
+{
+"lemma": "recevoir",
+"pos": "v",
+"freq": 417.2
+},
+{
+"lemma": "cause",
+"pos": "n",
+"freq": 415.9
+},
+{
+"lemma": "agir",
+"pos": "v",
+"freq": 415.7
+},
+{
+"lemma": "bois",
+"pos": "n",
+"freq": 415.0
+},
+{
+"lemma": "pousser",
+"pos": "v",
+"freq": 414.5
+},
+{
+"lemma": "possible",
+"pos": "adj",
+"freq": 413.4
+},
+{
+"lemma": "lettre",
+"pos": "n",
+"freq": 412.8
+},
+{
+"lemma": "valoir",
+"pos": "v",
+"freq": 411.8
+},
+{
+"lemma": "chef",
+"pos": "n",
+"freq": 411.2
+},
+{
+"lemma": "courir",
+"pos": "v",
+"freq": 409.9
+},
+{
+"lemma": "lumière",
+"pos": "n",
+"freq": 409.1
+},
+{
+"lemma": "chien",
+"pos": "n",
+"freq": 408.1
+},
+{
+"lemma": "mur",
+"pos": "n",
+"freq": 406.7
+},
+{
+"lemma": "verre",
+"pos": "n",
+"freq": 406.6
+},
+{
+"lemma": "partie",
+"pos": "n",
+"freq": 402.7
+},
+{
+"lemma": "ensemble",
+"pos": "adv",
+"freq": 398.5
+},
+{
+"lemma": "mec",
+"pos": "n",
+"freq": 397.8
+},
+{
+"lemma": "face",
+"pos": "n",
+"freq": 396.2
+},
+{
+"lemma": "autant",
+"pos": "adv",
+"freq": 392.6
+},
+{
+"lemma": "cheveu",
+"pos": "n",
+"freq": 391.9
+},
+{
+"lemma": "offrir",
+"pos": "v",
+"freq": 391.8
+},
+{
+"lemma": "suffire",
+"pos": "v",
+"freq": 391.5
+},
+{
+"lemma": "mari",
+"pos": "n",
+"freq": 388.4
+},
+{
+"lemma": "cacher",
+"pos": "v",
+"freq": 386.0
+},
+{
+"lemma": "fort",
+"pos": "adv",
+"freq": 384.7
+},
+{
+"lemma": "reste",
+"pos": "n",
+"freq": 383.1
+},
+{
+"lemma": "battre",
+"pos": "v",
+"freq": 382.7
+},
+{
+"lemma": "cinq",
+"pos": "adj",
+"freq": 382.6
+},
+{
+"lemma": "aucune",
+"pos": "adj",
+"freq": 381.7
+},
+{
+"lemma": "là-bas",
+"pos": "adv",
+"freq": 380.8
+},
+{
+"lemma": "genre",
+"pos": "n",
+"freq": 379.4
+},
+{
+"lemma": "coucher",
+"pos": "v",
+"freq": 378.2
+},
+{
+"lemma": "emmener",
+"pos": "v",
+"freq": 378.2
+},
+{
+"lemma": "rouge",
+"pos": "adj",
+"freq": 376.2
+},
+{
+"lemma": "bruit",
+"pos": "n",
+"freq": 375.6
+},
+{
+"lemma": "bouche",
+"pos": "n",
+"freq": 373.5
+},
+{
+"lemma": "esprit",
+"pos": "n",
+"freq": 372.1
+},
+{
+"lemma": "droit",
+"pos": "n",
+"freq": 371.3
+},
+{
+"lemma": "fenêtre",
+"pos": "n",
+"freq": 370.8
+},
+{
+"lemma": "propre",
+"pos": "adj",
+"freq": 370.7
+},
+{
+"lemma": "âge",
+"pos": "n",
+"freq": 370.0
+},
+{
+"lemma": "reconnaître",
+"pos": "v",
+"freq": 369.9
+},
+{
+"lemma": "compte",
+"pos": "n",
+"freq": 369.3
+},
+{
+"lemma": "apporter",
+"pos": "v",
+"freq": 369.2
+},
+{
+"lemma": "bouger",
+"pos": "v",
+"freq": 368.7
+},
+{
+"lemma": "pauvre",
+"pos": "adj",
+"freq": 365.8
+},
+{
+"lemma": "mer",
+"pos": "n",
+"freq": 364.2
+},
+{
+"lemma": "état",
+"pos": "n",
+"freq": 363.9
+},
+{
+"lemma": "jeu",
+"pos": "n",
+"freq": 363.8
+},
+{
+"lemma": "nouvelle",
+"pos": "adj",
+"freq": 363.6
+},
+{
+"lemma": "général",
+"pos": "n",
+"freq": 361.7
+},
+{
+"lemma": "police",
+"pos": "n",
+"freq": 359.9
+},
+{
+"lemma": "permettre",
+"pos": "v",
+"freq": 357.1
+},
+{
+"lemma": "aucun",
+"pos": "adj",
+"freq": 356.7
+},
+{
+"lemma": "crier",
+"pos": "v",
+"freq": 356.7
+},
+{
+"lemma": "chemin",
+"pos": "n",
+"freq": 356.6
+},
+{
+"lemma": "endroit",
+"pos": "n",
+"freq": 355.8
+},
+{
+"lemma": "pleurer",
+"pos": "v",
+"freq": 354.9
+},
+{
+"lemma": "bientôt",
+"pos": "adv",
+"freq": 354.6
+},
+{
+"lemma": "journée",
+"pos": "n",
+"freq": 354.3
+},
+{
+"lemma": "tellement",
+"pos": "adv",
+"freq": 352.2
+},
+{
+"lemma": "école",
+"pos": "n",
+"freq": 350.9
+},
+{
+"lemma": "disparaître",
+"pos": "v",
+"freq": 349.4
+},
+{
+"lemma": "gars",
+"pos": "n",
+"freq": 348.9
+},
+{
+"lemma": "remettre",
+"pos": "v",
+"freq": 347.5
+},
+{
+"lemma": "joli",
+"pos": "adj",
+"freq": 346.4
+},
+{
+"lemma": "soeur",
+"pos": "n",
+"freq": 346.0
+},
+{
+"lemma": "sauver",
+"pos": "v",
+"freq": 345.6
+},
+{
+"lemma": "d'abord",
+"pos": "adv",
+"freq": 344.8
+},
+{
+"lemma": "français",
+"pos": "adj",
+"freq": 341.9
+},
+{
+"lemma": "doigt",
+"pos": "n",
+"freq": 341.8
+},
+{
+"lemma": "café",
+"pos": "n",
+"freq": 340.9
+},
+{
+"lemma": "cher",
+"pos": "adj",
+"freq": 339.4
+},
+{
+"lemma": "salut",
+"pos": "n",
+"freq": 339.2
+},
+{
+"lemma": "l'un",
+"pos": "pron",
+"freq": 336.6
+},
+{
+"lemma": "papa",
+"pos": "n",
+"freq": 336.2
+},
+{
+"lemma": "sens",
+"pos": "n",
+"freq": 335.1
+},
+{
+"lemma": "jambe",
+"pos": "n",
+"freq": 334.8
+},
+{
+"lemma": "parent",
+"pos": "n",
+"freq": 334.7
+},
+{
+"lemma": "dur",
+"pos": "adj",
+"freq": 334.5
+},
+{
+"lemma": "vérité",
+"pos": "n",
+"freq": 334.1
+},
+{
+"lemma": "salle",
+"pos": "n",
+"freq": 332.7
+},
+{
+"lemma": "arme",
+"pos": "n",
+"freq": 331.7
+},
+{
+"lemma": "service",
+"pos": "n",
+"freq": 330.4
+},
+{
+"lemma": "préparer",
+"pos": "v",
+"freq": 328.5
+},
+{
+"lemma": "frapper",
+"pos": "v",
+"freq": 328.4
+},
+{
+"lemma": "dix",
+"pos": "adj",
+"freq": 328.2
+},
+{
+"lemma": "voler",
+"pos": "v",
+"freq": 327.5
+},
+{
+"lemma": "film",
+"pos": "n",
+"freq": 326.8
+},
+{
+"lemma": "milieu",
+"pos": "n",
+"freq": 326.3
+},
+{
+"lemma": "papier",
+"pos": "n",
+"freq": 323.6
+},
+{
+"lemma": "découvrir",
+"pos": "v",
+"freq": 322.4
+},
+{
+"lemma": "partout",
+"pos": "adv",
+"freq": 321.3
+},
+{
+"lemma": "docteur",
+"pos": "n",
+"freq": 321.2
+},
+{
+"lemma": "épaule",
+"pos": "n",
+"freq": 321.1
+},
+{
+"lemma": "cours",
+"pos": "n",
+"freq": 319.8
+},
+{
+"lemma": "bureau",
+"pos": "n",
+"freq": 317.2
+},
+{
+"lemma": "sourire",
+"pos": "v",
+"freq": 316.9
+},
+{
+"lemma": "hier",
+"pos": "adv",
+"freq": 316.4
+},
+{
+"lemma": "important",
+"pos": "adj",
+"freq": 316.1
+},
+{
+"lemma": "dos",
+"pos": "n",
+"freq": 314.3
+},
+{
+"lemma": "conduire",
+"pos": "v",
+"freq": 314.3
+},
+{
+"lemma": "approcher",
+"pos": "v",
+"freq": 313.8
+},
+{
+"lemma": "travers",
+"pos": "n",
+"freq": 313.2
+},
+{
+"lemma": "préférer",
+"pos": "v",
+"freq": 312.8
+},
+{
+"lemma": "toute",
+"pos": "adj",
+"freq": 312.6
+},
+{
+"lemma": "geste",
+"pos": "n",
+"freq": 311.9
+},
+{
+"lemma": "désoler",
+"pos": "v",
+"freq": 311.7
+},
+{
+"lemma": "accepter",
+"pos": "v",
+"freq": 310.5
+},
+{
+"lemma": "effet",
+"pos": "n",
+"freq": 309.1
+},
+{
+"lemma": "journal",
+"pos": "n",
+"freq": 308.5
+},
+{
+"lemma": "cheval",
+"pos": "n",
+"freq": 308.4
+},
+{
+"lemma": "bord",
+"pos": "n",
+"freq": 308.0
+},
+{
+"lemma": "meilleur",
+"pos": "adj",
+"freq": 308.0
+},
+{
+"lemma": "ressembler",
+"pos": "v",
+"freq": 306.1
+},
+{
+"lemma": "choisir",
+"pos": "v",
+"freq": 304.4
+},
+{
+"lemma": "photo",
+"pos": "n",
+"freq": 303.7
+},
+{
+"lemma": "libre",
+"pos": "adj",
+"freq": 302.3
+},
+{
+"lemma": "revoir",
+"pos": "v",
+"freq": 302.3
+},
+{
+"lemma": "réveiller",
+"pos": "v",
+"freq": 301.4
+},
+{
+"lemma": "présenter",
+"pos": "v",
+"freq": 301.0
+},
+{
+"lemma": "vendre",
+"pos": "v",
+"freq": 299.6
+},
+{
+"lemma": "sac",
+"pos": "n",
+"freq": 298.9
+},
+{
+"lemma": "coin",
+"pos": "n",
+"freq": 298.8
+},
+{
+"lemma": "répéter",
+"pos": "v",
+"freq": 298.4
+},
+{
+"lemma": "vent",
+"pos": "n",
+"freq": 297.6
+},
+{
+"lemma": "retour",
+"pos": "n",
+"freq": 297.6
+},
+{
+"lemma": "ensuite",
+"pos": "adv",
+"freq": 297.1
+},
+{
+"lemma": "refuser",
+"pos": "v",
+"freq": 296.7
+},
+{
+"lemma": "couper",
+"pos": "v",
+"freq": 296.7
+},
+{
+"lemma": "taire",
+"pos": "v",
+"freq": 294.3
+},
+{
+"lemma": "âme",
+"pos": "n",
+"freq": 293.2
+},
+{
+"lemma": "empêcher",
+"pos": "v",
+"freq": 293.1
+},
+{
+"lemma": "chanter",
+"pos": "v",
+"freq": 292.1
+},
+{
+"lemma": "avancer",
+"pos": "v",
+"freq": 290.6
+},
+{
+"lemma": "arbre",
+"pos": "n",
+"freq": 290.3
+},
+{
+"lemma": "dehors",
+"pos": "adv",
+"freq": 289.8
+},
+{
+"lemma": "désolé",
+"pos": "adj",
+"freq": 289.1
+},
+{
+"lemma": "froid",
+"pos": "adj",
+"freq": 288.9
+},
+{
+"lemma": "rêve",
+"pos": "n",
+"freq": 287.3
+},
+{
+"lemma": "promettre",
+"pos": "v",
+"freq": 286.7
+},
+{
+"lemma": "simple",
+"pos": "adj",
+"freq": 286.3
+},
+{
+"lemma": "certain",
+"pos": "adj",
+"freq": 286.2
+},
+{
+"lemma": "marier",
+"pos": "v",
+"freq": 285.6
+},
+{
+"lemma": "exister",
+"pos": "v",
+"freq": 284.4
+},
+{
+"lemma": "amener",
+"pos": "v",
+"freq": 284.2
+},
+{
+"lemma": "musique",
+"pos": "n",
+"freq": 284.1
+},
+{
+"lemma": "inquiéter",
+"pos": "v",
+"freq": 283.2
+},
+{
+"lemma": "pareil",
+"pos": "adj",
+"freq": 283.1
+},
+{
+"lemma": "attention",
+"pos": "n",
+"freq": 283.1
+},
+{
+"lemma": "ramener",
+"pos": "v",
+"freq": 282.0
+},
+{
+"lemma": "parole",
+"pos": "n",
+"freq": 281.8
+},
+{
+"lemma": "chacun",
+"pos": "pron",
+"freq": 281.4
+},
+{
+"lemma": "couleur",
+"pos": "n",
+"freq": 281.0
+},
+{
+"lemma": "maître",
+"pos": "n",
+"freq": 280.0
+},
+{
+"lemma": "clair",
+"pos": "adj",
+"freq": 279.4
+},
+{
+"lemma": "ombre",
+"pos": "n",
+"freq": 279.1
+},
+{
+"lemma": "bleu",
+"pos": "adj",
+"freq": 278.2
+},
+{
+"lemma": "embrasser",
+"pos": "v",
+"freq": 276.5
+},
+{
+"lemma": "roi",
+"pos": "n",
+"freq": 276.4
+},
+{
+"lemma": "peau",
+"pos": "n",
+"freq": 275.2
+},
+{
+"lemma": "patron",
+"pos": "n",
+"freq": 274.0
+},
+{
+"lemma": "six",
+"pos": "adj",
+"freq": 273.6
+},
+{
+"lemma": "hôtel",
+"pos": "n",
+"freq": 273.6
+},
+{
+"lemma": "traverser",
+"pos": "v",
+"freq": 273.1
+},
+{
+"lemma": "bas",
+"pos": "adj",
+"freq": 272.6
+},
+{
+"lemma": "image",
+"pos": "n",
+"freq": 271.0
+},
+{
+"lemma": "rapport",
+"pos": "n",
+"freq": 271.0
+},
+{
+"lemma": "forme",
+"pos": "n",
+"freq": 270.9
+},
+{
+"lemma": "plusieurs",
+"pos": "adj",
+"freq": 270.6
+},
+{
+"lemma": "difficile",
+"pos": "adj",
+"freq": 268.7
+},
+{
+"lemma": "apercevoir",
+"pos": "v",
+"freq": 267.7
+},
+{
+"lemma": "oreille",
+"pos": "n",
+"freq": 267.7
+},
+{
+"lemma": "content",
+"pos": "adj",
+"freq": 265.4
+},
+{
+"lemma": "ignorer",
+"pos": "v",
+"freq": 265.0
+},
+{
+"lemma": "haut",
+"pos": "adj",
+"freq": 264.8
+},
+{
+"lemma": "faute",
+"pos": "n",
+"freq": 264.5
+},
+{
+"lemma": "fleur",
+"pos": "n",
+"freq": 264.1
+},
+{
+"lemma": "glisser",
+"pos": "v",
+"freq": 264.1
+},
+{
+"lemma": "ajouter",
+"pos": "v",
+"freq": 263.5
+},
+{
+"lemma": "voyage",
+"pos": "n",
+"freq": 263.2
+},
+{
+"lemma": "dame",
+"pos": "n",
+"freq": 262.6
+},
+{
+"lemma": "amuser",
+"pos": "v",
+"freq": 262.4
+},
+{
+"lemma": "copain",
+"pos": "n",
+"freq": 262.0
+},
+{
+"lemma": "lâcher",
+"pos": "v",
+"freq": 260.3
+},
+{
+"lemma": "lèvre",
+"pos": "n",
+"freq": 259.9
+},
+{
+"lemma": "serrer",
+"pos": "v",
+"freq": 258.5
+},
+{
+"lemma": "espèce",
+"pos": "n",
+"freq": 258.2
+},
+{
+"lemma": "intéresser",
+"pos": "v",
+"freq": 258.2
+},
+{
+"lemma": "facile",
+"pos": "adj",
+"freq": 258.0
+},
+{
+"lemma": "sauter",
+"pos": "v",
+"freq": 257.6
+},
+{
+"lemma": "téléphone",
+"pos": "n",
+"freq": 257.6
+},
+{
+"lemma": "gentil",
+"pos": "adj",
+"freq": 257.5
+},
+{
+"lemma": "pierre",
+"pos": "n",
+"freq": 257.0
+},
+{
+"lemma": "tôt",
+"pos": "adv",
+"freq": 256.7
+},
+{
+"lemma": "lorsque",
+"pos": "conj",
+"freq": 256.4
+},
+{
+"lemma": "carte",
+"pos": "n",
+"freq": 256.4
+},
+{
+"lemma": "début",
+"pos": "n",
+"freq": 255.8
+},
+{
+"lemma": "confiance",
+"pos": "n",
+"freq": 254.9
+},
+{
+"lemma": "oncle",
+"pos": "n",
+"freq": 254.4
+},
+{
+"lemma": "laquelle",
+"pos": "pron",
+"freq": 254.2
+},
+{
+"lemma": "sinon",
+"pos": "conj",
+"freq": 254.1
+},
+{
+"lemma": "réussir",
+"pos": "v",
+"freq": 254.0
+},
+{
+"lemma": "casser",
+"pos": "v",
+"freq": 253.3
+},
+{
+"lemma": "d'autres",
+"pos": "adj",
+"freq": 253.1
+},
+{
+"lemma": "nez",
+"pos": "n",
+"freq": 252.8
+},
+{
+"lemma": "habitude",
+"pos": "n",
+"freq": 252.7
+},
+{
+"lemma": "ligne",
+"pos": "n",
+"freq": 252.1
+},
+{
+"lemma": "enlever",
+"pos": "v",
+"freq": 251.2
+},
+{
+"lemma": "rêver",
+"pos": "v",
+"freq": 251.1
+},
+{
+"lemma": "debout",
+"pos": "adv",
+"freq": 250.7
+},
+{
+"lemma": "fête",
+"pos": "n",
+"freq": 250.0
+},
+{
+"lemma": "sale",
+"pos": "adj",
+"freq": 248.9
+},
+{
+"lemma": "lui-même",
+"pos": "pron",
+"freq": 248.9
+},
+{
+"lemma": "paix",
+"pos": "n",
+"freq": 248.6
+},
+{
+"lemma": "armée",
+"pos": "n",
+"freq": 247.6
+},
+{
+"lemma": "tromper",
+"pos": "v",
+"freq": 246.4
+},
+{
+"lemma": "mariage",
+"pos": "n",
+"freq": 246.1
+},
+{
+"lemma": "seconde",
+"pos": "n",
+"freq": 246.0
+},
+{
+"lemma": "jardin",
+"pos": "n",
+"freq": 246.0
+},
+{
+"lemma": "cesser",
+"pos": "v",
+"freq": 245.9
+},
+{
+"lemma": "oser",
+"pos": "v",
+"freq": 245.7
+},
+{
+"lemma": "impression",
+"pos": "n",
+"freq": 245.5
+},
+{
+"lemma": "capitaine",
+"pos": "n",
+"freq": 245.3
+},
+{
+"lemma": "odeur",
+"pos": "n",
+"freq": 245.2
+},
+{
+"lemma": "tendre",
+"pos": "v",
+"freq": 245.0
+},
+{
+"lemma": "signe",
+"pos": "n",
+"freq": 244.0
+},
+{
+"lemma": "numéro",
+"pos": "n",
+"freq": 243.5
+},
+{
+"lemma": "terminer",
+"pos": "v",
+"freq": 242.4
+},
+{
+"lemma": "parmi",
+"pos": "prep",
+"freq": 241.1
+},
+{
+"lemma": "bonheur",
+"pos": "n",
+"freq": 241.1
+},
+{
+"lemma": "habiter",
+"pos": "v",
+"freq": 240.8
+},
+{
+"lemma": "lancer",
+"pos": "v",
+"freq": 240.3
+},
+{
+"lemma": "or",
+"pos": "n",
+"freq": 240.3
+},
+{
+"lemma": "village",
+"pos": "n",
+"freq": 239.8
+},
+{
+"lemma": "drôle",
+"pos": "adj",
+"freq": 239.5
+},
+{
+"lemma": "abandonner",
+"pos": "v",
+"freq": 239.3
+},
+{
+"lemma": "boulot",
+"pos": "n",
+"freq": 238.6
+},
+{
+"lemma": "adorer",
+"pos": "v",
+"freq": 238.3
+},
+{
+"lemma": "malgré",
+"pos": "prep",
+"freq": 238.1
+},
+{
+"lemma": "mener",
+"pos": "v",
+"freq": 237.6
+},
+{
+"lemma": "mentir",
+"pos": "v",
+"freq": 237.2
+},
+{
+"lemma": "exactement",
+"pos": "adv",
+"freq": 237.0
+},
+{
+"lemma": "soldat",
+"pos": "n",
+"freq": 236.8
+},
+{
+"lemma": "bébé",
+"pos": "n",
+"freq": 236.8
+},
+{
+"lemma": "plan",
+"pos": "n",
+"freq": 236.5
+},
+{
+"lemma": "grave",
+"pos": "adj",
+"freq": 236.3
+},
+{
+"lemma": "naître",
+"pos": "v",
+"freq": 235.4
+},
+{
+"lemma": "assurer",
+"pos": "v",
+"freq": 234.3
+},
+{
+"lemma": "doux",
+"pos": "adj",
+"freq": 234.2
+},
+{
+"lemma": "prix",
+"pos": "n",
+"freq": 234.1
+},
+{
+"lemma": "souffrir",
+"pos": "v",
+"freq": 233.1
+},
+{
+"lemma": "sentiment",
+"pos": "n",
+"freq": 233.0
+},
+{
+"lemma": "installer",
+"pos": "v",
+"freq": 233.0
+},
+{
+"lemma": "robe",
+"pos": "n",
+"freq": 232.6
+},
+{
+"lemma": "vue",
+"pos": "n",
+"freq": 232.2
+},
+{
+"lemma": "doucement",
+"pos": "adv",
+"freq": 232.2
+},
+{
+"lemma": "malade",
+"pos": "adj",
+"freq": 232.2
+},
+{
+"lemma": "faux",
+"pos": "adj",
+"freq": 231.8
+},
+{
+"lemma": "rejoindre",
+"pos": "v",
+"freq": 231.8
+},
+{
+"lemma": "remonter",
+"pos": "v",
+"freq": 231.5
+},
+{
+"lemma": "aide",
+"pos": "n",
+"freq": 231.1
+},
+{
+"lemma": "jurer",
+"pos": "v",
+"freq": 230.2
+},
+{
+"lemma": "manière",
+"pos": "n",
+"freq": 230.1
+},
+{
+"lemma": "danser",
+"pos": "v",
+"freq": 229.9
+},
+{
+"lemma": "soudain",
+"pos": "adv",
+"freq": 228.5
+},
+{
+"lemma": "honneur",
+"pos": "n",
+"freq": 228.1
+},
+{
+"lemma": "ancien",
+"pos": "adj",
+"freq": 228.0
+},
+{
+"lemma": "différent",
+"pos": "adj",
+"freq": 227.8
+},
+{
+"lemma": "échapper",
+"pos": "v",
+"freq": 227.7
+},
+{
+"lemma": "groupe",
+"pos": "n",
+"freq": 226.9
+},
+{
+"lemma": "sujet",
+"pos": "n",
+"freq": 226.2
+},
+{
+"lemma": "intérieur",
+"pos": "n",
+"freq": 226.0
+},
+{
+"lemma": "utiliser",
+"pos": "v",
+"freq": 225.9
+},
+{
+"lemma": "craindre",
+"pos": "v",
+"freq": 225.8
+},
+{
+"lemma": "joie",
+"pos": "n",
+"freq": 225.3
+},
+{
+"lemma": "rouler",
+"pos": "v",
+"freq": 225.3
+},
+{
+"lemma": "entier",
+"pos": "adj",
+"freq": 223.9
+},
+{
+"lemma": "chat",
+"pos": "n",
+"freq": 223.7
+},
+{
+"lemma": "cuisine",
+"pos": "n",
+"freq": 223.3
+},
+{
+"lemma": "mouvement",
+"pos": "n",
+"freq": 223.3
+},
+{
+"lemma": "président",
+"pos": "n",
+"freq": 223.0
+},
+{
+"lemma": "scène",
+"pos": "n",
+"freq": 222.9
+},
+{
+"lemma": "boîte",
+"pos": "n",
+"freq": 222.9
+},
+{
+"lemma": "remarquer",
+"pos": "v",
+"freq": 222.7
+},
+{
+"lemma": "cour",
+"pos": "n",
+"freq": 221.9
+},
+{
+"lemma": "couvrir",
+"pos": "v",
+"freq": 221.8
+},
+{
+"lemma": "propos",
+"pos": "n",
+"freq": 221.5
+},
+{
+"lemma": "impossible",
+"pos": "adj",
+"freq": 220.6
+},
+{
+"lemma": "au-dessus",
+"pos": "adv",
+"freq": 220.3
+},
+{
+"lemma": "prison",
+"pos": "n",
+"freq": 219.9
+},
+{
+"lemma": "maintenir",
+"pos": "v",
+"freq": 219.8
+},
+{
+"lemma": "exemple",
+"pos": "n",
+"freq": 219.8
+},
+{
+"lemma": "prochain",
+"pos": "adj",
+"freq": 219.6
+},
+{
+"lemma": "simplement",
+"pos": "adv",
+"freq": 219.1
+},
+{
+"lemma": "peuple",
+"pos": "n",
+"freq": 218.7
+},
+{
+"lemma": "humain",
+"pos": "adj",
+"freq": 218.6
+},
+{
+"lemma": "nu",
+"pos": "adj",
+"freq": 217.9
+},
+{
+"lemma": "vivant",
+"pos": "adj",
+"freq": 217.2
+},
+{
+"lemma": "balle",
+"pos": "n",
+"freq": 216.7
+},
+{
+"lemma": "garde",
+"pos": "n",
+"freq": 216.6
+},
+{
+"lemma": "médecin",
+"pos": "n",
+"freq": 215.8
+},
+{
+"lemma": "retenir",
+"pos": "v",
+"freq": 215.5
+},
+{
+"lemma": "charger",
+"pos": "v",
+"freq": 215.2
+},
+{
+"lemma": "accompagner",
+"pos": "v",
+"freq": 215.0
+},
+{
+"lemma": "brûler",
+"pos": "v",
+"freq": 215.0
+},
+{
+"lemma": "situation",
+"pos": "n",
+"freq": 213.8
+},
+{
+"lemma": "calmer",
+"pos": "v",
+"freq": 213.6
+},
+{
+"lemma": "camp",
+"pos": "n",
+"freq": 212.2
+},
+{
+"lemma": "tranquille",
+"pos": "adj",
+"freq": 211.6
+},
+{
+"lemma": "église",
+"pos": "n",
+"freq": 209.8
+},
+{
+"lemma": "pensée",
+"pos": "n",
+"freq": 209.4
+},
+{
+"lemma": "triste",
+"pos": "adj",
+"freq": 209.1
+},
+{
+"lemma": "chéri",
+"pos": "n",
+"freq": 208.3
+},
+{
+"lemma": "vide",
+"pos": "adj",
+"freq": 207.8
+},
+{
+"lemma": "sûrement",
+"pos": "adv",
+"freq": 207.8
+},
+{
+"lemma": "présent",
+"pos": "n",
+"freq": 207.7
+},
+{
+"lemma": "bateau",
+"pos": "n",
+"freq": 207.2
+},
+{
+"lemma": "époque",
+"pos": "n",
+"freq": 206.9
+},
+{
+"lemma": "tenter",
+"pos": "v",
+"freq": 206.7
+},
+{
+"lemma": "avion",
+"pos": "n",
+"freq": 206.4
+},
+{
+"lemma": "gauche",
+"pos": "n",
+"freq": 206.4
+},
+{
+"lemma": "marche",
+"pos": "n",
+"freq": 206.1
+},
+{
+"lemma": "réfléchir",
+"pos": "v",
+"freq": 205.8
+},
+{
+"lemma": "avis",
+"pos": "n",
+"freq": 204.4
+},
+{
+"lemma": "ennemi",
+"pos": "n",
+"freq": 204.3
+},
+{
+"lemma": "faim",
+"pos": "n",
+"freq": 204.0
+},
+{
+"lemma": "aussitôt",
+"pos": "adv",
+"freq": 203.5
+},
+{
+"lemma": "apparaître",
+"pos": "v",
+"freq": 203.0
+},
+{
+"lemma": "prévenir",
+"pos": "v",
+"freq": 203.0
+},
+{
+"lemma": "protéger",
+"pos": "v",
+"freq": 202.9
+},
+{
+"lemma": "lequel",
+"pos": "pron",
+"freq": 201.4
+},
+{
+"lemma": "cri",
+"pos": "n",
+"freq": 201.0
+},
+{
+"lemma": "front",
+"pos": "n",
+"freq": 200.2
+},
+{
+"lemma": "prince",
+"pos": "n",
+"freq": 200.1
+},
+{
+"lemma": "dent",
+"pos": "n",
+"freq": 199.9
+},
+{
+"lemma": "goût",
+"pos": "n",
+"freq": 199.8
+},
+{
+"lemma": "risquer",
+"pos": "v",
+"freq": 199.7
+},
+{
+"lemma": "secret",
+"pos": "n",
+"freq": 199.5
+},
+{
+"lemma": "visite",
+"pos": "n",
+"freq": 199.3
+},
+{
+"lemma": "obliger",
+"pos": "v",
+"freq": 199.2
+},
+{
+"lemma": "inviter",
+"pos": "v",
+"freq": 199.1
+},
+{
+"lemma": "passage",
+"pos": "n",
+"freq": 199.1
+},
+{
+"lemma": "trou",
+"pos": "n",
+"freq": 199.1
+},
+{
+"lemma": "éviter",
+"pos": "v",
+"freq": 197.9
+},
+{
+"lemma": "vert",
+"pos": "adj",
+"freq": 197.7
+},
+{
+"lemma": "mille",
+"pos": "adj",
+"freq": 197.5
+},
+{
+"lemma": "sol",
+"pos": "n",
+"freq": 197.5
+},
+{
+"lemma": "chaud",
+"pos": "adj",
+"freq": 197.5
+},
+{
+"lemma": "vin",
+"pos": "n",
+"freq": 197.3
+},
+{
+"lemma": "réponse",
+"pos": "n",
+"freq": 197.0
+},
+{
+"lemma": "poche",
+"pos": "n",
+"freq": 195.9
+},
+{
+"lemma": "langue",
+"pos": "n",
+"freq": 195.4
+},
+{
+"lemma": "tante",
+"pos": "n",
+"freq": 195.0
+},
+{
+"lemma": "gouvernement",
+"pos": "n",
+"freq": 194.7
+},
+{
+"lemma": "client",
+"pos": "n",
+"freq": 193.7
+},
+{
+"lemma": "été",
+"pos": "n",
+"freq": 192.7
+},
+{
+"lemma": "sauf",
+"pos": "prep",
+"freq": 192.5
+},
+{
+"lemma": "selon",
+"pos": "prep",
+"freq": 192.3
+},
+{
+"lemma": "arranger",
+"pos": "v",
+"freq": 191.9
+},
+{
+"lemma": "départ",
+"pos": "n",
+"freq": 191.5
+},
+{
+"lemma": "courant",
+"pos": "n",
+"freq": 191.3
+},
+{
+"lemma": "puisque",
+"pos": "conj",
+"freq": 190.9
+},
+{
+"lemma": "oiseau",
+"pos": "n",
+"freq": 190.8
+},
+{
+"lemma": "moi-même",
+"pos": "pron",
+"freq": 190.6
+},
+{
+"lemma": "moyen",
+"pos": "n",
+"freq": 190.5
+},
+{
+"lemma": "emporter",
+"pos": "v",
+"freq": 190.3
+},
+{
+"lemma": "normal",
+"pos": "adj",
+"freq": 189.9
+},
+{
+"lemma": "proposer",
+"pos": "v",
+"freq": 189.7
+},
+{
+"lemma": "annoncer",
+"pos": "v",
+"freq": 189.6
+},
+{
+"lemma": "filer",
+"pos": "v",
+"freq": 189.5
+},
+{
+"lemma": "étrange",
+"pos": "adj",
+"freq": 189.2
+},
+{
+"lemma": "ventre",
+"pos": "n",
+"freq": 188.9
+},
+{
+"lemma": "léger",
+"pos": "adj",
+"freq": 188.8
+},
+{
+"lemma": "atteindre",
+"pos": "v",
+"freq": 188.6
+},
+{
+"lemma": "traîner",
+"pos": "v",
+"freq": 188.3
+},
+{
+"lemma": "contraire",
+"pos": "n",
+"freq": 188.1
+},
+{
+"lemma": "hôpital",
+"pos": "n",
+"freq": 188.1
+},
+{
+"lemma": "classe",
+"pos": "n",
+"freq": 187.9
+},
+{
+"lemma": "honte",
+"pos": "n",
+"freq": 186.9
+},
+{
+"lemma": "ceci",
+"pos": "pron",
+"freq": 186.8
+},
+{
+"lemma": "complètement",
+"pos": "adv",
+"freq": 186.8
+},
+{
+"lemma": "avenir",
+"pos": "n",
+"freq": 186.3
+},
+{
+"lemma": "sec",
+"pos": "adj",
+"freq": 185.9
+},
+{
+"lemma": "détester",
+"pos": "v",
+"freq": 185.5
+},
+{
+"lemma": "deviner",
+"pos": "v",
+"freq": 185.1
+},
+{
+"lemma": "bête",
+"pos": "n",
+"freq": 185.0
+},
+{
+"lemma": "vingt",
+"pos": "adj",
+"freq": 184.1
+},
+{
+"lemma": "pardonner",
+"pos": "v",
+"freq": 184.1
+},
+{
+"lemma": "bizarre",
+"pos": "adj",
+"freq": 183.6
+},
+{
+"lemma": "bonsoir",
+"pos": "n",
+"freq": 183.4
+},
+{
+"lemma": "lentement",
+"pos": "adv",
+"freq": 183.0
+},
+{
+"lemma": "fumer",
+"pos": "v",
+"freq": 182.9
+},
+{
+"lemma": "supposer",
+"pos": "v",
+"freq": 182.8
+},
+{
+"lemma": "tel",
+"pos": "adj",
+"freq": 182.6
+},
+{
+"lemma": "loi",
+"pos": "n",
+"freq": 182.4
+},
+{
+"lemma": "genou",
+"pos": "n",
+"freq": 182.2
+},
+{
+"lemma": "escalier",
+"pos": "n",
+"freq": 181.1
+},
+{
+"lemma": "présence",
+"pos": "n",
+"freq": 180.6
+},
+{
+"lemma": "cigarette",
+"pos": "n",
+"freq": 180.5
+},
+{
+"lemma": "moindre",
+"pos": "adj",
+"freq": 180.4
+},
+{
+"lemma": "effort",
+"pos": "n",
+"freq": 179.3
+},
+{
+"lemma": "larme",
+"pos": "n",
+"freq": 179.2
+},
+{
+"lemma": "parvenir",
+"pos": "v",
+"freq": 179.1
+},
+{
+"lemma": "reposer",
+"pos": "v",
+"freq": 179.1
+},
+{
+"lemma": "soirée",
+"pos": "n",
+"freq": 179.1
+},
+{
+"lemma": "baisser",
+"pos": "v",
+"freq": 179.0
+},
+{
+"lemma": "million",
+"pos": "n",
+"freq": 178.8
+},
+{
+"lemma": "siècle",
+"pos": "n",
+"freq": 178.7
+},
+{
+"lemma": "retirer",
+"pos": "v",
+"freq": 178.6
+},
+{
+"lemma": "lendemain",
+"pos": "n",
+"freq": 178.5
+},
+{
+"lemma": "respirer",
+"pos": "v",
+"freq": 178.5
+},
+{
+"lemma": "cent",
+"pos": "adj",
+"freq": 178.5
+},
+{
+"lemma": "intérêt",
+"pos": "n",
+"freq": 178.4
+},
+{
+"lemma": "détruire",
+"pos": "v",
+"freq": 178.4
+},
+{
+"lemma": "épouser",
+"pos": "v",
+"freq": 178.0
+},
+{
+"lemma": "quartier",
+"pos": "n",
+"freq": 177.9
+},
+{
+"lemma": "passé",
+"pos": "n",
+"freq": 177.8
+},
+{
+"lemma": "liberté",
+"pos": "n",
+"freq": 177.5
+},
+{
+"lemma": "camarade",
+"pos": "n",
+"freq": 176.8
+},
+{
+"lemma": "droite",
+"pos": "n",
+"freq": 176.7
+},
+{
+"lemma": "cadeau",
+"pos": "n",
+"freq": 176.6
+},
+{
+"lemma": "sérieux",
+"pos": "adj",
+"freq": 176.5
+},
+{
+"lemma": "erreur",
+"pos": "n",
+"freq": 176.2
+},
+{
+"lemma": "séparer",
+"pos": "v",
+"freq": 176.0
+},
+{
+"lemma": "durer",
+"pos": "v",
+"freq": 176.0
+},
+{
+"lemma": "terrible",
+"pos": "adj",
+"freq": 175.8
+},
+{
+"lemma": "appartement",
+"pos": "n",
+"freq": 175.6
+},
+{
+"lemma": "lourd",
+"pos": "adj",
+"freq": 175.3
+},
+{
+"lemma": "gris",
+"pos": "adj",
+"freq": 174.5
+},
+{
+"lemma": "éloigner",
+"pos": "v",
+"freq": 174.3
+},
+{
+"lemma": "traiter",
+"pos": "v",
+"freq": 174.0
+},
+{
+"lemma": "fixer",
+"pos": "v",
+"freq": 173.7
+},
+{
+"lemma": "appel",
+"pos": "n",
+"freq": 173.6
+},
+{
+"lemma": "mètre",
+"pos": "n",
+"freq": 173.6
+},
+{
+"lemma": "poste",
+"pos": "n",
+"freq": 173.6
+},
+{
+"lemma": "surprendre",
+"pos": "v",
+"freq": 173.4
+},
+{
+"lemma": "retard",
+"pos": "n",
+"freq": 173.1
+},
+{
+"lemma": "pain",
+"pos": "n",
+"freq": 173.0
+},
+{
+"lemma": "appartenir",
+"pos": "v",
+"freq": 172.9
+},
+{
+"lemma": "preuve",
+"pos": "n",
+"freq": 172.9
+},
+{
+"lemma": "pencher",
+"pos": "v",
+"freq": 172.8
+},
+{
+"lemma": "neuf",
+"pos": "adj",
+"freq": 172.6
+},
+{
+"lemma": "saisir",
+"pos": "v",
+"freq": 172.6
+},
+{
+"lemma": "ouvert",
+"pos": "adj",
+"freq": 172.3
+},
+{
+"lemma": "hasard",
+"pos": "n",
+"freq": 172.3
+},
+{
+"lemma": "grand-père",
+"pos": "n",
+"freq": 172.1
+},
+{
+"lemma": "mémoire",
+"pos": "n",
+"freq": 171.8
+},
+{
+"lemma": "gosse",
+"pos": "n",
+"freq": 171.7
+},
+{
+"lemma": "conseil",
+"pos": "n",
+"freq": 171.6
+},
+{
+"lemma": "poursuivre",
+"pos": "v",
+"freq": 171.2
+},
+{
+"lemma": "allumer",
+"pos": "v",
+"freq": 171.1
+},
+{
+"lemma": "compagnie",
+"pos": "n",
+"freq": 170.9
+},
+{
+"lemma": "déranger",
+"pos": "v",
+"freq": 170.9
+},
+{
+"lemma": "objet",
+"pos": "n",
+"freq": 170.3
+},
+{
+"lemma": "étonner",
+"pos": "v",
+"freq": 170.2
+},
+{
+"lemma": "attaquer",
+"pos": "v",
+"freq": 170.0
+},
+{
+"lemma": "défendre",
+"pos": "v",
+"freq": 169.6
+},
+{
+"lemma": "énorme",
+"pos": "adj",
+"freq": 169.3
+},
+{
+"lemma": "obtenir",
+"pos": "v",
+"freq": 169.0
+},
+{
+"lemma": "colère",
+"pos": "n",
+"freq": 169.0
+},
+{
+"lemma": "dessus",
+"pos": "adv",
+"freq": 168.8
+},
+{
+"lemma": "couler",
+"pos": "v",
+"freq": 168.7
+},
+{
+"lemma": "pluie",
+"pos": "n",
+"freq": 168.7
+},
+{
+"lemma": "remercier",
+"pos": "v",
+"freq": 168.2
+},
+{
+"lemma": "feuille",
+"pos": "n",
+"freq": 168.1
+},
+{
+"lemma": "recommencer",
+"pos": "v",
+"freq": 168.0
+},
+{
+"lemma": "attraper",
+"pos": "v",
+"freq": 167.9
+},
+{
+"lemma": "grand-mère",
+"pos": "n",
+"freq": 167.8
+},
+{
+"lemma": "douleur",
+"pos": "n",
+"freq": 167.8
+},
+{
+"lemma": "souhaiter",
+"pos": "v",
+"freq": 167.8
+},
+{
+"lemma": "occasion",
+"pos": "n",
+"freq": 167.6
+},
+{
+"lemma": "arracher",
+"pos": "v",
+"freq": 167.6
+},
+{
+"lemma": "telle",
+"pos": "adj",
+"freq": 167.3
+},
+{
+"lemma": "supporter",
+"pos": "v",
+"freq": 167.3
+},
+{
+"lemma": "appuyer",
+"pos": "v",
+"freq": 167.0
+},
+{
+"lemma": "entrée",
+"pos": "n",
+"freq": 166.9
+},
+{
+"lemma": "clé",
+"pos": "n",
+"freq": 166.7
+},
+{
+"lemma": "île",
+"pos": "n",
+"freq": 166.6
+},
+{
+"lemma": "mêler",
+"pos": "v",
+"freq": 166.5
+},
+{
+"lemma": "rôle",
+"pos": "n",
+"freq": 166.3
+},
+{
+"lemma": "amoureux",
+"pos": "adj",
+"freq": 166.2
+},
+{
+"lemma": "sonner",
+"pos": "v",
+"freq": 166.2
+},
+{
+"lemma": "espoir",
+"pos": "n",
+"freq": 166.1
+},
+{
+"lemma": "douter",
+"pos": "v",
+"freq": 165.9
+},
+{
+"lemma": "beauté",
+"pos": "n",
+"freq": 165.2
+},
+{
+"lemma": "dimanche",
+"pos": "n",
+"freq": 165.1
+},
+{
+"lemma": "mesure",
+"pos": "n",
+"freq": 165.0
+},
+{
+"lemma": "regretter",
+"pos": "v",
+"freq": 165.0
+},
+{
+"lemma": "choix",
+"pos": "n",
+"freq": 164.8
+},
+{
+"lemma": "fil",
+"pos": "n",
+"freq": 164.7
+},
+{
+"lemma": "grâce",
+"pos": "prep",
+"freq": 164.5
+},
+{
+"lemma": "relever",
+"pos": "v",
+"freq": 164.4
+},
+{
+"lemma": "hors",
+"pos": "prep",
+"freq": 164.4
+},
+{
+"lemma": "équipe",
+"pos": "n",
+"freq": 164.3
+},
+{
+"lemma": "art",
+"pos": "n",
+"freq": 164.3
+},
+{
+"lemma": "morceau",
+"pos": "n",
+"freq": 164.1
+},
+{
+"lemma": "cousin",
+"pos": "n",
+"freq": 163.8
+},
+{
+"lemma": "champ",
+"pos": "n",
+"freq": 163.7
+},
+{
+"lemma": "capable",
+"pos": "adj",
+"freq": 163.2
+},
+{
+"lemma": "animal",
+"pos": "n",
+"freq": 163.1
+},
+{
+"lemma": "engager",
+"pos": "v",
+"freq": 162.8
+},
+{
+"lemma": "phrase",
+"pos": "n",
+"freq": 162.5
+},
+{
+"lemma": "professeur",
+"pos": "n",
+"freq": 162.5
+},
+{
+"lemma": "désir",
+"pos": "n",
+"freq": 162.4
+},
+{
+"lemma": "bouteille",
+"pos": "n",
+"freq": 161.3
+},
+{
+"lemma": "huit",
+"pos": "adj",
+"freq": 161.0
+},
+{
+"lemma": "diriger",
+"pos": "v",
+"freq": 160.8
+},
+{
+"lemma": "dégager",
+"pos": "v",
+"freq": 160.5
+},
+{
+"lemma": "surprise",
+"pos": "n",
+"freq": 160.1
+},
+{
+"lemma": "cependant",
+"pos": "adv",
+"freq": 159.8
+},
+{
+"lemma": "message",
+"pos": "n",
+"freq": 159.7
+},
+{
+"lemma": "cou",
+"pos": "n",
+"freq": 159.4
+},
+{
+"lemma": "sommeil",
+"pos": "n",
+"freq": 159.3
+},
+{
+"lemma": "certains",
+"pos": "adj",
+"freq": 158.9
+},
+{
+"lemma": "observer",
+"pos": "v",
+"freq": 158.7
+},
+{
+"lemma": "coller",
+"pos": "v",
+"freq": 158.5
+},
+{
+"lemma": "calme",
+"pos": "n",
+"freq": 158.4
+},
+{
+"lemma": "profiter",
+"pos": "v",
+"freq": 158.4
+},
+{
+"lemma": "campagne",
+"pos": "n",
+"freq": 158.3
+},
+{
+"lemma": "chaise",
+"pos": "n",
+"freq": 158.3
+},
+{
+"lemma": "frais",
+"pos": "adj",
+"freq": 158.1
+},
+{
+"lemma": "partager",
+"pos": "v",
+"freq": 158.1
+},
+{
+"lemma": "glace",
+"pos": "n",
+"freq": 157.8
+},
+{
+"lemma": "avouer",
+"pos": "v",
+"freq": 157.8
+},
+{
+"lemma": "sombre",
+"pos": "adj",
+"freq": 157.6
+},
+{
+"lemma": "bain",
+"pos": "n",
+"freq": 157.5
+},
+{
+"lemma": "conversation",
+"pos": "n",
+"freq": 157.5
+},
+{
+"lemma": "agent",
+"pos": "n",
+"freq": 157.2
+},
+{
+"lemma": "dîner",
+"pos": "n",
+"freq": 157.0
+},
+{
+"lemma": "action",
+"pos": "n",
+"freq": 156.7
+},
+{
+"lemma": "pire",
+"pos": "adj",
+"freq": 156.5
+},
+{
+"lemma": "nature",
+"pos": "n",
+"freq": 156.1
+},
+{
+"lemma": "élever",
+"pos": "v",
+"freq": 155.9
+},
+{
+"lemma": "chaleur",
+"pos": "n",
+"freq": 155.3
+},
+{
+"lemma": "prévoir",
+"pos": "v",
+"freq": 155.3
+},
+{
+"lemma": "discuter",
+"pos": "v",
+"freq": 155.1
+},
+{
+"lemma": "page",
+"pos": "n",
+"freq": 154.9
+},
+{
+"lemma": "placer",
+"pos": "v",
+"freq": 154.7
+},
+{
+"lemma": "joue",
+"pos": "n",
+"freq": 154.0
+},
+{
+"lemma": "signer",
+"pos": "v",
+"freq": 154.0
+},
+{
+"lemma": "moitié",
+"pos": "n",
+"freq": 153.8
+},
+{
+"lemma": "course",
+"pos": "n",
+"freq": 153.7
+},
+{
+"lemma": "herbe",
+"pos": "n",
+"freq": 153.3
+},
+{
+"lemma": "absolument",
+"pos": "adv",
+"freq": 153.2
+},
+{
+"lemma": "fuir",
+"pos": "v",
+"freq": 153.2
+},
+{
+"lemma": "direction",
+"pos": "n",
+"freq": 153.1
+},
+{
+"lemma": "juger",
+"pos": "v",
+"freq": 153.1
+},
+{
+"lemma": "accident",
+"pos": "n",
+"freq": 153.0
+},
+{
+"lemma": "machine",
+"pos": "n",
+"freq": 152.7
+},
+{
+"lemma": "hésiter",
+"pos": "v",
+"freq": 152.5
+},
+{
+"lemma": "victime",
+"pos": "n",
+"freq": 152.5
+},
+{
+"lemma": "sécurité",
+"pos": "n",
+"freq": 152.3
+},
+{
+"lemma": "entraîner",
+"pos": "v",
+"freq": 151.8
+},
+{
+"lemma": "vêtement",
+"pos": "n",
+"freq": 151.6
+},
+{
+"lemma": "mériter",
+"pos": "v",
+"freq": 151.6
+},
+{
+"lemma": "avance",
+"pos": "n",
+"freq": 151.6
+},
+{
+"lemma": "accrocher",
+"pos": "v",
+"freq": 151.5
+},
+{
+"lemma": "fer",
+"pos": "n",
+"freq": 151.3
+},
+{
+"lemma": "vérifier",
+"pos": "v",
+"freq": 151.1
+},
+{
+"lemma": "dollar",
+"pos": "n",
+"freq": 151.1
+},
+{
+"lemma": "colonel",
+"pos": "n",
+"freq": 150.7
+},
+{
+"lemma": "bande",
+"pos": "n",
+"freq": 150.6
+},
+{
+"lemma": "vacance",
+"pos": "n",
+"freq": 150.5
+},
+{
+"lemma": "éprouver",
+"pos": "v",
+"freq": 150.4
+},
+{
+"lemma": "avocat",
+"pos": "n",
+"freq": 150.3
+},
+{
+"lemma": "court",
+"pos": "adj",
+"freq": 150.1
+},
+{
+"lemma": "former",
+"pos": "v",
+"freq": 150.0
+},
+{
+"lemma": "malheur",
+"pos": "n",
+"freq": 149.5
+},
+{
+"lemma": "dangereux",
+"pos": "adj",
+"freq": 149.4
+},
+{
+"lemma": "crime",
+"pos": "n",
+"freq": 149.1
+},
+{
+"lemma": "prêter",
+"pos": "v",
+"freq": 149.1
+},
+{
+"lemma": "tas",
+"pos": "n",
+"freq": 149.1
+},
+{
+"lemma": "ressentir",
+"pos": "v",
+"freq": 148.9
+},
+{
+"lemma": "pur",
+"pos": "adj",
+"freq": 148.8
+},
+{
+"lemma": "forêt",
+"pos": "n",
+"freq": 148.2
+},
+{
+"lemma": "profond",
+"pos": "adj",
+"freq": 148.1
+},
+{
+"lemma": "côte",
+"pos": "n",
+"freq": 147.7
+},
+{
+"lemma": "billet",
+"pos": "n",
+"freq": 147.4
+},
+{
+"lemma": "pont",
+"pos": "n",
+"freq": 147.2
+},
+{
+"lemma": "arrière",
+"pos": "n",
+"freq": 147.2
+},
+{
+"lemma": "blesser",
+"pos": "v",
+"freq": 147.1
+},
+{
+"lemma": "détail",
+"pos": "n",
+"freq": 146.9
+},
+{
+"lemma": "crever",
+"pos": "v",
+"freq": 146.5
+},
+{
+"lemma": "repartir",
+"pos": "v",
+"freq": 146.4
+},
+{
+"lemma": "rendez-vous",
+"pos": "n",
+"freq": 145.7
+},
+{
+"lemma": "écraser",
+"pos": "v",
+"freq": 145.2
+},
+{
+"lemma": "marquer",
+"pos": "v",
+"freq": 144.9
+},
+{
+"lemma": "génial",
+"pos": "adj",
+"freq": 144.7
+},
+{
+"lemma": "laver",
+"pos": "v",
+"freq": 143.9
+},
+{
+"lemma": "commander",
+"pos": "v",
+"freq": 143.8
+},
+{
+"lemma": "montagne",
+"pos": "n",
+"freq": 143.8
+},
+{
+"lemma": "inutile",
+"pos": "adj",
+"freq": 143.1
+},
+{
+"lemma": "étage",
+"pos": "n",
+"freq": 143.0
+},
+{
+"lemma": "chapeau",
+"pos": "n",
+"freq": 142.9
+},
+{
+"lemma": "celles",
+"pos": "pron",
+"freq": 142.7
+},
+{
+"lemma": "remplir",
+"pos": "v",
+"freq": 142.6
+},
+{
+"lemma": "demeurer",
+"pos": "v",
+"freq": 142.0
+},
+{
+"lemma": "cinéma",
+"pos": "n",
+"freq": 142.0
+},
+{
+"lemma": "éclater",
+"pos": "v",
+"freq": 141.8
+},
+{
+"lemma": "sept",
+"pos": "adj",
+"freq": 141.7
+},
+{
+"lemma": "livrer",
+"pos": "v",
+"freq": 141.5
+},
+{
+"lemma": "centre",
+"pos": "n",
+"freq": 141.5
+},
+{
+"lemma": "santé",
+"pos": "n",
+"freq": 141.4
+},
+{
+"lemma": "prouver",
+"pos": "v",
+"freq": 141.3
+},
+{
+"lemma": "second",
+"pos": "adj",
+"freq": 141.1
+},
+{
+"lemma": "courage",
+"pos": "n",
+"freq": 141.1
+},
+{
+"lemma": "toit",
+"pos": "n",
+"freq": 140.8
+},
+{
+"lemma": "allemand",
+"pos": "n",
+"freq": 140.6
+},
+{
+"lemma": "salon",
+"pos": "n",
+"freq": 140.5
+},
+{
+"lemma": "trace",
+"pos": "n",
+"freq": 140.4
+},
+{
+"lemma": "justement",
+"pos": "adv",
+"freq": 140.3
+},
+{
+"lemma": "note",
+"pos": "n",
+"freq": 140.2
+},
+{
+"lemma": "soin",
+"pos": "n",
+"freq": 140.2
+},
+{
+"lemma": "tableau",
+"pos": "n",
+"freq": 140.1
+},
+{
+"lemma": "foule",
+"pos": "n",
+"freq": 140.1
+},
+{
+"lemma": "forcer",
+"pos": "v",
+"freq": 140.1
+},
+{
+"lemma": "régler",
+"pos": "v",
+"freq": 140.0
+}
+]

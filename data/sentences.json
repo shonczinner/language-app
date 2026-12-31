@@ -1,0 +1,6767 @@
+[
+ {
+  "id": "s001",
+  "l2": "Je bois de l'eau froide.",
+  "l1": "I am drinking cold water.",
+  "lemmas": [
+   "de",
+   "je",
+   "le",
+   "eau",
+   "boire",
+   "bois",
+   "froid"
+  ]
+ },
+ {
+  "id": "s002",
+  "l2": "Je cherche mon téléphone.",
+  "l1": "I am looking for my phone.",
+  "lemmas": [
+   "je",
+   "mon",
+   "chercher",
+   "téléphone"
+  ]
+ },
+ {
+  "id": "s003",
+  "l2": "Ma soeur a les cheveux noirs.",
+  "l1": "My sister has black hair.",
+  "lemmas": [
+   "avoir",
+   "les",
+   "ma",
+   "noir",
+   "cheveu",
+   "soeur"
+  ]
+ },
+ {
+  "id": "s004",
+  "l2": "Il a les yeux bleus.",
+  "l1": "He has blue eyes.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "les",
+   "oeil",
+   "bleu"
+  ]
+ },
+ {
+  "id": "s005",
+  "l2": "Elle porte une robe blanche.",
+  "l1": "She is wearing a white dress.",
+  "lemmas": [
+   "une",
+   "elle",
+   "porte",
+   "porter",
+   "blanc",
+   "robe"
+  ]
+ },
+ {
+  "id": "s006",
+  "l2": "Il enlève son chapeau.",
+  "l1": "He is taking off his hat.",
+  "lemmas": [
+   "il",
+   "son",
+   "enlever",
+   "chapeau"
+  ]
+ },
+ {
+  "id": "s007",
+  "l2": "Nous préparons le dîner.",
+  "l1": "We are preparing dinner.",
+  "lemmas": [
+   "le",
+   "nous",
+   "préparer",
+   "dîner"
+  ]
+ },
+ {
+  "id": "s008",
+  "l2": "Je ferme la fenêtre.",
+  "l1": "I am closing the window.",
+  "lemmas": [
+   "la",
+   "je",
+   "fermer",
+   "fenêtre"
+  ]
+ },
+ {
+  "id": "s009",
+  "l2": "Il allume la lumière.",
+  "l1": "He is turning on the light.",
+  "lemmas": [
+   "la",
+   "il",
+   "lumière",
+   "allumer"
+  ]
+ },
+ {
+  "id": "s010",
+  "l2": "Elle coupe du pain.",
+  "l1": "She is cutting some bread.",
+  "lemmas": [
+   "elle",
+   "du",
+   "couper",
+   "pain"
+  ]
+ },
+ {
+  "id": "s011",
+  "l2": "Le garçon joue avec son chien.",
+  "l1": "The boy is playing with his dog.",
+  "lemmas": [
+   "le",
+   "avec",
+   "son",
+   "jouer",
+   "garçon",
+   "chien",
+   "joue"
+  ]
+ },
+ {
+  "id": "s012",
+  "l2": "La fille chante avec joie.",
+  "l1": "The girl is singing with joy.",
+  "lemmas": [
+   "la",
+   "avec",
+   "fille",
+   "chanter",
+   "joie"
+  ]
+ },
+ {
+  "id": "s013",
+  "l2": "Nous dansons ensemble dans le salon.",
+  "l1": "We are dancing together in the living room.",
+  "lemmas": [
+   "le",
+   "dans",
+   "nous",
+   "ensemble",
+   "danser",
+   "salon"
+  ]
+ },
+ {
+  "id": "s014",
+  "l2": "Il semble triste aujourd'hui.",
+  "l1": "He seems sad today.",
+  "lemmas": [
+   "il",
+   "sembler",
+   "aujourd'hui",
+   "triste"
+  ]
+ },
+ {
+  "id": "s015",
+  "l2": "Je suis content de te voir.",
+  "l1": "I am glad to see you.",
+  "lemmas": [
+   "de",
+   "être",
+   "je",
+   "voir",
+   "te",
+   "content"
+  ]
+ },
+ {
+  "id": "s016",
+  "l2": "Ma tante habite à la campagne.",
+  "l1": "My aunt lives in the countryside.",
+  "lemmas": [
+   "la",
+   "à",
+   "ma",
+   "habiter",
+   "tante",
+   "campagne"
+  ]
+ },
+ {
+  "id": "s017",
+  "l2": "Mon oncle travaille à l'hôpital.",
+  "l1": "My uncle works at the hospital.",
+  "lemmas": [
+   "le",
+   "à",
+   "mon",
+   "travailler",
+   "oncle",
+   "hôpital"
+  ]
+ },
+ {
+  "id": "s018",
+  "l2": "Le professeur explique la phrase.",
+  "l1": "The teacher explains the sentence.",
+  "lemmas": [
+   "la",
+   "le",
+   "expliquer",
+   "phrase",
+   "professeur"
+  ]
+ },
+ {
+  "id": "s019",
+  "l2": "Elle parle français et allemand.",
+  "l1": "She speaks French and German.",
+  "lemmas": [
+   "et",
+   "elle",
+   "parler",
+   "français",
+   "allemand"
+  ]
+ },
+ {
+  "id": "s020",
+  "l2": "Je me réveille à six heures.",
+  "l1": "I wake up at six o'clock.",
+  "lemmas": [
+   "je",
+   "à",
+   "me",
+   "heure",
+   "réveiller",
+   "six"
+  ]
+ },
+ {
+  "id": "s021",
+  "l2": "Elle se couche tard le soir.",
+  "l1": "She goes to bed late in the evening.",
+  "lemmas": [
+   "le",
+   "elle",
+   "se",
+   "soir",
+   "tard",
+   "coucher"
+  ]
+ },
+ {
+  "id": "s022",
+  "l2": "Elles ont beaucoup de chance.",
+  "l1": "They are very lucky.",
+  "lemmas": [
+   "de",
+   "avoir",
+   "beaucoup",
+   "elles",
+   "chance"
+  ]
+ },
+ {
+  "id": "s023",
+  "l2": "Chacun a sa propre histoire.",
+  "l1": "Each person has their own story.",
+  "lemmas": [
+   "avoir",
+   "sa",
+   "histoire",
+   "propre",
+   "chacun"
+  ]
+ },
+ {
+  "id": "s024",
+  "l2": "J'ai besoin de votre aide.",
+  "l1": "I need your help.",
+  "lemmas": [
+   "de",
+   "je",
+   "avoir",
+   "votre",
+   "besoin",
+   "aider",
+   "aide"
+  ]
+ },
+ {
+  "id": "s025",
+  "l2": "C'est une bonne idée.",
+  "l1": "That is a good idea.",
+  "lemmas": [
+   "être",
+   "une",
+   "ce",
+   "bon",
+   "idée"
+  ]
+ },
+ {
+  "id": "s026",
+  "l2": "Mon coeur bat vite.",
+  "l1": "My heart is beating fast.",
+  "lemmas": [
+   "mon",
+   "vite",
+   "coeur",
+   "battre"
+  ]
+ },
+ {
+  "id": "s027",
+  "l2": "Leurs enfants vont à l'école.",
+  "l1": "Their children go to school.",
+  "lemmas": [
+   "le",
+   "à",
+   "aller",
+   "enfant",
+   "leurs",
+   "école"
+  ]
+ },
+ {
+  "id": "s028",
+  "l2": "Leur maison est très jolie.",
+  "l1": "Their house is very pretty.",
+  "lemmas": [
+   "être",
+   "très",
+   "maison",
+   "leur",
+   "joli"
+  ]
+ },
+ {
+  "id": "s029",
+  "l2": "Vos amis vous attendent devant la porte.",
+  "l1": "Your friends are waiting for you in front of the door.",
+  "lemmas": [
+   "la",
+   "vous",
+   "devoir",
+   "attendre",
+   "ami",
+   "porte",
+   "devant",
+   "vos",
+   "porter"
+  ]
+ },
+ {
+  "id": "s030",
+  "l2": "Tes affaires sont dans ta chambre.",
+  "l1": "Your things are in your room.",
+  "lemmas": [
+   "être",
+   "dans",
+   "ta",
+   "tes",
+   "chambre",
+   "affaire"
+  ]
+ },
+ {
+  "id": "s031",
+  "l2": "Elle a oublié sa clé.",
+  "l1": "She forgot her key.",
+  "lemmas": [
+   "avoir",
+   "elle",
+   "sa",
+   "oublier",
+   "clé"
+  ]
+ },
+ {
+  "id": "s032",
+  "l2": "Nous avons trouvé un endroit calme.",
+  "l1": "We found a quiet place.",
+  "lemmas": [
+   "avoir",
+   "un",
+   "nous",
+   "trouver",
+   "endroit",
+   "calmer",
+   "calme"
+  ]
+ },
+ {
+  "id": "s033",
+  "l2": "C'est la dernière fois.",
+  "l1": "It is the last time.",
+  "lemmas": [
+   "être",
+   "la",
+   "ce",
+   "fois",
+   "dernier"
+  ]
+ },
+ {
+  "id": "s034",
+  "l2": "Je te donne ma parole.",
+  "l1": "I give you my word.",
+  "lemmas": [
+   "je",
+   "te",
+   "ma",
+   "donner",
+   "parole"
+  ]
+ },
+ {
+  "id": "s035",
+  "l2": "Elle m'a répondu avec un sourire.",
+  "l1": "She answered me with a smile.",
+  "lemmas": [
+   "avoir",
+   "un",
+   "elle",
+   "me",
+   "avec",
+   "répondre",
+   "sourire"
+  ]
+ },
+ {
+  "id": "s036",
+  "l2": "Ma famille est tout pour moi.",
+  "l1": "My family is everything to me.",
+  "lemmas": [
+   "être",
+   "pour",
+   "tout",
+   "moi",
+   "ma",
+   "famille"
+  ]
+ },
+ {
+  "id": "s037",
+  "l2": "Tu es mon meilleur ami.",
+  "l1": "You are my best friend.",
+  "lemmas": [
+   "être",
+   "tu",
+   "mon",
+   "ami",
+   "meilleur",
+   "taire"
+  ]
+ },
+ {
+  "id": "s038",
+  "l2": "Elle est amoureuse de lui.",
+  "l1": "She is in love with him.",
+  "lemmas": [
+   "de",
+   "être",
+   "elle",
+   "lui",
+   "amoureux"
+  ]
+ },
+ {
+  "id": "s039",
+  "l2": "Ils se sont mariés hier.",
+  "l1": "They got married yesterday.",
+  "lemmas": [
+   "être",
+   "se",
+   "ils",
+   "hier",
+   "marier"
+  ]
+ },
+ {
+  "id": "s040",
+  "l2": "Leur mariage était très beau.",
+  "l1": "Their wedding was very beautiful.",
+  "lemmas": [
+   "être",
+   "très",
+   "beau",
+   "leur",
+   "mariage"
+  ]
+ },
+ {
+  "id": "s041",
+  "l2": "Le bébé pleure toute la nuit.",
+  "l1": "The baby cries all night long.",
+  "lemmas": [
+   "la",
+   "le",
+   "tout",
+   "nuit",
+   "pleurer",
+   "toute",
+   "bébé"
+  ]
+ },
+ {
+  "id": "s042",
+  "l2": "Mon grand-père raconte des histoires.",
+  "l1": "My grandfather tells stories.",
+  "lemmas": [
+   "des",
+   "mon",
+   "histoire",
+   "raconter",
+   "grand-père"
+  ]
+ },
+ {
+  "id": "s043",
+  "l2": "Bonjour madame, comment allez-vous ?",
+  "l1": "Hello madam, how are you?",
+  "lemmas": [
+   "vous",
+   "aller",
+   "comment",
+   "bonjour",
+   "madame"
+  ]
+ },
+ {
+  "id": "s044",
+  "l2": "Bonsoir monsieur, entrez donc.",
+  "l1": "Good evening sir, do come in.",
+  "lemmas": [
+   "monsieur",
+   "donc",
+   "entrer",
+   "bonsoir"
+  ]
+ },
+ {
+  "id": "s045",
+  "l2": "Oui, ça va très bien.",
+  "l1": "Yes, it is going very well.",
+  "lemmas": [
+   "aller",
+   "ça",
+   "bien",
+   "oui",
+   "très"
+  ]
+ },
+ {
+  "id": "s046",
+  "l2": "Peut-être demain, si tu veux.",
+  "l1": "Maybe tomorrow, if you want.",
+  "lemmas": [
+   "tu",
+   "vouloir",
+   "si",
+   "peut-être",
+   "demain",
+   "taire"
+  ]
+ },
+ {
+  "id": "s047",
+  "l2": "D'accord, on se voit demain.",
+  "l1": "Okay, we will see each other tomorrow.",
+  "lemmas": [
+   "de",
+   "on",
+   "se",
+   "voir",
+   "accord",
+   "demain"
+  ]
+ },
+ {
+  "id": "s048",
+  "l2": "À demain, bonne journée !",
+  "l1": "See you tomorrow, have a nice day!",
+  "lemmas": [
+   "à",
+   "bon",
+   "demain",
+   "journée"
+  ]
+ },
+ {
+  "id": "s049",
+  "l2": "Excusez-moi, je ne comprends pas.",
+  "l1": "Excuse me, I do not understand.",
+  "lemmas": [
+   "je",
+   "ne",
+   "pas",
+   "moi",
+   "comprendre",
+   "excuser"
+  ]
+ },
+ {
+  "id": "s050",
+  "l2": "Pouvez-vous répéter, s'il vous plaît ?",
+  "l1": "Can you repeat, please?",
+  "lemmas": [
+   "il",
+   "vous",
+   "se",
+   "pouvoir",
+   "plaire",
+   "répéter"
+  ]
+ },
+ {
+  "id": "s051",
+  "l2": "Quand est-ce que tu arrives ?",
+  "l1": "When are you arriving?",
+  "lemmas": [
+   "être",
+   "tu",
+   "ce",
+   "que",
+   "quand",
+   "arriver",
+   "taire"
+  ]
+ },
+ {
+  "id": "s052",
+  "l2": "Où est-ce que vous habitez ?",
+  "l1": "Where do you live?",
+  "lemmas": [
+   "être",
+   "vous",
+   "ce",
+   "que",
+   "où",
+   "habiter"
+  ]
+ },
+ {
+  "id": "s053",
+  "l2": "Pourquoi est-ce que tu ris ?",
+  "l1": "Why are you laughing?",
+  "lemmas": [
+   "être",
+   "tu",
+   "ce",
+   "que",
+   "pourquoi",
+   "rire",
+   "taire"
+  ]
+ },
+ {
+  "id": "s054",
+  "l2": "Il est déjà huit heures ?",
+  "l1": "Is it already eight o'clock?",
+  "lemmas": [
+   "être",
+   "il",
+   "heure",
+   "déjà",
+   "huit"
+  ]
+ },
+ {
+  "id": "s055",
+  "l2": "Il a mal à la tête et au ventre.",
+  "l1": "He has a headache and a stomach ache.",
+  "lemmas": [
+   "la",
+   "et",
+   "à",
+   "avoir",
+   "il",
+   "au",
+   "tête",
+   "mal",
+   "ventre"
+  ]
+ },
+ {
+  "id": "s056",
+  "l2": "Il s'est cassé le bras et la jambe.",
+  "l1": "He broke his arm and his leg.",
+  "lemmas": [
+   "être",
+   "la",
+   "et",
+   "le",
+   "il",
+   "se",
+   "bras",
+   "jambe",
+   "casser"
+  ]
+ },
+ {
+  "id": "s057",
+  "l2": "Montre-moi ton dos et ton épaule.",
+  "l1": "Show me your back and your shoulder.",
+  "lemmas": [
+   "et",
+   "moi",
+   "ton",
+   "montrer",
+   "épaule",
+   "dos"
+  ]
+ },
+ {
+  "id": "s058",
+  "l2": "J'ai une douleur au genou.",
+  "l1": "I have a pain in my knee.",
+  "lemmas": [
+   "je",
+   "avoir",
+   "une",
+   "au",
+   "genou",
+   "douleur"
+  ]
+ },
+ {
+  "id": "s059",
+  "l2": "Le docteur regarde ma dent.",
+  "l1": "The doctor is looking at my tooth.",
+  "lemmas": [
+   "le",
+   "ma",
+   "regarder",
+   "docteur",
+   "dent"
+  ]
+ },
+ {
+  "id": "s060",
+  "l2": "Lave-toi les mains et le visage.",
+  "l1": "Wash your hands and your face.",
+  "lemmas": [
+   "et",
+   "le",
+   "les",
+   "toi",
+   "main",
+   "visage",
+   "laver"
+  ]
+ },
+ {
+  "id": "s061",
+  "l2": "Elle a les lèvres rouges.",
+  "l1": "She has red lips.",
+  "lemmas": [
+   "avoir",
+   "les",
+   "elle",
+   "rouge",
+   "lèvre"
+  ]
+ },
+ {
+  "id": "s062",
+  "l2": "Le chien a un bon nez.",
+  "l1": "The dog has a good nose.",
+  "lemmas": [
+   "le",
+   "avoir",
+   "un",
+   "bon",
+   "chien",
+   "nez"
+  ]
+ },
+ {
+  "id": "s063",
+  "l2": "Il porte sa main à sa bouche.",
+  "l1": "He brings his hand to his mouth.",
+  "lemmas": [
+   "à",
+   "il",
+   "sa",
+   "main",
+   "porte",
+   "porter",
+   "bouche"
+  ]
+ },
+ {
+  "id": "s064",
+  "l2": "Il a mal aux oreilles.",
+  "l1": "His ears hurt.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "aux",
+   "mal",
+   "oreille"
+  ]
+ },
+ {
+  "id": "s065",
+  "l2": "Le soldat porte une arme à la main.",
+  "l1": "The soldier is holding a weapon.",
+  "lemmas": [
+   "la",
+   "le",
+   "à",
+   "une",
+   "main",
+   "porte",
+   "porter",
+   "arme",
+   "soldat"
+  ]
+ },
+ {
+  "id": "s066",
+  "l2": "L'avocat défend son client.",
+  "l1": "The lawyer defends his client.",
+  "lemmas": [
+   "le",
+   "son",
+   "client",
+   "défendre",
+   "avocat"
+  ]
+ },
+ {
+  "id": "s067",
+  "l2": "La prison est loin de la ville.",
+  "l1": "The prison is far from the city.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "loin",
+   "ville",
+   "prison"
+  ]
+ },
+ {
+  "id": "s068",
+  "l2": "Le colonel parle au soldat.",
+  "l1": "The colonel is talking to the soldier.",
+  "lemmas": [
+   "le",
+   "au",
+   "parler",
+   "soldat",
+   "colonel"
+  ]
+ },
+ {
+  "id": "s069",
+  "l2": "Le capitaine conduit le bateau.",
+  "l1": "The captain is steering the boat.",
+  "lemmas": [
+   "le",
+   "conduire",
+   "capitaine",
+   "bateau"
+  ]
+ },
+ {
+  "id": "s070",
+  "l2": "Le prince épouse cette jeune fille.",
+  "l1": "The prince is marrying this young girl.",
+  "lemmas": [
+   "le",
+   "cette",
+   "fille",
+   "jeune",
+   "prince",
+   "épouser"
+  ]
+ },
+ {
+  "id": "s071",
+  "l2": "Le roi donne de l'or au pauvre.",
+  "l1": "The king gives gold to the poor man.",
+  "lemmas": [
+   "de",
+   "le",
+   "au",
+   "donner",
+   "pauvre",
+   "roi",
+   "or"
+  ]
+ },
+ {
+  "id": "s072",
+  "l2": "Le patron parle à ses clients.",
+  "l1": "The boss is talking to his clients.",
+  "lemmas": [
+   "le",
+   "à",
+   "ses",
+   "parler",
+   "patron",
+   "client"
+  ]
+ },
+ {
+  "id": "s073",
+  "l2": "Le président voyage en avion.",
+  "l1": "The president is travelling by plane.",
+  "lemmas": [
+   "le",
+   "en",
+   "voyage",
+   "président",
+   "avion"
+  ]
+ },
+ {
+  "id": "s074",
+  "l2": "Le gouvernement annonce une nouvelle loi.",
+  "l1": "The government announces a new law.",
+  "lemmas": [
+   "le",
+   "une",
+   "nouveau",
+   "nouvelle",
+   "gouvernement",
+   "annoncer",
+   "loi"
+  ]
+ },
+ {
+  "id": "s075",
+  "l2": "La guerre détruit tout le pays.",
+  "l1": "War destroys the whole country.",
+  "lemmas": [
+   "la",
+   "le",
+   "tout",
+   "guerre",
+   "pays",
+   "détruire"
+  ]
+ },
+ {
+  "id": "s076",
+  "l2": "L'armée protège le peuple.",
+  "l1": "The army protects the people.",
+  "lemmas": [
+   "le",
+   "armée",
+   "peuple",
+   "protéger"
+  ]
+ },
+ {
+  "id": "s077",
+  "l2": "Le peuple veut la paix.",
+  "l1": "The people want peace.",
+  "lemmas": [
+   "la",
+   "le",
+   "vouloir",
+   "paix",
+   "peuple"
+  ]
+ },
+ {
+  "id": "s078",
+  "l2": "L'ennemi attaque le village.",
+  "l1": "The enemy attacks the village.",
+  "lemmas": [
+   "le",
+   "village",
+   "ennemi",
+   "attaquer"
+  ]
+ },
+ {
+  "id": "s079",
+  "l2": "Le cheval court dans le champ.",
+  "l1": "The horse is running in the field.",
+  "lemmas": [
+   "le",
+   "dans",
+   "courir",
+   "cheval",
+   "champ",
+   "court"
+  ]
+ },
+ {
+  "id": "s080",
+  "l2": "La montagne est très haute.",
+  "l1": "The mountain is very high.",
+  "lemmas": [
+   "être",
+   "la",
+   "très",
+   "haut",
+   "montagne"
+  ]
+ },
+ {
+  "id": "s081",
+  "l2": "Il habite sur une petite île.",
+  "l1": "He lives on a small island.",
+  "lemmas": [
+   "il",
+   "une",
+   "sur",
+   "petit",
+   "habiter",
+   "île"
+  ]
+ },
+ {
+  "id": "s082",
+  "l2": "Nous marchons le long de la côte.",
+  "l1": "We are walking along the coast.",
+  "lemmas": [
+   "de",
+   "la",
+   "le",
+   "nous",
+   "marcher",
+   "long",
+   "côte"
+  ]
+ },
+ {
+  "id": "s083",
+  "l2": "Ils traversent le pont à pied.",
+  "l1": "They are crossing the bridge on foot.",
+  "lemmas": [
+   "le",
+   "à",
+   "ils",
+   "pied",
+   "traverser",
+   "pont"
+  ]
+ },
+ {
+  "id": "s084",
+  "l2": "Ce chemin mène au village.",
+  "l1": "This path leads to the village.",
+  "lemmas": [
+   "au",
+   "ce",
+   "chemin",
+   "village",
+   "mener"
+  ]
+ },
+ {
+  "id": "s085",
+  "l2": "La route est longue et droite.",
+  "l1": "The road is long and straight.",
+  "lemmas": [
+   "être",
+   "la",
+   "et",
+   "long",
+   "route",
+   "droit",
+   "droite"
+  ]
+ },
+ {
+  "id": "s086",
+  "l2": "Ce quartier est calme et propre.",
+  "l1": "This neighbourhood is quiet and clean.",
+  "lemmas": [
+   "être",
+   "et",
+   "ce",
+   "propre",
+   "calmer",
+   "quartier",
+   "calme"
+  ]
+ },
+ {
+  "id": "s087",
+  "l2": "Notre appartement est au second étage.",
+  "l1": "Our apartment is on the second floor.",
+  "lemmas": [
+   "être",
+   "au",
+   "notre",
+   "appartement",
+   "étage",
+   "second"
+  ]
+ },
+ {
+  "id": "s088",
+  "l2": "Le chat dort sur le toit.",
+  "l1": "The cat is sleeping on the roof.",
+  "lemmas": [
+   "le",
+   "sur",
+   "dormir",
+   "chat",
+   "toit"
+  ]
+ },
+ {
+  "id": "s089",
+  "l2": "Il y a des fleurs dans le jardin.",
+  "l1": "There are flowers in the garden.",
+  "lemmas": [
+   "le",
+   "avoir",
+   "il",
+   "des",
+   "dans",
+   "y",
+   "fleur",
+   "jardin"
+  ]
+ },
+ {
+  "id": "s090",
+  "l2": "L'herbe est verte et fraîche.",
+  "l1": "The grass is green and fresh.",
+  "lemmas": [
+   "être",
+   "et",
+   "le",
+   "vert",
+   "frais",
+   "herbe"
+  ]
+ },
+ {
+  "id": "s091",
+  "l2": "Il y a une bouteille de vin sur la table.",
+  "l1": "There is a bottle of wine on the table.",
+  "lemmas": [
+   "de",
+   "la",
+   "avoir",
+   "il",
+   "une",
+   "sur",
+   "y",
+   "table",
+   "vin",
+   "bouteille"
+  ]
+ },
+ {
+  "id": "s092",
+  "l2": "Montre-moi la carte du pays.",
+  "l1": "Show me the map of the country.",
+  "lemmas": [
+   "la",
+   "du",
+   "moi",
+   "montrer",
+   "pays",
+   "carte"
+  ]
+ },
+ {
+  "id": "s093",
+  "l2": "Le prix est très bas.",
+  "l1": "The price is very low.",
+  "lemmas": [
+   "être",
+   "le",
+   "très",
+   "bas",
+   "prix"
+  ]
+ },
+ {
+  "id": "s094",
+  "l2": "L'hôtel est au centre de la ville.",
+  "l1": "The hotel is in the city centre.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "le",
+   "au",
+   "ville",
+   "hôtel",
+   "centre"
+  ]
+ },
+ {
+  "id": "s095",
+  "l2": "La scène est très drôle.",
+  "l1": "The scene is very funny.",
+  "lemmas": [
+   "être",
+   "la",
+   "très",
+   "drôle",
+   "scène"
+  ]
+ },
+ {
+  "id": "s096",
+  "l2": "L'église est au milieu du village.",
+  "l1": "The church is in the middle of the village.",
+  "lemmas": [
+   "être",
+   "le",
+   "du",
+   "au",
+   "milieu",
+   "village",
+   "église"
+  ]
+ },
+ {
+  "id": "s097",
+  "l2": "La salle est pleine de monde.",
+  "l1": "The room is full of people.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "monde",
+   "plein",
+   "salle"
+  ]
+ },
+ {
+  "id": "s098",
+  "l2": "Il lit le journal chaque matin.",
+  "l1": "He reads the newspaper every morning.",
+  "lemmas": [
+   "le",
+   "il",
+   "chaque",
+   "matin",
+   "lire",
+   "lit",
+   "journal"
+  ]
+ },
+ {
+  "id": "s099",
+  "l2": "J'ai reçu un message de mon ami.",
+  "l1": "I received a message from my friend.",
+  "lemmas": [
+   "de",
+   "je",
+   "avoir",
+   "un",
+   "mon",
+   "ami",
+   "recevoir",
+   "message"
+  ]
+ },
+ {
+  "id": "s100",
+  "l2": "Quel est ton numéro de téléphone ?",
+  "l1": "What is your phone number?",
+  "lemmas": [
+   "de",
+   "être",
+   "ton",
+   "quel",
+   "téléphone",
+   "numéro"
+  ]
+ },
+ {
+  "id": "s101",
+  "l2": "Donne-moi un exemple simple.",
+  "l1": "Give me a simple example.",
+  "lemmas": [
+   "un",
+   "moi",
+   "donner",
+   "simple",
+   "exemple"
+  ]
+ },
+ {
+  "id": "s102",
+  "l2": "Cette pensée me rend triste.",
+  "l1": "This thought makes me sad.",
+  "lemmas": [
+   "me",
+   "cette",
+   "penser",
+   "rendre",
+   "pensée",
+   "triste"
+  ]
+ },
+ {
+  "id": "s103",
+  "l2": "J'ai l'impression qu'il ment.",
+  "l1": "I have the impression that he is lying.",
+  "lemmas": [
+   "je",
+   "le",
+   "avoir",
+   "il",
+   "que",
+   "impression",
+   "mentir"
+  ]
+ },
+ {
+  "id": "s104",
+  "l2": "Il n'y a aucun doute.",
+  "l1": "There is no doubt at all.",
+  "lemmas": [
+   "ne",
+   "avoir",
+   "il",
+   "y",
+   "doute",
+   "aucun",
+   "douter"
+  ]
+ },
+ {
+  "id": "s105",
+  "l2": "L'espoir fait vivre.",
+  "l1": "Hope keeps us alive.",
+  "lemmas": [
+   "le",
+   "faire",
+   "vivre",
+   "fait",
+   "espoir"
+  ]
+ },
+ {
+  "id": "s106",
+  "l2": "Le bonheur est une belle chose.",
+  "l1": "Happiness is a beautiful thing.",
+  "lemmas": [
+   "être",
+   "le",
+   "une",
+   "chose",
+   "beau",
+   "bonheur"
+  ]
+ },
+ {
+  "id": "s107",
+  "l2": "Il est rouge de colère.",
+  "l1": "He is red with anger.",
+  "lemmas": [
+   "de",
+   "être",
+   "il",
+   "rouge",
+   "colère"
+  ]
+ },
+ {
+  "id": "s108",
+  "l2": "Il a honte de son erreur.",
+  "l1": "He is ashamed of his mistake.",
+  "lemmas": [
+   "de",
+   "avoir",
+   "il",
+   "son",
+   "honte",
+   "erreur"
+  ]
+ },
+ {
+  "id": "s109",
+  "l2": "Il a beaucoup de peine.",
+  "l1": "He is very sad.",
+  "lemmas": [
+   "de",
+   "avoir",
+   "il",
+   "beaucoup",
+   "peine"
+  ]
+ },
+ {
+  "id": "s110",
+  "l2": "Il faut du courage pour vivre ici.",
+  "l1": "You need courage to live here.",
+  "lemmas": [
+   "il",
+   "pour",
+   "du",
+   "falloir",
+   "ici",
+   "vivre",
+   "courage"
+  ]
+ },
+ {
+  "id": "s111",
+  "l2": "Fais un effort, s'il te plaît.",
+  "l1": "Make an effort, please.",
+  "lemmas": [
+   "il",
+   "un",
+   "faire",
+   "se",
+   "te",
+   "plaire",
+   "effort"
+  ]
+ },
+ {
+  "id": "s112",
+  "l2": "Je vais essayer de le suivre.",
+  "l1": "I am going to try to follow him.",
+  "lemmas": [
+   "de",
+   "je",
+   "le",
+   "aller",
+   "suivre",
+   "essayer"
+  ]
+ },
+ {
+  "id": "s113",
+  "l2": "Il finit par accepter et il sort.",
+  "l1": "He ends up accepting and he goes out.",
+  "lemmas": [
+   "et",
+   "il",
+   "par",
+   "sortir",
+   "finir",
+   "accepter"
+  ]
+ },
+ {
+  "id": "s114",
+  "l2": "Il arrête la voiture et descend.",
+  "l1": "He stops the car and gets out.",
+  "lemmas": [
+   "la",
+   "et",
+   "il",
+   "arrêter",
+   "voiture",
+   "descendre"
+  ]
+ },
+ {
+  "id": "s115",
+  "l2": "Je me sens seul et triste.",
+  "l1": "I feel lonely and sad.",
+  "lemmas": [
+   "je",
+   "et",
+   "me",
+   "seul",
+   "sentir",
+   "sens",
+   "triste"
+  ]
+ },
+ {
+  "id": "s116",
+  "l2": "Il tient sa main et la serre fort.",
+  "l1": "He holds her hand and squeezes it hard.",
+  "lemmas": [
+   "la",
+   "et",
+   "il",
+   "sa",
+   "main",
+   "tenir",
+   "fort",
+   "serrer"
+  ]
+ },
+ {
+  "id": "s117",
+  "l2": "Le chat tue un oiseau.",
+  "l1": "The cat kills a bird.",
+  "lemmas": [
+   "le",
+   "un",
+   "tu",
+   "tuer",
+   "chat",
+   "oiseau"
+  ]
+ },
+ {
+  "id": "s118",
+  "l2": "Cela rend la vie plus facile.",
+  "l1": "That makes life easier.",
+  "lemmas": [
+   "la",
+   "plus",
+   "vie",
+   "cela",
+   "rendre",
+   "plaire",
+   "facile"
+  ]
+ },
+ {
+  "id": "s119",
+  "l2": "Il veut devenir médecin plus tard.",
+  "l1": "He wants to become a doctor later.",
+  "lemmas": [
+   "il",
+   "plus",
+   "vouloir",
+   "devenir",
+   "plaire",
+   "tard",
+   "médecin"
+  ]
+ },
+ {
+  "id": "s120",
+  "l2": "Ils vivent heureux dans ce pays.",
+  "l1": "They live happily in this country.",
+  "lemmas": [
+   "dans",
+   "ce",
+   "ils",
+   "vivre",
+   "pays",
+   "heureux"
+  ]
+ },
+ {
+  "id": "s121",
+  "l2": "Elle rentre chez elle à pied.",
+  "l1": "She goes home on foot.",
+  "lemmas": [
+   "à",
+   "elle",
+   "chez",
+   "rentrer",
+   "pied"
+  ]
+ },
+ {
+  "id": "s122",
+  "l2": "Il tire la porte et sort.",
+  "l1": "He pulls the door and goes out.",
+  "lemmas": [
+   "la",
+   "et",
+   "il",
+   "sortir",
+   "porte",
+   "tirer",
+   "porter"
+  ]
+ },
+ {
+  "id": "s123",
+  "l2": "Je retrouve mes amis au café.",
+  "l1": "I meet my friends at the café.",
+  "lemmas": [
+   "je",
+   "me",
+   "au",
+   "mes",
+   "ami",
+   "retrouver",
+   "café"
+  ]
+ },
+ {
+  "id": "s124",
+  "l2": "Le prix monte chaque année.",
+  "l1": "The price rises every year.",
+  "lemmas": [
+   "le",
+   "chaque",
+   "année",
+   "monter",
+   "prix"
+  ]
+ },
+ {
+  "id": "s125",
+  "l2": "Il change d'avis chaque jour.",
+  "l1": "He changes his mind every day.",
+  "lemmas": [
+   "de",
+   "il",
+   "jour",
+   "chaque",
+   "changer",
+   "avis"
+  ]
+ },
+ {
+  "id": "s126",
+  "l2": "Elle pose sa main sur la table.",
+  "l1": "She puts her hand on the table.",
+  "lemmas": [
+   "la",
+   "elle",
+   "sur",
+   "sa",
+   "main",
+   "poser",
+   "table"
+  ]
+ },
+ {
+  "id": "s127",
+  "l2": "Lève la main et montre le tableau.",
+  "l1": "Raise your hand and show the painting.",
+  "lemmas": [
+   "la",
+   "et",
+   "le",
+   "main",
+   "lever",
+   "montrer",
+   "tableau"
+  ]
+ },
+ {
+  "id": "s128",
+  "l2": "Ce livre sert à apprendre.",
+  "l1": "This book is used for learning.",
+  "lemmas": [
+   "à",
+   "ce",
+   "apprendre",
+   "servir",
+   "livre",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s129",
+  "l2": "Garde ce secret pour toi.",
+  "l1": "Keep this secret to yourself.",
+  "lemmas": [
+   "pour",
+   "ce",
+   "toi",
+   "garder",
+   "garde",
+   "secret"
+  ]
+ },
+ {
+  "id": "s130",
+  "l2": "Il quitte la maison très tôt.",
+  "l1": "He leaves the house very early.",
+  "lemmas": [
+   "la",
+   "il",
+   "très",
+   "maison",
+   "quitter",
+   "tôt"
+  ]
+ },
+ {
+  "id": "s131",
+  "l2": "Elle occupe la première chambre.",
+  "l1": "She has the first bedroom.",
+  "lemmas": [
+   "la",
+   "elle",
+   "premier",
+   "chambre",
+   "occuper"
+  ]
+ },
+ {
+  "id": "s132",
+  "l2": "Cela paraît très simple.",
+  "l1": "That seems very simple.",
+  "lemmas": [
+   "très",
+   "cela",
+   "paraître",
+   "simple"
+  ]
+ },
+ {
+  "id": "s133",
+  "l2": "Je vais payer le café.",
+  "l1": "I am going to pay for the coffee.",
+  "lemmas": [
+   "je",
+   "le",
+   "aller",
+   "payer",
+   "café"
+  ]
+ },
+ {
+  "id": "s134",
+  "l2": "Continue à marcher lentement.",
+  "l1": "Keep walking slowly.",
+  "lemmas": [
+   "à",
+   "marcher",
+   "continuer",
+   "lentement"
+  ]
+ },
+ {
+  "id": "s135",
+  "l2": "Il envoie une lettre à sa mère.",
+  "l1": "He sends a letter to his mother.",
+  "lemmas": [
+   "à",
+   "il",
+   "une",
+   "sa",
+   "mère",
+   "envoyer",
+   "lettre"
+  ]
+ },
+ {
+  "id": "s136",
+  "l2": "Il retourne à son travail.",
+  "l1": "He goes back to his work.",
+  "lemmas": [
+   "à",
+   "il",
+   "son",
+   "travail",
+   "retourner"
+  ]
+ },
+ {
+  "id": "s137",
+  "l2": "Je me souviens de cette nuit.",
+  "l1": "I remember that night.",
+  "lemmas": [
+   "de",
+   "je",
+   "me",
+   "cette",
+   "nuit",
+   "souvenir"
+  ]
+ },
+ {
+  "id": "s138",
+  "l2": "Rappelle-moi ton nom.",
+  "l1": "Remind me of your name.",
+  "lemmas": [
+   "moi",
+   "ton",
+   "nom",
+   "rappeler"
+  ]
+ },
+ {
+  "id": "s139",
+  "l2": "Ils gagnent beaucoup d'argent.",
+  "l1": "They earn a lot of money.",
+  "lemmas": [
+   "de",
+   "ils",
+   "beaucoup",
+   "argent",
+   "gagner"
+  ]
+ },
+ {
+  "id": "s140",
+  "l2": "Je reprends le travail demain.",
+  "l1": "I am going back to work tomorrow.",
+  "lemmas": [
+   "je",
+   "le",
+   "travail",
+   "demain",
+   "reprendre"
+  ]
+ },
+ {
+  "id": "s141",
+  "l2": "Ne touche pas à ce tableau.",
+  "l1": "Do not touch this painting.",
+  "lemmas": [
+   "ne",
+   "à",
+   "pas",
+   "ce",
+   "toucher",
+   "tableau"
+  ]
+ },
+ {
+  "id": "s142",
+  "l2": "J'espère te revoir bientôt.",
+  "l1": "I hope to see you again soon.",
+  "lemmas": [
+   "je",
+   "te",
+   "espérer",
+   "bientôt",
+   "revoir"
+  ]
+ },
+ {
+  "id": "s143",
+  "l2": "J'imagine une belle histoire.",
+  "l1": "I am imagining a beautiful story.",
+  "lemmas": [
+   "je",
+   "une",
+   "beau",
+   "histoire",
+   "imaginer"
+  ]
+ },
+ {
+  "id": "s144",
+  "l2": "Il rencontre son ami au café.",
+  "l1": "He meets his friend at the café.",
+  "lemmas": [
+   "il",
+   "au",
+   "son",
+   "ami",
+   "rencontrer",
+   "café"
+  ]
+ },
+ {
+  "id": "s145",
+  "l2": "Elle décide de rester ici.",
+  "l1": "She decides to stay here.",
+  "lemmas": [
+   "de",
+   "elle",
+   "ici",
+   "rester",
+   "décider"
+  ]
+ },
+ {
+  "id": "s146",
+  "l2": "Elle prie dans l'église.",
+  "l1": "She prays in the church.",
+  "lemmas": [
+   "le",
+   "dans",
+   "elle",
+   "prier",
+   "église"
+  ]
+ },
+ {
+  "id": "s147",
+  "l2": "Il faut agir vite.",
+  "l1": "We must act quickly.",
+  "lemmas": [
+   "il",
+   "falloir",
+   "vite",
+   "agir"
+  ]
+ },
+ {
+  "id": "s148",
+  "l2": "Pousse la porte doucement.",
+  "l1": "Push the door gently.",
+  "lemmas": [
+   "la",
+   "porte",
+   "porter",
+   "pousser",
+   "doucement"
+  ]
+ },
+ {
+  "id": "s149",
+  "l2": "Ce tableau vaut mille dollars.",
+  "l1": "This painting is worth a thousand dollars.",
+  "lemmas": [
+   "ce",
+   "valoir",
+   "mille",
+   "dollar",
+   "tableau"
+  ]
+ },
+ {
+  "id": "s150",
+  "l2": "Il offre un cadeau à sa femme.",
+  "l1": "He gives a present to his wife.",
+  "lemmas": [
+   "à",
+   "il",
+   "un",
+   "sa",
+   "femme",
+   "offrir",
+   "cadeau"
+  ]
+ },
+ {
+  "id": "s151",
+  "l2": "Cache-toi derrière l'arbre.",
+  "l1": "Hide behind the tree.",
+  "lemmas": [
+   "le",
+   "toi",
+   "derrière",
+   "cacher",
+   "arbre"
+  ]
+ },
+ {
+  "id": "s152",
+  "l2": "Il emmène son fils à l'école.",
+  "l1": "He takes his son to school.",
+  "lemmas": [
+   "le",
+   "à",
+   "il",
+   "son",
+   "fils",
+   "emmener",
+   "école",
+   "fil"
+  ]
+ },
+ {
+  "id": "s153",
+  "l2": "Je reconnais cette voix.",
+  "l1": "I recognise that voice.",
+  "lemmas": [
+   "je",
+   "cette",
+   "voix",
+   "reconnaître"
+  ]
+ },
+ {
+  "id": "s154",
+  "l2": "Apporte-moi un verre d'eau.",
+  "l1": "Bring me a glass of water.",
+  "lemmas": [
+   "de",
+   "un",
+   "moi",
+   "eau",
+   "verre",
+   "apporter"
+  ]
+ },
+ {
+  "id": "s155",
+  "l2": "Permets-moi de partir.",
+  "l1": "Allow me to leave.",
+  "lemmas": [
+   "de",
+   "moi",
+   "partir",
+   "permettre"
+  ]
+ },
+ {
+  "id": "s156",
+  "l2": "Il crie comme un fou.",
+  "l1": "He shouts like a madman.",
+  "lemmas": [
+   "il",
+   "un",
+   "comme",
+   "fou",
+   "crier"
+  ]
+ },
+ {
+  "id": "s157",
+  "l2": "L'oiseau disparaît dans le ciel.",
+  "l1": "The bird disappears into the sky.",
+  "lemmas": [
+   "le",
+   "dans",
+   "ciel",
+   "disparaître",
+   "oiseau"
+  ]
+ },
+ {
+  "id": "s158",
+  "l2": "Remets ce livre à sa place.",
+  "l1": "Put this book back in its place.",
+  "lemmas": [
+   "à",
+   "ce",
+   "sa",
+   "place",
+   "livre",
+   "remettre",
+   "placer",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s159",
+  "l2": "Le chien sauve son maître.",
+  "l1": "The dog saves its master.",
+  "lemmas": [
+   "le",
+   "son",
+   "chien",
+   "sauver",
+   "maître",
+   "sauf"
+  ]
+ },
+ {
+  "id": "s160",
+  "l2": "Quelqu'un frappe à la porte.",
+  "l1": "Someone is knocking at the door.",
+  "lemmas": [
+   "la",
+   "à",
+   "porte",
+   "porter",
+   "quelqu'un",
+   "frapper"
+  ]
+ },
+ {
+  "id": "s161",
+  "l2": "L'oiseau vole au-dessus de la mer.",
+  "l1": "The bird flies above the sea.",
+  "lemmas": [
+   "de",
+   "la",
+   "le",
+   "mer",
+   "voler",
+   "au-dessus",
+   "oiseau"
+  ]
+ },
+ {
+  "id": "s162",
+  "l2": "Il découvre une belle vue.",
+  "l1": "He discovers a beautiful view.",
+  "lemmas": [
+   "il",
+   "une",
+   "voir",
+   "beau",
+   "découvrir",
+   "vue"
+  ]
+ },
+ {
+  "id": "s163",
+  "l2": "Approche-toi du feu.",
+  "l1": "Come closer to the fire.",
+  "lemmas": [
+   "du",
+   "toi",
+   "feu",
+   "approcher"
+  ]
+ },
+ {
+  "id": "s164",
+  "l2": "Il ressemble à son père.",
+  "l1": "He looks like his father.",
+  "lemmas": [
+   "à",
+   "il",
+   "son",
+   "père",
+   "ressembler"
+  ]
+ },
+ {
+  "id": "s165",
+  "l2": "Choisis un livre sur la table.",
+  "l1": "Choose a book on the table.",
+  "lemmas": [
+   "la",
+   "un",
+   "sur",
+   "table",
+   "livre",
+   "choisir",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s166",
+  "l2": "Présente-moi ton ami.",
+  "l1": "Introduce your friend to me.",
+  "lemmas": [
+   "moi",
+   "ton",
+   "ami",
+   "présenter",
+   "présent"
+  ]
+ },
+ {
+  "id": "s167",
+  "l2": "Ils vendent du pain et du vin.",
+  "l1": "They sell bread and wine.",
+  "lemmas": [
+   "et",
+   "du",
+   "ils",
+   "vendre",
+   "vin",
+   "pain"
+  ]
+ },
+ {
+  "id": "s168",
+  "l2": "Il refuse de manger.",
+  "l1": "He refuses to eat.",
+  "lemmas": [
+   "de",
+   "il",
+   "manger",
+   "refuser"
+  ]
+ },
+ {
+  "id": "s169",
+  "l2": "La pluie empêche les enfants de sortir.",
+  "l1": "The rain prevents the children from going out.",
+  "lemmas": [
+   "de",
+   "la",
+   "les",
+   "sortir",
+   "enfant",
+   "empêcher",
+   "pluie"
+  ]
+ },
+ {
+  "id": "s170",
+  "l2": "Avance vers la porte.",
+  "l1": "Move forward towards the door.",
+  "lemmas": [
+   "la",
+   "vers",
+   "porte",
+   "porter",
+   "avancer",
+   "avance"
+  ]
+ },
+ {
+  "id": "s171",
+  "l2": "Je promets de venir.",
+  "l1": "I promise to come.",
+  "lemmas": [
+   "de",
+   "je",
+   "venir",
+   "promettre"
+  ]
+ },
+ {
+  "id": "s172",
+  "l2": "Ces problèmes existent encore.",
+  "l1": "These problems still exist.",
+  "lemmas": [
+   "ces",
+   "encore",
+   "problème",
+   "exister"
+  ]
+ },
+ {
+  "id": "s173",
+  "l2": "Amène ton frère avec toi.",
+  "l1": "Bring your brother with you.",
+  "lemmas": [
+   "avec",
+   "toi",
+   "ton",
+   "frère",
+   "amener"
+  ]
+ },
+ {
+  "id": "s174",
+  "l2": "Ramène le chat à la maison.",
+  "l1": "Bring the cat back home.",
+  "lemmas": [
+   "la",
+   "le",
+   "à",
+   "maison",
+   "ramener",
+   "chat"
+  ]
+ },
+ {
+  "id": "s175",
+  "l2": "Il embrasse sa femme.",
+  "l1": "He kisses his wife.",
+  "lemmas": [
+   "il",
+   "sa",
+   "femme",
+   "embrasser"
+  ]
+ },
+ {
+  "id": "s176",
+  "l2": "J'aperçois un bateau au loin.",
+  "l1": "I notice a boat in the distance.",
+  "lemmas": [
+   "je",
+   "un",
+   "au",
+   "loin",
+   "apercevoir",
+   "bateau"
+  ]
+ },
+ {
+  "id": "s177",
+  "l2": "Ignore ce qu'il dit.",
+  "l1": "Ignore what he says.",
+  "lemmas": [
+   "il",
+   "dire",
+   "ce",
+   "que",
+   "ignorer"
+  ]
+ },
+ {
+  "id": "s178",
+  "l2": "Le verre glisse de ma main.",
+  "l1": "The glass slips from my hand.",
+  "lemmas": [
+   "de",
+   "le",
+   "ma",
+   "main",
+   "verre",
+   "glisser"
+  ]
+ },
+ {
+  "id": "s179",
+  "l2": "Ajoute un peu d'eau.",
+  "l1": "Add a little water.",
+  "lemmas": [
+   "de",
+   "un",
+   "peu",
+   "eau",
+   "ajouter"
+  ]
+ },
+ {
+  "id": "s180",
+  "l2": "Cela m'amuse beaucoup.",
+  "l1": "That amuses me a lot.",
+  "lemmas": [
+   "me",
+   "cela",
+   "beaucoup",
+   "amuser"
+  ]
+ },
+ {
+  "id": "s181",
+  "l2": "Ce sujet m'intéresse beaucoup.",
+  "l1": "This subject interests me a lot.",
+  "lemmas": [
+   "me",
+   "ce",
+   "beaucoup",
+   "intéresser",
+   "sujet"
+  ]
+ },
+ {
+  "id": "s182",
+  "l2": "Saute dans l'eau.",
+  "l1": "Jump into the water.",
+  "lemmas": [
+   "le",
+   "dans",
+   "eau",
+   "sauter"
+  ]
+ },
+ {
+  "id": "s183",
+  "l2": "Il trompe sa femme.",
+  "l1": "He cheats on his wife.",
+  "lemmas": [
+   "il",
+   "sa",
+   "femme",
+   "tromper"
+  ]
+ },
+ {
+  "id": "s184",
+  "l2": "Cesse de crier tout de suite.",
+  "l1": "Stop shouting right now.",
+  "lemmas": [
+   "de",
+   "tout",
+   "suite",
+   "crier",
+   "cesser"
+  ]
+ },
+ {
+  "id": "s185",
+  "l2": "Ose dire la vérité.",
+  "l1": "Dare to tell the truth.",
+  "lemmas": [
+   "la",
+   "dire",
+   "vérité",
+   "oser"
+  ]
+ },
+ {
+  "id": "s186",
+  "l2": "Tends-moi la main.",
+  "l1": "Hold out your hand to me.",
+  "lemmas": [
+   "la",
+   "moi",
+   "main",
+   "tendre"
+  ]
+ },
+ {
+  "id": "s187",
+  "l2": "Termine ton travail avant de partir.",
+  "l1": "Finish your work before leaving.",
+  "lemmas": [
+   "de",
+   "ton",
+   "partir",
+   "avant",
+   "travail",
+   "terminer"
+  ]
+ },
+ {
+  "id": "s188",
+  "l2": "Lance la balle à ton frère.",
+  "l1": "Throw the ball to your brother.",
+  "lemmas": [
+   "la",
+   "à",
+   "ton",
+   "frère",
+   "lancer",
+   "balle"
+  ]
+ },
+ {
+  "id": "s189",
+  "l2": "N'abandonne pas ton rêve.",
+  "l1": "Do not give up on your dream.",
+  "lemmas": [
+   "ne",
+   "pas",
+   "ton",
+   "rêve",
+   "rêver",
+   "abandonner"
+  ]
+ },
+ {
+  "id": "s190",
+  "l2": "J'adore écouter de la musique.",
+  "l1": "I love listening to music.",
+  "lemmas": [
+   "de",
+   "la",
+   "je",
+   "écouter",
+   "musique",
+   "adorer"
+  ]
+ },
+ {
+  "id": "s191",
+  "l2": "Le bébé vient de naître.",
+  "l1": "The baby has just been born.",
+  "lemmas": [
+   "de",
+   "le",
+   "venir",
+   "bébé",
+   "naître"
+  ]
+ },
+ {
+  "id": "s192",
+  "l2": "Je t'assure que c'est vrai.",
+  "l1": "I assure you that it is true.",
+  "lemmas": [
+   "être",
+   "je",
+   "ce",
+   "que",
+   "te",
+   "vrai",
+   "assurer"
+  ]
+ },
+ {
+  "id": "s193",
+  "l2": "Il souffre en silence.",
+  "l1": "He suffers in silence.",
+  "lemmas": [
+   "il",
+   "en",
+   "silence",
+   "souffrir"
+  ]
+ },
+ {
+  "id": "s194",
+  "l2": "Installe-toi près de moi.",
+  "l1": "Sit down near me.",
+  "lemmas": [
+   "de",
+   "moi",
+   "toi",
+   "près",
+   "installer"
+  ]
+ },
+ {
+  "id": "s195",
+  "l2": "Rejoins-nous au café.",
+  "l1": "Join us at the café.",
+  "lemmas": [
+   "au",
+   "nous",
+   "café",
+   "rejoindre"
+  ]
+ },
+ {
+  "id": "s196",
+  "l2": "Remonte dans ta chambre.",
+  "l1": "Go back up to your room.",
+  "lemmas": [
+   "dans",
+   "ta",
+   "chambre",
+   "remonter"
+  ]
+ },
+ {
+  "id": "s197",
+  "l2": "Je te jure que c'est vrai.",
+  "l1": "I swear to you that it is true.",
+  "lemmas": [
+   "être",
+   "je",
+   "ce",
+   "que",
+   "te",
+   "vrai",
+   "jurer"
+  ]
+ },
+ {
+  "id": "s198",
+  "l2": "Il échappe à la police.",
+  "l1": "He escapes from the police.",
+  "lemmas": [
+   "la",
+   "à",
+   "il",
+   "police",
+   "échapper"
+  ]
+ },
+ {
+  "id": "s199",
+  "l2": "Utilise ce livre pour apprendre.",
+  "l1": "Use this book to learn.",
+  "lemmas": [
+   "pour",
+   "ce",
+   "apprendre",
+   "livre",
+   "utiliser",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s200",
+  "l2": "Il craint la nuit.",
+  "l1": "He fears the night.",
+  "lemmas": [
+   "la",
+   "il",
+   "nuit",
+   "craindre"
+  ]
+ },
+ {
+  "id": "s201",
+  "l2": "La voiture roule vite.",
+  "l1": "The car is driving fast.",
+  "lemmas": [
+   "la",
+   "vite",
+   "voiture",
+   "rouler"
+  ]
+ },
+ {
+  "id": "s202",
+  "l2": "Je remarque une erreur.",
+  "l1": "I notice a mistake.",
+  "lemmas": [
+   "je",
+   "une",
+   "remarquer",
+   "erreur"
+  ]
+ },
+ {
+  "id": "s203",
+  "l2": "Couvre-toi bien, il fait froid.",
+  "l1": "Wrap up warm, it is cold.",
+  "lemmas": [
+   "il",
+   "faire",
+   "bien",
+   "toi",
+   "fait",
+   "froid",
+   "couvrir"
+  ]
+ },
+ {
+  "id": "s204",
+  "l2": "Retiens bien cette phrase.",
+  "l1": "Remember this sentence well.",
+  "lemmas": [
+   "bien",
+   "cette",
+   "retenir",
+   "phrase"
+  ]
+ },
+ {
+  "id": "s205",
+  "l2": "Il charge la voiture.",
+  "l1": "He loads the car.",
+  "lemmas": [
+   "la",
+   "il",
+   "voiture",
+   "charger"
+  ]
+ },
+ {
+  "id": "s206",
+  "l2": "Accompagne-moi à la porte.",
+  "l1": "Walk me to the door.",
+  "lemmas": [
+   "la",
+   "à",
+   "moi",
+   "porte",
+   "porter",
+   "accompagner"
+  ]
+ },
+ {
+  "id": "s207",
+  "l2": "Le soleil brûle ma peau.",
+  "l1": "The sun burns my skin.",
+  "lemmas": [
+   "le",
+   "ma",
+   "soleil",
+   "peau",
+   "brûler"
+  ]
+ },
+ {
+  "id": "s208",
+  "l2": "Il tente sa chance.",
+  "l1": "He tries his luck.",
+  "lemmas": [
+   "il",
+   "sa",
+   "chance",
+   "tenter"
+  ]
+ },
+ {
+  "id": "s209",
+  "l2": "Réfléchis avant de parler.",
+  "l1": "Think before speaking.",
+  "lemmas": [
+   "de",
+   "parler",
+   "avant",
+   "réfléchir"
+  ]
+ },
+ {
+  "id": "s210",
+  "l2": "Le soleil apparaît derrière la montagne.",
+  "l1": "The sun appears behind the mountain.",
+  "lemmas": [
+   "la",
+   "le",
+   "soleil",
+   "derrière",
+   "apparaître",
+   "montagne"
+  ]
+ },
+ {
+  "id": "s211",
+  "l2": "Je dois prévenir mes parents.",
+  "l1": "I must warn my parents.",
+  "lemmas": [
+   "je",
+   "me",
+   "devoir",
+   "mes",
+   "parent",
+   "prévenir"
+  ]
+ },
+ {
+  "id": "s212",
+  "l2": "Il risque de tout perdre.",
+  "l1": "He risks losing everything.",
+  "lemmas": [
+   "de",
+   "il",
+   "tout",
+   "perdre",
+   "risquer"
+  ]
+ },
+ {
+  "id": "s213",
+  "l2": "Cela m'oblige à rester.",
+  "l1": "That forces me to stay.",
+  "lemmas": [
+   "à",
+   "me",
+   "rester",
+   "cela",
+   "obliger"
+  ]
+ },
+ {
+  "id": "s214",
+  "l2": "Je t'invite à dîner.",
+  "l1": "I invite you to dinner.",
+  "lemmas": [
+   "je",
+   "à",
+   "te",
+   "inviter",
+   "dîner"
+  ]
+ },
+ {
+  "id": "s215",
+  "l2": "Ne t'inquiète pas, ça va s'arranger.",
+  "l1": "Do not worry, it will work out.",
+  "lemmas": [
+   "ne",
+   "pas",
+   "aller",
+   "ça",
+   "se",
+   "te",
+   "inquiéter",
+   "arranger"
+  ]
+ },
+ {
+  "id": "s216",
+  "l2": "Emporte ce livre avec toi.",
+  "l1": "Take this book with you.",
+  "lemmas": [
+   "ce",
+   "avec",
+   "toi",
+   "livre",
+   "emporter",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s217",
+  "l2": "Je propose de partir tôt.",
+  "l1": "I suggest leaving early.",
+  "lemmas": [
+   "de",
+   "je",
+   "partir",
+   "tôt",
+   "proposer"
+  ]
+ },
+ {
+  "id": "s218",
+  "l2": "Il file comme le vent.",
+  "l1": "He runs like the wind.",
+  "lemmas": [
+   "le",
+   "il",
+   "comme",
+   "vent",
+   "filer"
+  ]
+ },
+ {
+  "id": "s219",
+  "l2": "La balle atteint le mur.",
+  "l1": "The ball reaches the wall.",
+  "lemmas": [
+   "la",
+   "le",
+   "mur",
+   "balle",
+   "atteindre"
+  ]
+ },
+ {
+  "id": "s220",
+  "l2": "Ne traîne pas dans la rue.",
+  "l1": "Do not hang around in the street.",
+  "lemmas": [
+   "la",
+   "ne",
+   "pas",
+   "dans",
+   "rue",
+   "traîner"
+  ]
+ },
+ {
+  "id": "s221",
+  "l2": "Devine ce que j'ai fait.",
+  "l1": "Guess what I have done.",
+  "lemmas": [
+   "je",
+   "avoir",
+   "faire",
+   "ce",
+   "que",
+   "fait",
+   "deviner"
+  ]
+ },
+ {
+  "id": "s222",
+  "l2": "Pardonne-moi pour hier.",
+  "l1": "Forgive me about yesterday.",
+  "lemmas": [
+   "pour",
+   "moi",
+   "hier",
+   "pardonner"
+  ]
+ },
+ {
+  "id": "s223",
+  "l2": "Je suppose que tu as raison.",
+  "l1": "I suppose that you are right.",
+  "lemmas": [
+   "je",
+   "avoir",
+   "tu",
+   "que",
+   "raison",
+   "taire",
+   "supposer"
+  ]
+ },
+ {
+  "id": "s224",
+  "l2": "Il parvient à ouvrir la boîte.",
+  "l1": "He manages to open the box.",
+  "lemmas": [
+   "la",
+   "à",
+   "il",
+   "ouvrir",
+   "boîte",
+   "parvenir"
+  ]
+ },
+ {
+  "id": "s225",
+  "l2": "Repose-toi un peu.",
+  "l1": "Rest a little.",
+  "lemmas": [
+   "un",
+   "toi",
+   "peu",
+   "reposer"
+  ]
+ },
+ {
+  "id": "s226",
+  "l2": "Retire l'argent de la poche.",
+  "l1": "Take the money out of the pocket.",
+  "lemmas": [
+   "de",
+   "la",
+   "le",
+   "argent",
+   "poche",
+   "retirer"
+  ]
+ },
+ {
+  "id": "s227",
+  "l2": "Sépare le pain en deux.",
+  "l1": "Separate the bread into two.",
+  "lemmas": [
+   "le",
+   "en",
+   "deux",
+   "séparer",
+   "pain"
+  ]
+ },
+ {
+  "id": "s228",
+  "l2": "Le voyage dure trois jours.",
+  "l1": "The trip lasts three days.",
+  "lemmas": [
+   "le",
+   "jour",
+   "trois",
+   "dur",
+   "voyage",
+   "durer"
+  ]
+ },
+ {
+  "id": "s229",
+  "l2": "Éloigne-toi du feu.",
+  "l1": "Move away from the fire.",
+  "lemmas": [
+   "du",
+   "toi",
+   "feu",
+   "éloigner"
+  ]
+ },
+ {
+  "id": "s230",
+  "l2": "Il traite son chien avec amour.",
+  "l1": "He treats his dog with love.",
+  "lemmas": [
+   "il",
+   "avec",
+   "son",
+   "amour",
+   "chien",
+   "traiter"
+  ]
+ },
+ {
+  "id": "s231",
+  "l2": "Ce livre appartient à mon frère.",
+  "l1": "This book belongs to my brother.",
+  "lemmas": [
+   "à",
+   "ce",
+   "mon",
+   "frère",
+   "livre",
+   "appartenir",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s232",
+  "l2": "Il penche la tête.",
+  "l1": "He tilts his head.",
+  "lemmas": [
+   "la",
+   "il",
+   "tête",
+   "pencher"
+  ]
+ },
+ {
+  "id": "s233",
+  "l2": "Le chien poursuit le chat.",
+  "l1": "The dog chases the cat.",
+  "lemmas": [
+   "le",
+   "chien",
+   "chat",
+   "poursuivre"
+  ]
+ },
+ {
+  "id": "s234",
+  "l2": "Ne me dérange pas, je travaille.",
+  "l1": "Do not disturb me, I am working.",
+  "lemmas": [
+   "je",
+   "ne",
+   "pas",
+   "me",
+   "travailler",
+   "déranger"
+  ]
+ },
+ {
+  "id": "s235",
+  "l2": "Cela m'étonne beaucoup.",
+  "l1": "That surprises me a lot.",
+  "lemmas": [
+   "me",
+   "cela",
+   "beaucoup",
+   "étonner"
+  ]
+ },
+ {
+  "id": "s236",
+  "l2": "Il obtient une réponse.",
+  "l1": "He gets an answer.",
+  "lemmas": [
+   "il",
+   "une",
+   "réponse",
+   "obtenir"
+  ]
+ },
+ {
+  "id": "s237",
+  "l2": "Recommence depuis le début.",
+  "l1": "Start again from the beginning.",
+  "lemmas": [
+   "le",
+   "depuis",
+   "début",
+   "recommencer"
+  ]
+ },
+ {
+  "id": "s238",
+  "l2": "Je te souhaite bonne chance.",
+  "l1": "I wish you good luck.",
+  "lemmas": [
+   "je",
+   "te",
+   "bon",
+   "chance",
+   "souhaiter"
+  ]
+ },
+ {
+  "id": "s239",
+  "l2": "Il arrache la feuille.",
+  "l1": "He pulls off the leaf.",
+  "lemmas": [
+   "la",
+   "il",
+   "feuille",
+   "arracher"
+  ]
+ },
+ {
+  "id": "s240",
+  "l2": "Je ne supporte pas ce bruit.",
+  "l1": "I cannot stand this noise.",
+  "lemmas": [
+   "je",
+   "ne",
+   "pas",
+   "ce",
+   "bruit",
+   "supporter"
+  ]
+ },
+ {
+  "id": "s241",
+  "l2": "Appuie sur la porte.",
+  "l1": "Push on the door.",
+  "lemmas": [
+   "la",
+   "sur",
+   "porte",
+   "porter",
+   "appuyer"
+  ]
+ },
+ {
+  "id": "s242",
+  "l2": "Ne te mêle pas de ça.",
+  "l1": "Do not get involved in that.",
+  "lemmas": [
+   "de",
+   "ne",
+   "pas",
+   "ça",
+   "te",
+   "mêler"
+  ]
+ },
+ {
+  "id": "s243",
+  "l2": "On sonne à la porte.",
+  "l1": "Someone is ringing at the door.",
+  "lemmas": [
+   "la",
+   "à",
+   "on",
+   "porte",
+   "porter",
+   "sonner"
+  ]
+ },
+ {
+  "id": "s244",
+  "l2": "Je regrette cette erreur.",
+  "l1": "I regret this mistake.",
+  "lemmas": [
+   "je",
+   "cette",
+   "erreur",
+   "regretter"
+  ]
+ },
+ {
+  "id": "s245",
+  "l2": "Il engage la conversation.",
+  "l1": "He starts the conversation.",
+  "lemmas": [
+   "la",
+   "il",
+   "engager",
+   "conversation"
+  ]
+ },
+ {
+  "id": "s246",
+  "l2": "Il dirige cette équipe.",
+  "l1": "He manages this team.",
+  "lemmas": [
+   "il",
+   "cette",
+   "équipe",
+   "diriger"
+  ]
+ },
+ {
+  "id": "s247",
+  "l2": "Dégage le chemin, s'il te plaît.",
+  "l1": "Clear the path, please.",
+  "lemmas": [
+   "le",
+   "il",
+   "se",
+   "te",
+   "plaire",
+   "chemin",
+   "dégager"
+  ]
+ },
+ {
+  "id": "s248",
+  "l2": "J'observe les oiseaux.",
+  "l1": "I am watching the birds.",
+  "lemmas": [
+   "je",
+   "les",
+   "oiseau",
+   "observer"
+  ]
+ },
+ {
+  "id": "s249",
+  "l2": "Colle cette image sur la page.",
+  "l1": "Stick this picture on the page.",
+  "lemmas": [
+   "la",
+   "sur",
+   "cette",
+   "image",
+   "coller",
+   "page"
+  ]
+ },
+ {
+  "id": "s250",
+  "l2": "Profite de ce beau jour.",
+  "l1": "Enjoy this beautiful day.",
+  "lemmas": [
+   "de",
+   "ce",
+   "jour",
+   "beau",
+   "profiter"
+  ]
+ },
+ {
+  "id": "s251",
+  "l2": "Partage le pain avec ton frère.",
+  "l1": "Share the bread with your brother.",
+  "lemmas": [
+   "le",
+   "avec",
+   "ton",
+   "frère",
+   "pain",
+   "partager"
+  ]
+ },
+ {
+  "id": "s252",
+  "l2": "Il avoue son crime.",
+  "l1": "He confesses his crime.",
+  "lemmas": [
+   "il",
+   "son",
+   "avouer",
+   "crime"
+  ]
+ },
+ {
+  "id": "s253",
+  "l2": "Elle élève ses enfants seule.",
+  "l1": "She raises her children alone.",
+  "lemmas": [
+   "elle",
+   "ses",
+   "seul",
+   "enfant",
+   "élever"
+  ]
+ },
+ {
+  "id": "s254",
+  "l2": "Il faut prévoir le pire.",
+  "l1": "We must prepare for the worst.",
+  "lemmas": [
+   "le",
+   "il",
+   "falloir",
+   "pire",
+   "prévoir"
+  ]
+ },
+ {
+  "id": "s255",
+  "l2": "Nous discutons de ce problème.",
+  "l1": "We are discussing this problem.",
+  "lemmas": [
+   "de",
+   "nous",
+   "ce",
+   "problème",
+   "discuter"
+  ]
+ },
+ {
+  "id": "s256",
+  "l2": "Signe ici, s'il te plaît.",
+  "l1": "Sign here, please.",
+  "lemmas": [
+   "il",
+   "se",
+   "te",
+   "ici",
+   "plaire",
+   "signe",
+   "signer"
+  ]
+ },
+ {
+  "id": "s257",
+  "l2": "Ne juge pas les gens.",
+  "l1": "Do not judge people.",
+  "lemmas": [
+   "ne",
+   "pas",
+   "les",
+   "gens",
+   "juger"
+  ]
+ },
+ {
+  "id": "s258",
+  "l2": "N'hésite pas à demander.",
+  "l1": "Do not hesitate to ask.",
+  "lemmas": [
+   "ne",
+   "à",
+   "pas",
+   "demander",
+   "hésiter"
+  ]
+ },
+ {
+  "id": "s259",
+  "l2": "Le père entraîne son fils.",
+  "l1": "The father trains his son.",
+  "lemmas": [
+   "le",
+   "son",
+   "père",
+   "fils",
+   "fil",
+   "entraîner"
+  ]
+ },
+ {
+  "id": "s260",
+  "l2": "Tu mérites ce cadeau.",
+  "l1": "You deserve this present.",
+  "lemmas": [
+   "tu",
+   "ce",
+   "taire",
+   "cadeau",
+   "mériter"
+  ]
+ },
+ {
+  "id": "s261",
+  "l2": "Accroche le tableau au mur.",
+  "l1": "Hang the painting on the wall.",
+  "lemmas": [
+   "le",
+   "au",
+   "mur",
+   "accrocher",
+   "tableau"
+  ]
+ },
+ {
+  "id": "s262",
+  "l2": "Vérifie la porte, s'il te plaît.",
+  "l1": "Check the door, please.",
+  "lemmas": [
+   "la",
+   "il",
+   "se",
+   "te",
+   "porte",
+   "porter",
+   "plaire",
+   "vérifier"
+  ]
+ },
+ {
+  "id": "s263",
+  "l2": "Il éprouve un sentiment étrange.",
+  "l1": "He feels a strange feeling.",
+  "lemmas": [
+   "il",
+   "un",
+   "sentiment",
+   "étrange",
+   "éprouver"
+  ]
+ },
+ {
+  "id": "s264",
+  "l2": "Il forme un groupe de musique.",
+  "l1": "He forms a music group.",
+  "lemmas": [
+   "de",
+   "il",
+   "un",
+   "musique",
+   "forme",
+   "groupe",
+   "former"
+  ]
+ },
+ {
+  "id": "s265",
+  "l2": "Prête-moi ton livre.",
+  "l1": "Lend me your book.",
+  "lemmas": [
+   "moi",
+   "ton",
+   "livre",
+   "prêt",
+   "prêter",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s266",
+  "l2": "Je ressens une grande joie.",
+  "l1": "I feel a great joy.",
+  "lemmas": [
+   "je",
+   "une",
+   "grand",
+   "joie",
+   "ressentir"
+  ]
+ },
+ {
+  "id": "s267",
+  "l2": "Ses mots blessent mon coeur.",
+  "l1": "His words hurt my heart.",
+  "lemmas": [
+   "mon",
+   "ses",
+   "mot",
+   "coeur",
+   "blesser"
+  ]
+ },
+ {
+  "id": "s268",
+  "l2": "Il repart demain matin.",
+  "l1": "He leaves again tomorrow morning.",
+  "lemmas": [
+   "il",
+   "matin",
+   "demain",
+   "repartir"
+  ]
+ },
+ {
+  "id": "s269",
+  "l2": "Marque ce mot dans ton livre.",
+  "l1": "Mark this word in your book.",
+  "lemmas": [
+   "dans",
+   "ce",
+   "ton",
+   "mot",
+   "livre",
+   "marquer",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s270",
+  "l2": "Il commande un café.",
+  "l1": "He orders a coffee.",
+  "lemmas": [
+   "il",
+   "un",
+   "café",
+   "commander"
+  ]
+ },
+ {
+  "id": "s271",
+  "l2": "Remplis ce verre d'eau.",
+  "l1": "Fill this glass with water.",
+  "lemmas": [
+   "de",
+   "ce",
+   "eau",
+   "verre",
+   "remplir"
+  ]
+ },
+ {
+  "id": "s272",
+  "l2": "Il demeure dans ce village.",
+  "l1": "He lives in this village.",
+  "lemmas": [
+   "il",
+   "dans",
+   "ce",
+   "village",
+   "demeurer"
+  ]
+ },
+ {
+  "id": "s273",
+  "l2": "Il éclate de rire.",
+  "l1": "He bursts out laughing.",
+  "lemmas": [
+   "de",
+   "il",
+   "rire",
+   "éclater"
+  ]
+ },
+ {
+  "id": "s274",
+  "l2": "Je vais te prouver que j'ai raison.",
+  "l1": "I am going to prove to you that I am right.",
+  "lemmas": [
+   "je",
+   "avoir",
+   "aller",
+   "que",
+   "te",
+   "raison",
+   "prouver"
+  ]
+ },
+ {
+  "id": "s275",
+  "l2": "Ne me force pas à partir.",
+  "l1": "Do not force me to leave.",
+  "lemmas": [
+   "ne",
+   "à",
+   "pas",
+   "me",
+   "partir",
+   "force",
+   "forcer"
+  ]
+ },
+ {
+  "id": "s276",
+  "l2": "La fin du film est triste.",
+  "l1": "The end of the film is sad.",
+  "lemmas": [
+   "être",
+   "la",
+   "du",
+   "fin",
+   "film",
+   "triste"
+  ]
+ },
+ {
+  "id": "s277",
+  "l2": "Le bout de la rue est sombre.",
+  "l1": "The end of the street is dark.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "le",
+   "rue",
+   "bout",
+   "sombre"
+  ]
+ },
+ {
+  "id": "s278",
+  "l2": "Il revient dans deux mois.",
+  "l1": "He is coming back in two months.",
+  "lemmas": [
+   "il",
+   "dans",
+   "deux",
+   "revenir",
+   "mois"
+  ]
+ },
+ {
+  "id": "s279",
+  "l2": "À cette époque, il vivait à la campagne.",
+  "l1": "At that time, he lived in the countryside.",
+  "lemmas": [
+   "la",
+   "à",
+   "il",
+   "cette",
+   "vivre",
+   "époque",
+   "campagne"
+  ]
+ },
+ {
+  "id": "s280",
+  "l2": "Le siècle dernier était très dur.",
+  "l1": "The last century was very hard.",
+  "lemmas": [
+   "être",
+   "le",
+   "très",
+   "dernier",
+   "dur",
+   "siècle"
+  ]
+ },
+ {
+  "id": "s281",
+  "l2": "Le lendemain, il est parti tôt.",
+  "l1": "The next day, he left early.",
+  "lemmas": [
+   "être",
+   "le",
+   "il",
+   "partir",
+   "tôt",
+   "lendemain"
+  ]
+ },
+ {
+  "id": "s282",
+  "l2": "Nous passons la soirée ensemble.",
+  "l1": "We are spending the evening together.",
+  "lemmas": [
+   "la",
+   "nous",
+   "passer",
+   "ensemble",
+   "soirée"
+  ]
+ },
+ {
+  "id": "s283",
+  "l2": "Le dimanche, il va à l'église.",
+  "l1": "On Sundays, he goes to church.",
+  "lemmas": [
+   "le",
+   "à",
+   "il",
+   "aller",
+   "église",
+   "dimanche"
+  ]
+ },
+ {
+  "id": "s284",
+  "l2": "L'été arrive avec la chaleur.",
+  "l1": "Summer arrives with the heat.",
+  "lemmas": [
+   "être",
+   "la",
+   "le",
+   "avec",
+   "arriver",
+   "été",
+   "chaleur"
+  ]
+ },
+ {
+  "id": "s285",
+  "l2": "L'avenir est entre nos mains.",
+  "l1": "The future is in our hands.",
+  "lemmas": [
+   "être",
+   "le",
+   "main",
+   "entre",
+   "nos",
+   "entrer",
+   "avenir"
+  ]
+ },
+ {
+  "id": "s286",
+  "l2": "Le passé est derrière nous.",
+  "l1": "The past is behind us.",
+  "lemmas": [
+   "être",
+   "le",
+   "nous",
+   "passer",
+   "derrière",
+   "passé"
+  ]
+ },
+ {
+  "id": "s287",
+  "l2": "Il a presque mon âge.",
+  "l1": "He is almost my age.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "mon",
+   "presque",
+   "âge"
+  ]
+ },
+ {
+  "id": "s288",
+  "l2": "Depuis ce jour, rien ne va plus.",
+  "l1": "Since that day, nothing is going right anymore.",
+  "lemmas": [
+   "ne",
+   "aller",
+   "plus",
+   "ce",
+   "rien",
+   "jour",
+   "depuis",
+   "plaire"
+  ]
+ },
+ {
+  "id": "s289",
+  "l2": "Ma maman et mon papa sont là.",
+  "l1": "My mum and dad are here.",
+  "lemmas": [
+   "être",
+   "et",
+   "mon",
+   "ma",
+   "là",
+   "maman",
+   "papa"
+  ]
+ },
+ {
+  "id": "s290",
+  "l2": "Son mari travaille dans un bureau.",
+  "l1": "Her husband works in an office.",
+  "lemmas": [
+   "un",
+   "dans",
+   "son",
+   "travailler",
+   "mari",
+   "bureau"
+  ]
+ },
+ {
+  "id": "s291",
+  "l2": "Ce mec est un bon copain.",
+  "l1": "This guy is a good friend.",
+  "lemmas": [
+   "être",
+   "un",
+   "ce",
+   "bon",
+   "mec",
+   "copain"
+  ]
+ },
+ {
+  "id": "s292",
+  "l2": "Ce gars est très gentil.",
+  "l1": "This guy is very kind.",
+  "lemmas": [
+   "être",
+   "ce",
+   "très",
+   "gars",
+   "gentil"
+  ]
+ },
+ {
+  "id": "s293",
+  "l2": "Le chef appelle son équipe.",
+  "l1": "The boss is calling his team.",
+  "lemmas": [
+   "le",
+   "son",
+   "appeler",
+   "chef",
+   "équipe"
+  ]
+ },
+ {
+  "id": "s294",
+  "l2": "Cette dame porte un chapeau.",
+  "l1": "This lady is wearing a hat.",
+  "lemmas": [
+   "un",
+   "cette",
+   "porte",
+   "porter",
+   "dame",
+   "chapeau"
+  ]
+ },
+ {
+  "id": "s295",
+  "l2": "Mon camarade de classe est malade.",
+  "l1": "My classmate is ill.",
+  "lemmas": [
+   "de",
+   "être",
+   "mon",
+   "malade",
+   "classe",
+   "camarade"
+  ]
+ },
+ {
+  "id": "s296",
+  "l2": "Ce gosse joue avec un animal.",
+  "l1": "This kid is playing with an animal.",
+  "lemmas": [
+   "un",
+   "ce",
+   "avec",
+   "jouer",
+   "gosse",
+   "animal",
+   "joue"
+  ]
+ },
+ {
+  "id": "s297",
+  "l2": "Mon chéri, tu me manques.",
+  "l1": "My darling, I miss you.",
+  "lemmas": [
+   "tu",
+   "me",
+   "mon",
+   "manquer",
+   "taire",
+   "chéri"
+  ]
+ },
+ {
+  "id": "s298",
+  "l2": "La pauvre bête a peur.",
+  "l1": "The poor animal is afraid.",
+  "lemmas": [
+   "la",
+   "avoir",
+   "peur",
+   "pauvre",
+   "bête"
+  ]
+ },
+ {
+  "id": "s299",
+  "l2": "Une foule de gens attend devant la porte.",
+  "l1": "A crowd of people waits in front of the door.",
+  "lemmas": [
+   "de",
+   "la",
+   "une",
+   "devoir",
+   "attendre",
+   "gens",
+   "porte",
+   "devant",
+   "porter",
+   "foule"
+  ]
+ },
+ {
+  "id": "s300",
+  "l2": "Il a du sang sur le doigt.",
+  "l1": "He has blood on his finger.",
+  "lemmas": [
+   "le",
+   "avoir",
+   "il",
+   "du",
+   "sur",
+   "sang",
+   "doigt"
+  ]
+ },
+ {
+  "id": "s301",
+  "l2": "Son cou est très long.",
+  "l1": "His neck is very long.",
+  "lemmas": [
+   "être",
+   "son",
+   "très",
+   "long",
+   "cou"
+  ]
+ },
+ {
+  "id": "s302",
+  "l2": "Il a une main sur son front.",
+  "l1": "He has a hand on his forehead.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "une",
+   "sur",
+   "son",
+   "main",
+   "front"
+  ]
+ },
+ {
+  "id": "s303",
+  "l2": "Une larme coule sur sa joue.",
+  "l1": "A tear rolls down his cheek.",
+  "lemmas": [
+   "une",
+   "sur",
+   "sa",
+   "jouer",
+   "larme",
+   "couler",
+   "joue"
+  ]
+ },
+ {
+  "id": "s304",
+  "l2": "Son esprit est ailleurs.",
+  "l1": "His mind is elsewhere.",
+  "lemmas": [
+   "être",
+   "son",
+   "ailleurs",
+   "esprit"
+  ]
+ },
+ {
+  "id": "s305",
+  "l2": "Elle a une belle âme.",
+  "l1": "She has a beautiful soul.",
+  "lemmas": [
+   "avoir",
+   "une",
+   "elle",
+   "beau",
+   "âme"
+  ]
+ },
+ {
+  "id": "s306",
+  "l2": "Il a reçu un coup sur la tête.",
+  "l1": "He received a blow to the head.",
+  "lemmas": [
+   "la",
+   "avoir",
+   "il",
+   "un",
+   "sur",
+   "tête",
+   "coup",
+   "recevoir"
+  ]
+ },
+ {
+  "id": "s307",
+  "l2": "L'air est pur ce matin.",
+  "l1": "The air is pure this morning.",
+  "lemmas": [
+   "être",
+   "le",
+   "ce",
+   "air",
+   "matin",
+   "pur"
+  ]
+ },
+ {
+  "id": "s308",
+  "l2": "La mort fait partie de la vie.",
+  "l1": "Death is part of life.",
+  "lemmas": [
+   "de",
+   "la",
+   "faire",
+   "vie",
+   "partir",
+   "mourir",
+   "mort",
+   "fait",
+   "partie"
+  ]
+ },
+ {
+  "id": "s309",
+  "l2": "De l'autre côté de la rue.",
+  "l1": "On the other side of the street.",
+  "lemmas": [
+   "de",
+   "la",
+   "le",
+   "autre",
+   "côté",
+   "rue"
+  ]
+ },
+ {
+  "id": "s310",
+  "l2": "Ce point est très important.",
+  "l1": "This point is very important.",
+  "lemmas": [
+   "être",
+   "ce",
+   "très",
+   "point",
+   "importer",
+   "important"
+  ]
+ },
+ {
+  "id": "s311",
+  "l2": "Ce type de voiture est cher.",
+  "l1": "This type of car is expensive.",
+  "lemmas": [
+   "de",
+   "être",
+   "ce",
+   "voiture",
+   "type",
+   "cher"
+  ]
+ },
+ {
+  "id": "s312",
+  "l2": "C'est une façon de parler.",
+  "l1": "That is a way of speaking.",
+  "lemmas": [
+   "de",
+   "être",
+   "une",
+   "ce",
+   "parler",
+   "façon"
+  ]
+ },
+ {
+  "id": "s313",
+  "l2": "Fais un tour dans le jardin.",
+  "l1": "Take a walk in the garden.",
+  "lemmas": [
+   "le",
+   "un",
+   "faire",
+   "dans",
+   "tour",
+   "jardin"
+  ]
+ },
+ {
+  "id": "s314",
+  "l2": "En tout cas, je viens.",
+  "l1": "In any case, I am coming.",
+  "lemmas": [
+   "je",
+   "en",
+   "tout",
+   "venir",
+   "cas"
+  ]
+ },
+ {
+  "id": "s315",
+  "l2": "J'ai envie d'une glace.",
+  "l1": "I feel like having an ice cream.",
+  "lemmas": [
+   "de",
+   "je",
+   "avoir",
+   "une",
+   "envie",
+   "glace"
+  ]
+ },
+ {
+  "id": "s316",
+  "l2": "Tout est en ordre dans la maison.",
+  "l1": "Everything is in order in the house.",
+  "lemmas": [
+   "être",
+   "la",
+   "en",
+   "dans",
+   "tout",
+   "maison",
+   "ordre"
+  ]
+ },
+ {
+  "id": "s317",
+  "l2": "Ce lieu est très calme.",
+  "l1": "This place is very quiet.",
+  "lemmas": [
+   "être",
+   "ce",
+   "très",
+   "lieu",
+   "calmer",
+   "calme"
+  ]
+ },
+ {
+  "id": "s318",
+  "l2": "Il y a une pièce vide au fond.",
+  "l1": "There is an empty room at the back.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "une",
+   "au",
+   "y",
+   "fond",
+   "pièce",
+   "vide"
+  ]
+ },
+ {
+  "id": "s319",
+  "l2": "Quelle sorte de livre lis-tu ?",
+  "l1": "What kind of book are you reading?",
+  "lemmas": [
+   "de",
+   "tu",
+   "sortir",
+   "quelle",
+   "lire",
+   "livre",
+   "sorte",
+   "taire",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s320",
+  "l2": "Ce voyage me fait plaisir.",
+  "l1": "This trip gives me pleasure.",
+  "lemmas": [
+   "faire",
+   "me",
+   "ce",
+   "fait",
+   "plaisir",
+   "voyage"
+  ]
+ },
+ {
+  "id": "s321",
+  "l2": "La cause de l'accident est claire.",
+  "l1": "The cause of the accident is clear.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "le",
+   "cause",
+   "clair",
+   "accident"
+  ]
+ },
+ {
+  "id": "s322",
+  "l2": "Son état de santé est grave.",
+  "l1": "His state of health is serious.",
+  "lemmas": [
+   "de",
+   "être",
+   "son",
+   "état",
+   "grave",
+   "santé"
+  ]
+ },
+ {
+  "id": "s323",
+  "l2": "Ce jeu est très drôle.",
+  "l1": "This game is very funny.",
+  "lemmas": [
+   "être",
+   "ce",
+   "très",
+   "jeu",
+   "drôle"
+  ]
+ },
+ {
+  "id": "s324",
+  "l2": "En général, il travaille le soir.",
+  "l1": "In general, he works in the evening.",
+  "lemmas": [
+   "le",
+   "il",
+   "en",
+   "soir",
+   "travailler",
+   "général"
+  ]
+ },
+ {
+  "id": "s325",
+  "l2": "Son service commence à huit heures.",
+  "l1": "His shift starts at eight o'clock.",
+  "lemmas": [
+   "à",
+   "son",
+   "heure",
+   "commencer",
+   "service",
+   "huit"
+  ]
+ },
+ {
+  "id": "s326",
+  "l2": "Un simple geste suffit.",
+  "l1": "A simple gesture is enough.",
+  "lemmas": [
+   "un",
+   "suffire",
+   "geste",
+   "simple"
+  ]
+ },
+ {
+  "id": "s327",
+  "l2": "Il est de retour à la maison.",
+  "l1": "He is back home.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "à",
+   "il",
+   "maison",
+   "retour"
+  ]
+ },
+ {
+  "id": "s328",
+  "l2": "Fais attention à la voiture !",
+  "l1": "Pay attention to the car!",
+  "lemmas": [
+   "la",
+   "à",
+   "faire",
+   "voiture",
+   "attention"
+  ]
+ },
+ {
+  "id": "s329",
+  "l2": "C'est ma faute, désolé.",
+  "l1": "It is my fault, sorry.",
+  "lemmas": [
+   "être",
+   "ce",
+   "ma",
+   "désoler",
+   "désolé",
+   "faute"
+  ]
+ },
+ {
+  "id": "s330",
+  "l2": "Cette espèce d'oiseau est très belle.",
+  "l1": "This species of bird is very beautiful.",
+  "lemmas": [
+   "de",
+   "être",
+   "cette",
+   "très",
+   "beau",
+   "espèce",
+   "oiseau"
+  ]
+ },
+ {
+  "id": "s331",
+  "l2": "J'ai confiance en toi.",
+  "l1": "I have confidence in you.",
+  "lemmas": [
+   "je",
+   "avoir",
+   "en",
+   "toi",
+   "confiance"
+  ]
+ },
+ {
+  "id": "s332",
+  "l2": "Il a l'habitude de fumer.",
+  "l1": "He is in the habit of smoking.",
+  "lemmas": [
+   "de",
+   "le",
+   "avoir",
+   "il",
+   "habitude",
+   "fumer"
+  ]
+ },
+ {
+  "id": "s333",
+  "l2": "Attends une seconde, s'il te plaît.",
+  "l1": "Wait a second, please.",
+  "lemmas": [
+   "il",
+   "une",
+   "se",
+   "te",
+   "attendre",
+   "plaire",
+   "seconde",
+   "second"
+  ]
+ },
+ {
+  "id": "s334",
+  "l2": "Cette odeur est très douce.",
+  "l1": "This smell is very sweet.",
+  "lemmas": [
+   "être",
+   "cette",
+   "très",
+   "odeur",
+   "doux"
+  ]
+ },
+ {
+  "id": "s335",
+  "l2": "Je vais au boulot à pied.",
+  "l1": "I go to work on foot.",
+  "lemmas": [
+   "je",
+   "à",
+   "aller",
+   "au",
+   "pied",
+   "boulot"
+  ]
+ },
+ {
+  "id": "s336",
+  "l2": "Le plan de la maison est simple.",
+  "l1": "The plan of the house is simple.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "le",
+   "maison",
+   "simple",
+   "plan"
+  ]
+ },
+ {
+  "id": "s337",
+  "l2": "De cette manière, tu réussiras.",
+  "l1": "In this way, you will succeed.",
+  "lemmas": [
+   "de",
+   "tu",
+   "cette",
+   "taire",
+   "réussir",
+   "manière"
+  ]
+ },
+ {
+  "id": "s338",
+  "l2": "C'est un grand honneur pour moi.",
+  "l1": "It is a great honour for me.",
+  "lemmas": [
+   "être",
+   "un",
+   "pour",
+   "ce",
+   "moi",
+   "grand",
+   "honneur"
+  ]
+ },
+ {
+  "id": "s339",
+  "l2": "Il fait froid à l'intérieur.",
+  "l1": "It is cold inside.",
+  "lemmas": [
+   "le",
+   "à",
+   "il",
+   "faire",
+   "fait",
+   "froid",
+   "intérieur"
+  ]
+ },
+ {
+  "id": "s340",
+  "l2": "Chaque mouvement de sa main compte.",
+  "l1": "Every movement of his hand counts.",
+  "lemmas": [
+   "de",
+   "sa",
+   "main",
+   "chaque",
+   "compter",
+   "compte",
+   "mouvement"
+  ]
+ },
+ {
+  "id": "s341",
+  "l2": "Ses propos sont très sérieux.",
+  "l1": "His words are very serious.",
+  "lemmas": [
+   "être",
+   "ses",
+   "très",
+   "propos",
+   "sérieux"
+  ]
+ },
+ {
+  "id": "s342",
+  "l2": "La situation est dangereuse.",
+  "l1": "The situation is dangerous.",
+  "lemmas": [
+   "être",
+   "la",
+   "situation",
+   "dangereux"
+  ]
+ },
+ {
+  "id": "s343",
+  "l2": "Le camp est près de la forêt.",
+  "l1": "The camp is near the forest.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "le",
+   "près",
+   "camp",
+   "forêt"
+  ]
+ },
+ {
+  "id": "s344",
+  "l2": "Tourne à gauche au coin.",
+  "l1": "Turn left at the corner.",
+  "lemmas": [
+   "à",
+   "au",
+   "tourner",
+   "coin",
+   "gauche"
+  ]
+ },
+ {
+  "id": "s345",
+  "l2": "J'ai entendu un cri dans la nuit.",
+  "l1": "I heard a scream in the night.",
+  "lemmas": [
+   "la",
+   "je",
+   "avoir",
+   "un",
+   "dans",
+   "entendre",
+   "nuit",
+   "cri"
+  ]
+ },
+ {
+  "id": "s346",
+  "l2": "Je n'aime pas ce goût.",
+  "l1": "I do not like this taste.",
+  "lemmas": [
+   "je",
+   "ne",
+   "pas",
+   "ce",
+   "aimer",
+   "goût"
+  ]
+ },
+ {
+  "id": "s347",
+  "l2": "Nous rendons visite à ma grand-mère.",
+  "l1": "We are visiting my grandmother.",
+  "lemmas": [
+   "à",
+   "nous",
+   "ma",
+   "rendre",
+   "visite",
+   "grand-mère"
+  ]
+ },
+ {
+  "id": "s348",
+  "l2": "Le passage est très sombre.",
+  "l1": "The passage is very dark.",
+  "lemmas": [
+   "être",
+   "le",
+   "très",
+   "passage",
+   "sombre"
+  ]
+ },
+ {
+  "id": "s349",
+  "l2": "Il y a un trou dans le mur.",
+  "l1": "There is a hole in the wall.",
+  "lemmas": [
+   "le",
+   "avoir",
+   "il",
+   "un",
+   "dans",
+   "y",
+   "mur",
+   "trou"
+  ]
+ },
+ {
+  "id": "s350",
+  "l2": "Il est assis sur le sol.",
+  "l1": "He is sitting on the ground.",
+  "lemmas": [
+   "être",
+   "le",
+   "il",
+   "sur",
+   "asseoir",
+   "sol"
+  ]
+ },
+ {
+  "id": "s351",
+  "l2": "Il parle trois langues.",
+  "l1": "He speaks three languages.",
+  "lemmas": [
+   "il",
+   "parler",
+   "trois",
+   "langue"
+  ]
+ },
+ {
+  "id": "s352",
+  "l2": "Le courant est fort aujourd'hui.",
+  "l1": "The current is strong today.",
+  "lemmas": [
+   "être",
+   "le",
+   "aujourd'hui",
+   "courir",
+   "fort",
+   "courant"
+  ]
+ },
+ {
+  "id": "s353",
+  "l2": "Il n'y a pas d'autre moyen.",
+  "l1": "There is no other way.",
+  "lemmas": [
+   "de",
+   "ne",
+   "avoir",
+   "il",
+   "pas",
+   "y",
+   "autre",
+   "moyen"
+  ]
+ },
+ {
+  "id": "s354",
+  "l2": "Le contraire est vrai aussi.",
+  "l1": "The opposite is also true.",
+  "lemmas": [
+   "être",
+   "le",
+   "aussi",
+   "vrai",
+   "contraire"
+  ]
+ },
+ {
+  "id": "s355",
+  "l2": "Sa présence me plaît beaucoup.",
+  "l1": "I like his presence very much.",
+  "lemmas": [
+   "me",
+   "sa",
+   "beaucoup",
+   "plaire",
+   "présence"
+  ]
+ },
+ {
+  "id": "s356",
+  "l2": "Il fume une cigarette dehors.",
+  "l1": "He is smoking a cigarette outside.",
+  "lemmas": [
+   "il",
+   "une",
+   "dehors",
+   "fumer",
+   "cigarette"
+  ]
+ },
+ {
+  "id": "s357",
+  "l2": "Ce tableau vaut un million de dollars.",
+  "l1": "This painting is worth a million dollars.",
+  "lemmas": [
+   "de",
+   "un",
+   "ce",
+   "valoir",
+   "million",
+   "dollar",
+   "tableau"
+  ]
+ },
+ {
+  "id": "s358",
+  "l2": "Il montre beaucoup d'intérêt pour l'art.",
+  "l1": "He shows a lot of interest in art.",
+  "lemmas": [
+   "de",
+   "le",
+   "il",
+   "pour",
+   "beaucoup",
+   "montrer",
+   "intérêt",
+   "art"
+  ]
+ },
+ {
+  "id": "s359",
+  "l2": "La liberté est une chose importante.",
+  "l1": "Freedom is an important thing.",
+  "lemmas": [
+   "être",
+   "la",
+   "une",
+   "chose",
+   "important",
+   "liberté"
+  ]
+ },
+ {
+  "id": "s360",
+  "l2": "Il reçoit un appel de sa mère.",
+  "l1": "He receives a call from his mother.",
+  "lemmas": [
+   "de",
+   "il",
+   "un",
+   "sa",
+   "mère",
+   "recevoir",
+   "appel"
+  ]
+ },
+ {
+  "id": "s361",
+  "l2": "La table fait deux mètres.",
+  "l1": "The table is two metres long.",
+  "lemmas": [
+   "la",
+   "faire",
+   "deux",
+   "fait",
+   "table",
+   "mètre"
+  ]
+ },
+ {
+  "id": "s362",
+  "l2": "Il est à son poste de travail.",
+  "l1": "He is at his workstation.",
+  "lemmas": [
+   "de",
+   "être",
+   "à",
+   "il",
+   "son",
+   "travail",
+   "poste"
+  ]
+ },
+ {
+  "id": "s363",
+  "l2": "Donne-moi une preuve de ton amour.",
+  "l1": "Give me a proof of your love.",
+  "lemmas": [
+   "de",
+   "une",
+   "moi",
+   "donner",
+   "ton",
+   "amour",
+   "preuve"
+  ]
+ },
+ {
+  "id": "s364",
+  "l2": "Le hasard fait bien les choses.",
+  "l1": "Chance does things well.",
+  "lemmas": [
+   "le",
+   "les",
+   "faire",
+   "bien",
+   "chose",
+   "fait",
+   "hasard"
+  ]
+ },
+ {
+  "id": "s365",
+  "l2": "Il a une bonne mémoire.",
+  "l1": "He has a good memory.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "une",
+   "bon",
+   "mémoire"
+  ]
+ },
+ {
+  "id": "s366",
+  "l2": "Je te remercie pour ton conseil.",
+  "l1": "I thank you for your advice.",
+  "lemmas": [
+   "je",
+   "pour",
+   "te",
+   "ton",
+   "conseil",
+   "remercier"
+  ]
+ },
+ {
+  "id": "s367",
+  "l2": "Il aime la compagnie des autres.",
+  "l1": "He likes the company of others.",
+  "lemmas": [
+   "la",
+   "il",
+   "des",
+   "aimer",
+   "autre",
+   "autres",
+   "compagnie"
+  ]
+ },
+ {
+  "id": "s368",
+  "l2": "Cet objet est très ancien.",
+  "l1": "This object is very old.",
+  "lemmas": [
+   "être",
+   "très",
+   "cet",
+   "ancien",
+   "objet"
+  ]
+ },
+ {
+  "id": "s369",
+  "l2": "Je prends cette occasion.",
+  "l1": "I take this opportunity.",
+  "lemmas": [
+   "je",
+   "cette",
+   "prendre",
+   "occasion"
+  ]
+ },
+ {
+  "id": "s370",
+  "l2": "L'entrée est à droite.",
+  "l1": "The entrance is on the right.",
+  "lemmas": [
+   "être",
+   "le",
+   "à",
+   "entrer",
+   "droit",
+   "droite",
+   "entrée"
+  ]
+ },
+ {
+  "id": "s371",
+  "l2": "Son rôle est très important.",
+  "l1": "His role is very important.",
+  "lemmas": [
+   "être",
+   "son",
+   "très",
+   "importer",
+   "important",
+   "rôle"
+  ]
+ },
+ {
+  "id": "s372",
+  "l2": "La beauté de ce pays est grande.",
+  "l1": "The beauty of this country is great.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "ce",
+   "grand",
+   "pays",
+   "beauté"
+  ]
+ },
+ {
+  "id": "s373",
+  "l2": "Prends la mesure de ce mur.",
+  "l1": "Measure this wall.",
+  "lemmas": [
+   "de",
+   "la",
+   "ce",
+   "prendre",
+   "mur",
+   "mesure"
+  ]
+ },
+ {
+  "id": "s374",
+  "l2": "Fais ton choix maintenant.",
+  "l1": "Make your choice now.",
+  "lemmas": [
+   "faire",
+   "ton",
+   "maintenant",
+   "maintenir",
+   "choix"
+  ]
+ },
+ {
+  "id": "s375",
+  "l2": "L'art de la conversation est difficile.",
+  "l1": "The art of conversation is difficult.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "le",
+   "difficile",
+   "art",
+   "conversation"
+  ]
+ },
+ {
+  "id": "s376",
+  "l2": "Mon cousin habite ici.",
+  "l1": "My cousin lives here.",
+  "lemmas": [
+   "mon",
+   "ici",
+   "habiter",
+   "cousin"
+  ]
+ },
+ {
+  "id": "s377",
+  "l2": "J'ai un grand désir de partir.",
+  "l1": "I have a great desire to leave.",
+  "lemmas": [
+   "de",
+   "je",
+   "avoir",
+   "un",
+   "grand",
+   "partir",
+   "désir"
+  ]
+ },
+ {
+  "id": "s378",
+  "l2": "Quelle belle surprise pour moi !",
+  "l1": "What a nice surprise for me!",
+  "lemmas": [
+   "pour",
+   "moi",
+   "beau",
+   "quelle",
+   "surprendre",
+   "surprise"
+  ]
+ },
+ {
+  "id": "s379",
+  "l2": "Le sommeil est très important pour la santé.",
+  "l1": "Sleep is very important for health.",
+  "lemmas": [
+   "être",
+   "la",
+   "le",
+   "pour",
+   "très",
+   "importer",
+   "important",
+   "sommeil",
+   "santé"
+  ]
+ },
+ {
+  "id": "s380",
+  "l2": "Je prends un bain chaud.",
+  "l1": "I am taking a hot bath.",
+  "lemmas": [
+   "je",
+   "un",
+   "prendre",
+   "chaud",
+   "bain"
+  ]
+ },
+ {
+  "id": "s381",
+  "l2": "L'agent ouvre la porte.",
+  "l1": "The officer opens the door.",
+  "lemmas": [
+   "la",
+   "le",
+   "porte",
+   "ouvrir",
+   "porter",
+   "agent"
+  ]
+ },
+ {
+  "id": "s382",
+  "l2": "Chaque action a un effet.",
+  "l1": "Every action has an effect.",
+  "lemmas": [
+   "avoir",
+   "un",
+   "chaque",
+   "effet",
+   "action"
+  ]
+ },
+ {
+  "id": "s383",
+  "l2": "La nature est très belle ici.",
+  "l1": "Nature is very beautiful here.",
+  "lemmas": [
+   "être",
+   "la",
+   "ici",
+   "très",
+   "beau",
+   "nature"
+  ]
+ },
+ {
+  "id": "s384",
+  "l2": "Il mange la moitié du pain.",
+  "l1": "He eats half of the bread.",
+  "lemmas": [
+   "la",
+   "il",
+   "du",
+   "manger",
+   "pain",
+   "moitié"
+  ]
+ },
+ {
+  "id": "s385",
+  "l2": "La course est finie depuis longtemps.",
+  "l1": "The race has been over for a long time.",
+  "lemmas": [
+   "être",
+   "la",
+   "depuis",
+   "finir",
+   "longtemps",
+   "course"
+  ]
+ },
+ {
+  "id": "s386",
+  "l2": "La direction de l'hôtel est à gauche.",
+  "l1": "The direction of the hotel is to the left.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "le",
+   "à",
+   "hôtel",
+   "gauche",
+   "direction"
+  ]
+ },
+ {
+  "id": "s387",
+  "l2": "Cette machine est très vieille.",
+  "l1": "This machine is very old.",
+  "lemmas": [
+   "être",
+   "cette",
+   "très",
+   "vieux",
+   "machine"
+  ]
+ },
+ {
+  "id": "s388",
+  "l2": "La victime est un jeune homme.",
+  "l1": "The victim is a young man.",
+  "lemmas": [
+   "être",
+   "la",
+   "un",
+   "homme",
+   "jeune",
+   "victime"
+  ]
+ },
+ {
+  "id": "s389",
+  "l2": "La sécurité est très importante.",
+  "l1": "Safety is very important.",
+  "lemmas": [
+   "être",
+   "la",
+   "très",
+   "important",
+   "sécurité"
+  ]
+ },
+ {
+  "id": "s390",
+  "l2": "Il porte un vêtement noir.",
+  "l1": "He is wearing a black garment.",
+  "lemmas": [
+   "il",
+   "un",
+   "porte",
+   "porter",
+   "noir",
+   "vêtement"
+  ]
+ },
+ {
+  "id": "s391",
+  "l2": "Le fer est très lourd.",
+  "l1": "Iron is very heavy.",
+  "lemmas": [
+   "être",
+   "le",
+   "très",
+   "lourd",
+   "fer"
+  ]
+ },
+ {
+  "id": "s392",
+  "l2": "Une bande d'amis arrive.",
+  "l1": "A group of friends is arriving.",
+  "lemmas": [
+   "de",
+   "une",
+   "arriver",
+   "ami",
+   "bande"
+  ]
+ },
+ {
+  "id": "s393",
+  "l2": "Il part en vacance demain.",
+  "l1": "He is leaving on holiday tomorrow.",
+  "lemmas": [
+   "il",
+   "en",
+   "partir",
+   "part",
+   "demain",
+   "vacance"
+  ]
+ },
+ {
+  "id": "s394",
+  "l2": "Le malheur arrive toujours trop tôt.",
+  "l1": "Misfortune always arrives too soon.",
+  "lemmas": [
+   "le",
+   "toujours",
+   "arriver",
+   "trop",
+   "tôt",
+   "malheur"
+  ]
+ },
+ {
+  "id": "s395",
+  "l2": "Il y a un tas de livres.",
+  "l1": "There is a pile of books.",
+  "lemmas": [
+   "de",
+   "avoir",
+   "il",
+   "un",
+   "y",
+   "livre",
+   "tas",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s396",
+  "l2": "L'arrière de la voiture est sale.",
+  "l1": "The back of the car is dirty.",
+  "lemmas": [
+   "de",
+   "être",
+   "la",
+   "le",
+   "voiture",
+   "sale",
+   "arrière"
+  ]
+ },
+ {
+  "id": "s397",
+  "l2": "Raconte-moi ce détail.",
+  "l1": "Tell me this detail.",
+  "lemmas": [
+   "ce",
+   "moi",
+   "raconter",
+   "détail"
+  ]
+ },
+ {
+  "id": "s398",
+  "l2": "J'ai rendez-vous chez le médecin.",
+  "l1": "I have an appointment at the doctor's.",
+  "lemmas": [
+   "je",
+   "le",
+   "avoir",
+   "chez",
+   "médecin",
+   "rendez-vous"
+  ]
+ },
+ {
+  "id": "s399",
+  "l2": "Il n'y a aucune trace de lui.",
+  "l1": "There is no trace of him.",
+  "lemmas": [
+   "de",
+   "ne",
+   "avoir",
+   "il",
+   "y",
+   "lui",
+   "aucune",
+   "trace"
+  ]
+ },
+ {
+  "id": "s400",
+  "l2": "Prends note de ce numéro.",
+  "l1": "Write down this number.",
+  "lemmas": [
+   "de",
+   "ce",
+   "prendre",
+   "numéro",
+   "note"
+  ]
+ },
+ {
+  "id": "s401",
+  "l2": "Prends bien soin de toi.",
+  "l1": "Take good care of yourself.",
+  "lemmas": [
+   "de",
+   "bien",
+   "prendre",
+   "toi",
+   "soin"
+  ]
+ },
+ {
+  "id": "s402",
+  "l2": "La terre est très grande.",
+  "l1": "The earth is very large.",
+  "lemmas": [
+   "être",
+   "la",
+   "très",
+   "grand",
+   "terre"
+  ]
+ },
+ {
+  "id": "s403",
+  "l2": "Son regard est très doux.",
+  "l1": "His gaze is very gentle.",
+  "lemmas": [
+   "être",
+   "son",
+   "très",
+   "regard",
+   "doux"
+  ]
+ },
+ {
+  "id": "s404",
+  "l2": "C'est un truc bizarre.",
+  "l1": "That is a strange thing.",
+  "lemmas": [
+   "être",
+   "un",
+   "ce",
+   "truc",
+   "bizarre"
+  ]
+ },
+ {
+  "id": "s405",
+  "l2": "Il a un gros chien.",
+  "l1": "He has a big dog.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "un",
+   "gros",
+   "chien"
+  ]
+ },
+ {
+  "id": "s406",
+  "l2": "Il n'a jamais vu une telle chose.",
+  "l1": "He has never seen such a thing.",
+  "lemmas": [
+   "ne",
+   "avoir",
+   "il",
+   "une",
+   "voir",
+   "chose",
+   "jamais",
+   "telle"
+  ]
+ },
+ {
+  "id": "s407",
+  "l2": "Face à la mer, il rêve.",
+  "l1": "Facing the sea, he dreams.",
+  "lemmas": [
+   "la",
+   "à",
+   "il",
+   "face",
+   "mer",
+   "rêve",
+   "rêver"
+  ]
+ },
+ {
+  "id": "s408",
+  "l2": "Salut, comment ça va aujourd'hui ?",
+  "l1": "Hi, how are you today?",
+  "lemmas": [
+   "aller",
+   "ça",
+   "comment",
+   "aujourd'hui",
+   "salut"
+  ]
+ },
+ {
+  "id": "s409",
+  "l2": "Écris cela sur un papier.",
+  "l1": "Write that on a piece of paper.",
+  "lemmas": [
+   "un",
+   "sur",
+   "cela",
+   "écrire",
+   "papier"
+  ]
+ },
+ {
+  "id": "s410",
+  "l2": "Le cours commence dans cinq minutes.",
+  "l1": "The class starts in five minutes.",
+  "lemmas": [
+   "le",
+   "dans",
+   "commencer",
+   "minute",
+   "courir",
+   "cinq",
+   "cours"
+  ]
+ },
+ {
+  "id": "s411",
+  "l2": "Il est assis de travers.",
+  "l1": "He is sitting askew.",
+  "lemmas": [
+   "de",
+   "être",
+   "il",
+   "asseoir",
+   "travers"
+  ]
+ },
+ {
+  "id": "s412",
+  "l2": "Au bord de la mer, il marche.",
+  "l1": "At the seaside, he walks.",
+  "lemmas": [
+   "de",
+   "la",
+   "il",
+   "au",
+   "marcher",
+   "mer",
+   "bord",
+   "marche"
+  ]
+ },
+ {
+  "id": "s413",
+  "l2": "Prends une photo de moi.",
+  "l1": "Take a photo of me.",
+  "lemmas": [
+   "de",
+   "une",
+   "moi",
+   "prendre",
+   "photo"
+  ]
+ },
+ {
+  "id": "s414",
+  "l2": "J'aime la couleur de ce mur.",
+  "l1": "I like the colour of this wall.",
+  "lemmas": [
+   "de",
+   "la",
+   "je",
+   "ce",
+   "aimer",
+   "mur",
+   "couleur"
+  ]
+ },
+ {
+  "id": "s415",
+  "l2": "Il marche dans l'ombre de l'arbre.",
+  "l1": "He walks in the shade of the tree.",
+  "lemmas": [
+   "de",
+   "le",
+   "il",
+   "dans",
+   "marcher",
+   "arbre",
+   "ombre",
+   "marche"
+  ]
+ },
+ {
+  "id": "s416",
+  "l2": "Le rapport est sur la table.",
+  "l1": "The report is on the table.",
+  "lemmas": [
+   "être",
+   "la",
+   "le",
+   "sur",
+   "table",
+   "rapport"
+  ]
+ },
+ {
+  "id": "s417",
+  "l2": "Il jette une pierre dans l'eau.",
+  "l1": "He throws a stone into the water.",
+  "lemmas": [
+   "le",
+   "il",
+   "une",
+   "dans",
+   "eau",
+   "jeter",
+   "pierre"
+  ]
+ },
+ {
+  "id": "s418",
+  "l2": "Trace une ligne sur la page.",
+  "l1": "Draw a line on the page.",
+  "lemmas": [
+   "la",
+   "une",
+   "sur",
+   "ligne",
+   "page",
+   "trace"
+  ]
+ },
+ {
+  "id": "s419",
+  "l2": "La fête commence ce soir.",
+  "l1": "The party starts this evening.",
+  "lemmas": [
+   "la",
+   "ce",
+   "soir",
+   "commencer",
+   "fête"
+  ]
+ },
+ {
+  "id": "s420",
+  "l2": "Laisse-moi tranquille un instant.",
+  "l1": "Leave me alone for a moment.",
+  "lemmas": [
+   "un",
+   "moi",
+   "laisser",
+   "instant",
+   "tranquille"
+  ]
+ },
+ {
+  "id": "s421",
+  "l2": "Je connais bien cette ville.",
+  "l1": "I know this city well.",
+  "lemmas": [
+   "je",
+   "bien",
+   "cette",
+   "connaître",
+   "ville"
+  ]
+ },
+ {
+  "id": "s422",
+  "l2": "Ne lâche pas ma main.",
+  "l1": "Do not let go of my hand.",
+  "lemmas": [
+   "ne",
+   "pas",
+   "ma",
+   "main",
+   "lâcher"
+  ]
+ },
+ {
+  "id": "s423",
+  "l2": "Évite de tomber dans l'escalier.",
+  "l1": "Avoid falling on the stairs.",
+  "lemmas": [
+   "de",
+   "le",
+   "dans",
+   "tomber",
+   "éviter",
+   "escalier"
+  ]
+ },
+ {
+  "id": "s424",
+  "l2": "Je déteste ce genre de film.",
+  "l1": "I hate this kind of film.",
+  "lemmas": [
+   "de",
+   "je",
+   "ce",
+   "genre",
+   "film",
+   "détester"
+  ]
+ },
+ {
+  "id": "s425",
+  "l2": "Baisse les yeux et respire.",
+  "l1": "Lower your eyes and breathe.",
+  "lemmas": [
+   "et",
+   "les",
+   "oeil",
+   "baisser",
+   "respirer"
+  ]
+ },
+ {
+  "id": "s426",
+  "l2": "Fixe ce tableau pendant une minute.",
+  "l1": "Stare at this painting for a minute.",
+  "lemmas": [
+   "une",
+   "ce",
+   "pendant",
+   "minute",
+   "fixer",
+   "tableau"
+  ]
+ },
+ {
+  "id": "s427",
+  "l2": "Saisis cette balle avec ta main.",
+  "l1": "Catch this ball with your hand.",
+  "lemmas": [
+   "avec",
+   "cette",
+   "main",
+   "ta",
+   "balle",
+   "saisir"
+  ]
+ },
+ {
+  "id": "s428",
+  "l2": "Attrape ce livre et lis-le.",
+  "l1": "Grab this book and read it.",
+  "lemmas": [
+   "et",
+   "le",
+   "ce",
+   "lire",
+   "livre",
+   "attraper",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s429",
+  "l2": "Relevez la tête et regardez-moi.",
+  "l1": "Raise your head and look at me.",
+  "lemmas": [
+   "la",
+   "et",
+   "moi",
+   "regarder",
+   "tête",
+   "relever"
+  ]
+ },
+ {
+  "id": "s430",
+  "l2": "Il fuit sans dire un mot.",
+  "l1": "He flees without saying a word.",
+  "lemmas": [
+   "il",
+   "un",
+   "dire",
+   "sans",
+   "mot",
+   "fuir"
+  ]
+ },
+ {
+  "id": "s431",
+  "l2": "Il crève de faim et de froid.",
+  "l1": "He is starving and freezing.",
+  "lemmas": [
+   "de",
+   "et",
+   "il",
+   "froid",
+   "faim",
+   "crever"
+  ]
+ },
+ {
+  "id": "s432",
+  "l2": "Écrase ce morceau de pain.",
+  "l1": "Crush this piece of bread.",
+  "lemmas": [
+   "de",
+   "ce",
+   "pain",
+   "morceau",
+   "écraser"
+  ]
+ },
+ {
+  "id": "s433",
+  "l2": "Règle ce problème maintenant.",
+  "l1": "Settle this problem now.",
+  "lemmas": [
+   "ce",
+   "maintenant",
+   "problème",
+   "maintenir",
+   "régler"
+  ]
+ },
+ {
+  "id": "s434",
+  "l2": "J'ai quelque chose à te dire.",
+  "l1": "I have something to tell you.",
+  "lemmas": [
+   "je",
+   "à",
+   "avoir",
+   "dire",
+   "te",
+   "chose",
+   "quelque"
+  ]
+ },
+ {
+  "id": "s435",
+  "l2": "Je suis sûr que tu vas réussir.",
+  "l1": "I am sure that you will succeed.",
+  "lemmas": [
+   "être",
+   "je",
+   "tu",
+   "aller",
+   "que",
+   "sûr",
+   "taire",
+   "réussir"
+  ]
+ },
+ {
+  "id": "s436",
+  "l2": "Il reste quelques jours avant le départ.",
+  "l1": "A few days remain before departure.",
+  "lemmas": [
+   "le",
+   "il",
+   "jour",
+   "rester",
+   "avant",
+   "quelques",
+   "reste",
+   "départ"
+  ]
+ },
+ {
+  "id": "s437",
+  "l2": "C'est juste un mauvais moment.",
+  "l1": "It is just a bad moment.",
+  "lemmas": [
+   "être",
+   "un",
+   "ce",
+   "moment",
+   "juste",
+   "mauvais"
+  ]
+ },
+ {
+  "id": "s438",
+  "l2": "Il y a quatre chaises dans la cuisine.",
+  "l1": "There are four chairs in the kitchen.",
+  "lemmas": [
+   "la",
+   "avoir",
+   "il",
+   "dans",
+   "y",
+   "quatre",
+   "cuisine",
+   "chaise"
+  ]
+ },
+ {
+  "id": "s439",
+  "l2": "Tout est possible si tu essaies.",
+  "l1": "Everything is possible if you try.",
+  "lemmas": [
+   "être",
+   "tu",
+   "tout",
+   "si",
+   "essayer",
+   "possible",
+   "taire"
+  ]
+ },
+ {
+  "id": "s440",
+  "l2": "Il est pareil à son frère.",
+  "l1": "He is just like his brother.",
+  "lemmas": [
+   "être",
+   "à",
+   "il",
+   "son",
+   "frère",
+   "pareil"
+  ]
+ },
+ {
+  "id": "s441",
+  "l2": "Plusieurs amis sont venus.",
+  "l1": "Several friends came.",
+  "lemmas": [
+   "être",
+   "venir",
+   "ami",
+   "plusieurs"
+  ]
+ },
+ {
+  "id": "s442",
+  "l2": "D'autres personnes arrivent demain.",
+  "l1": "Other people are arriving tomorrow.",
+  "lemmas": [
+   "arriver",
+   "personne",
+   "demain",
+   "d'autres"
+  ]
+ },
+ {
+  "id": "s443",
+  "l2": "Ce billet est complètement faux.",
+  "l1": "This ticket is completely fake.",
+  "lemmas": [
+   "être",
+   "ce",
+   "faux",
+   "complètement",
+   "billet"
+  ]
+ },
+ {
+  "id": "s444",
+  "l2": "Il est différent de son père.",
+  "l1": "He is different from his father.",
+  "lemmas": [
+   "de",
+   "être",
+   "il",
+   "son",
+   "père",
+   "différent"
+  ]
+ },
+ {
+  "id": "s445",
+  "l2": "Il mange le pain entier.",
+  "l1": "He eats the whole loaf of bread.",
+  "lemmas": [
+   "le",
+   "il",
+   "manger",
+   "entier",
+   "pain"
+  ]
+ },
+ {
+  "id": "s446",
+  "l2": "C'est impossible à croire.",
+  "l1": "It is impossible to believe.",
+  "lemmas": [
+   "être",
+   "à",
+   "ce",
+   "croire",
+   "impossible"
+  ]
+ },
+ {
+  "id": "s447",
+  "l2": "Le prochain train arrive dans dix minutes.",
+  "l1": "The next train arrives in ten minutes.",
+  "lemmas": [
+   "le",
+   "dans",
+   "arriver",
+   "train",
+   "minute",
+   "dix",
+   "prochain"
+  ]
+ },
+ {
+  "id": "s448",
+  "l2": "Le corps humain est une machine.",
+  "l1": "The human body is a machine.",
+  "lemmas": [
+   "être",
+   "le",
+   "une",
+   "corps",
+   "humain",
+   "machine"
+  ]
+ },
+ {
+  "id": "s449",
+  "l2": "Il est nu dans son bain.",
+  "l1": "He is naked in his bath.",
+  "lemmas": [
+   "être",
+   "il",
+   "dans",
+   "son",
+   "nu",
+   "bain"
+  ]
+ },
+ {
+  "id": "s450",
+  "l2": "C'est un animal vivant et libre.",
+  "l1": "It is a living and free animal.",
+  "lemmas": [
+   "être",
+   "et",
+   "un",
+   "ce",
+   "vivre",
+   "libre",
+   "vivant",
+   "animal"
+  ]
+ },
+ {
+  "id": "s451",
+  "l2": "C'est normal après un tel voyage.",
+  "l1": "It is normal after such a trip.",
+  "lemmas": [
+   "être",
+   "un",
+   "ce",
+   "après",
+   "voyage",
+   "normal",
+   "tel"
+  ]
+ },
+ {
+  "id": "s452",
+  "l2": "Ce sac est très léger.",
+  "l1": "This bag is very light.",
+  "lemmas": [
+   "être",
+   "ce",
+   "très",
+   "sac",
+   "léger"
+  ]
+ },
+ {
+  "id": "s453",
+  "l2": "Le pain est dur et sec.",
+  "l1": "The bread is hard and dry.",
+  "lemmas": [
+   "être",
+   "et",
+   "le",
+   "dur",
+   "sec",
+   "pain"
+  ]
+ },
+ {
+  "id": "s454",
+  "l2": "Il a vingt ans aujourd'hui.",
+  "l1": "He is twenty years old today.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "an",
+   "aujourd'hui",
+   "vingt"
+  ]
+ },
+ {
+  "id": "s455",
+  "l2": "Je n'ai pas le moindre doute.",
+  "l1": "I do not have the slightest doubt.",
+  "lemmas": [
+   "je",
+   "ne",
+   "le",
+   "avoir",
+   "pas",
+   "doute",
+   "moindre",
+   "douter"
+  ]
+ },
+ {
+  "id": "s456",
+  "l2": "Il y a cent personnes dans la salle.",
+  "l1": "There are a hundred people in the room.",
+  "lemmas": [
+   "la",
+   "avoir",
+   "il",
+   "dans",
+   "y",
+   "personne",
+   "salle",
+   "cent"
+  ]
+ },
+ {
+  "id": "s457",
+  "l2": "Le temps est terrible aujourd'hui.",
+  "l1": "The weather is terrible today.",
+  "lemmas": [
+   "être",
+   "le",
+   "temps",
+   "aujourd'hui",
+   "terrible"
+  ]
+ },
+ {
+  "id": "s458",
+  "l2": "Le ciel est gris ce matin.",
+  "l1": "The sky is grey this morning.",
+  "lemmas": [
+   "être",
+   "le",
+   "ce",
+   "matin",
+   "ciel",
+   "gris"
+  ]
+ },
+ {
+  "id": "s459",
+  "l2": "Il achète un livre neuf pour l'école.",
+  "l1": "He buys a new book for school.",
+  "lemmas": [
+   "le",
+   "il",
+   "un",
+   "pour",
+   "livre",
+   "acheter",
+   "école",
+   "neuf",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s460",
+  "l2": "La porte est grande ouverte.",
+  "l1": "The door is wide open.",
+  "lemmas": [
+   "être",
+   "la",
+   "grand",
+   "porte",
+   "ouvrir",
+   "porter",
+   "ouvert"
+  ]
+ },
+ {
+  "id": "s461",
+  "l2": "Un énorme chien entre dans la cour.",
+  "l1": "An enormous dog enters the yard.",
+  "lemmas": [
+   "la",
+   "un",
+   "dans",
+   "entre",
+   "entrer",
+   "chien",
+   "cour",
+   "énorme"
+  ]
+ },
+ {
+  "id": "s462",
+  "l2": "Elle est capable de tout faire.",
+  "l1": "She is capable of doing anything.",
+  "lemmas": [
+   "de",
+   "être",
+   "faire",
+   "elle",
+   "tout",
+   "capable"
+  ]
+ },
+ {
+  "id": "s463",
+  "l2": "Certains enfants ont peur du noir.",
+  "l1": "Some children are afraid of the dark.",
+  "lemmas": [
+   "avoir",
+   "du",
+   "enfant",
+   "peur",
+   "noir",
+   "certain",
+   "certains"
+  ]
+ },
+ {
+  "id": "s464",
+  "l2": "L'eau est profonde ici.",
+  "l1": "The water is deep here.",
+  "lemmas": [
+   "être",
+   "le",
+   "ici",
+   "eau",
+   "profond"
+  ]
+ },
+ {
+  "id": "s465",
+  "l2": "Ce film est vraiment génial.",
+  "l1": "This film is really great.",
+  "lemmas": [
+   "être",
+   "ce",
+   "vraiment",
+   "film",
+   "génial"
+  ]
+ },
+ {
+  "id": "s466",
+  "l2": "Cette question est inutile.",
+  "l1": "This question is useless.",
+  "lemmas": [
+   "être",
+   "cette",
+   "question",
+   "inutile"
+  ]
+ },
+ {
+  "id": "s467",
+  "l2": "Il y a sept jours dans une semaine.",
+  "l1": "There are seven days in a week.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "une",
+   "dans",
+   "y",
+   "jour",
+   "semaine",
+   "sept"
+  ]
+ },
+ {
+  "id": "s468",
+  "l2": "Alors, qu'est-ce qu'on fait ?",
+  "l1": "So, what are we doing?",
+  "lemmas": [
+   "être",
+   "faire",
+   "on",
+   "ce",
+   "que",
+   "alors",
+   "fait"
+  ]
+ },
+ {
+  "id": "s469",
+  "l2": "Même lui ne sait pas quoi faire.",
+  "l1": "Even he does not know what to do.",
+  "lemmas": [
+   "ne",
+   "pas",
+   "faire",
+   "lui",
+   "savoir",
+   "même",
+   "quoi"
+  ]
+ },
+ {
+  "id": "s470",
+  "l2": "Tu dois manger moins et bouger plus.",
+  "l1": "You must eat less and move more.",
+  "lemmas": [
+   "et",
+   "tu",
+   "plus",
+   "devoir",
+   "moins",
+   "manger",
+   "plaire",
+   "bouger",
+   "taire"
+  ]
+ },
+ {
+  "id": "s471",
+  "l2": "Tu vas mieux aujourd'hui, non ?",
+  "l1": "Are you feeling better today, no?",
+  "lemmas": [
+   "tu",
+   "aller",
+   "non",
+   "mieux",
+   "aujourd'hui",
+   "taire"
+  ]
+ },
+ {
+  "id": "s472",
+  "l2": "Il est assez grand pour sortir.",
+  "l1": "He is old enough to go out.",
+  "lemmas": [
+   "être",
+   "il",
+   "pour",
+   "grand",
+   "sortir",
+   "assez"
+  ]
+ },
+ {
+  "id": "s473",
+  "l2": "J'ai tant de choses à faire.",
+  "l1": "I have so many things to do.",
+  "lemmas": [
+   "de",
+   "je",
+   "à",
+   "avoir",
+   "faire",
+   "chose",
+   "tant"
+  ]
+ },
+ {
+  "id": "s474",
+  "l2": "Enfin, tu es arrivé !",
+  "l1": "Finally, you have arrived!",
+  "lemmas": [
+   "être",
+   "tu",
+   "arriver",
+   "enfin",
+   "taire"
+  ]
+ },
+ {
+  "id": "s475",
+  "l2": "J'ai seulement dix dollars.",
+  "l1": "I only have ten dollars.",
+  "lemmas": [
+   "je",
+   "avoir",
+   "seulement",
+   "dix",
+   "dollar"
+  ]
+ },
+ {
+  "id": "s476",
+  "l2": "Ainsi, tout va bien.",
+  "l1": "So, everything is fine.",
+  "lemmas": [
+   "aller",
+   "bien",
+   "tout",
+   "ainsi"
+  ]
+ },
+ {
+  "id": "s477",
+  "l2": "Combien d'enfants avez-vous ?",
+  "l1": "How many children do you have?",
+  "lemmas": [
+   "de",
+   "avoir",
+   "vous",
+   "enfant",
+   "combien"
+  ]
+ },
+ {
+  "id": "s478",
+  "l2": "Je préfère plutôt rester ici.",
+  "l1": "I would rather stay here.",
+  "lemmas": [
+   "je",
+   "ici",
+   "rester",
+   "plutôt",
+   "préférer"
+  ]
+ },
+ {
+  "id": "s479",
+  "l2": "Pourtant, je t'aime encore.",
+  "l1": "Yet I still love you.",
+  "lemmas": [
+   "je",
+   "te",
+   "encore",
+   "aimer",
+   "pourtant"
+  ]
+ },
+ {
+  "id": "s480",
+  "l2": "Il regarde autour de lui.",
+  "l1": "He looks around him.",
+  "lemmas": [
+   "de",
+   "il",
+   "lui",
+   "regarder",
+   "autour"
+  ]
+ },
+ {
+  "id": "s481",
+  "l2": "Parfois, il vient chez moi.",
+  "l1": "Sometimes he comes to my place.",
+  "lemmas": [
+   "il",
+   "moi",
+   "venir",
+   "chez",
+   "parfois"
+  ]
+ },
+ {
+  "id": "s482",
+  "l2": "Il travaille surtout le matin.",
+  "l1": "He works mostly in the morning.",
+  "lemmas": [
+   "le",
+   "il",
+   "travailler",
+   "matin",
+   "surtout"
+  ]
+ },
+ {
+  "id": "s483",
+  "l2": "Il va souvent au cinéma.",
+  "l1": "He often goes to the cinema.",
+  "lemmas": [
+   "il",
+   "aller",
+   "au",
+   "souvent",
+   "cinéma"
+  ]
+ },
+ {
+  "id": "s484",
+  "l2": "Il travaille autant que toi.",
+  "l1": "He works as much as you.",
+  "lemmas": [
+   "il",
+   "que",
+   "toi",
+   "travailler",
+   "autant"
+  ]
+ },
+ {
+  "id": "s485",
+  "l2": "Mon frère habite là-bas.",
+  "l1": "My brother lives over there.",
+  "lemmas": [
+   "mon",
+   "frère",
+   "là-bas",
+   "habiter"
+  ]
+ },
+ {
+  "id": "s486",
+  "l2": "Il est tellement gentil avec moi.",
+  "l1": "He is so kind to me.",
+  "lemmas": [
+   "être",
+   "il",
+   "avec",
+   "moi",
+   "tellement",
+   "gentil"
+  ]
+ },
+ {
+  "id": "s487",
+  "l2": "D'abord, écoute-moi bien.",
+  "l1": "First, listen to me carefully.",
+  "lemmas": [
+   "bien",
+   "moi",
+   "écouter",
+   "d'abord"
+  ]
+ },
+ {
+  "id": "s488",
+  "l2": "Il y a du monde partout.",
+  "l1": "There are people everywhere.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "du",
+   "y",
+   "monde",
+   "partout"
+  ]
+ },
+ {
+  "id": "s489",
+  "l2": "Ensuite, nous allons manger.",
+  "l1": "Then we are going to eat.",
+  "lemmas": [
+   "aller",
+   "nous",
+   "manger",
+   "ensuite"
+  ]
+ },
+ {
+  "id": "s490",
+  "l2": "Reste debout près de moi.",
+  "l1": "Stay standing near me.",
+  "lemmas": [
+   "de",
+   "moi",
+   "rester",
+   "près",
+   "reste",
+   "debout"
+  ]
+ },
+ {
+  "id": "s491",
+  "l2": "C'est exactement ce que je veux.",
+  "l1": "That is exactly what I want.",
+  "lemmas": [
+   "être",
+   "je",
+   "ce",
+   "que",
+   "vouloir",
+   "exactement"
+  ]
+ },
+ {
+  "id": "s492",
+  "l2": "Soudain, il se met à courir.",
+  "l1": "Suddenly, he starts running.",
+  "lemmas": [
+   "à",
+   "il",
+   "se",
+   "mettre",
+   "courir",
+   "soudain"
+  ]
+ },
+ {
+  "id": "s493",
+  "l2": "C'est simplement une erreur.",
+  "l1": "It is simply a mistake.",
+  "lemmas": [
+   "être",
+   "une",
+   "ce",
+   "simplement",
+   "erreur"
+  ]
+ },
+ {
+  "id": "s494",
+  "l2": "Il va sûrement venir demain.",
+  "l1": "He will surely come tomorrow.",
+  "lemmas": [
+   "il",
+   "aller",
+   "venir",
+   "demain",
+   "sûrement"
+  ]
+ },
+ {
+  "id": "s495",
+  "l2": "Aussitôt dit, aussitôt fait.",
+  "l1": "No sooner said than done.",
+  "lemmas": [
+   "faire",
+   "dire",
+   "fait",
+   "aussitôt"
+  ]
+ },
+ {
+  "id": "s496",
+  "l2": "Le livre est dessus, sur la table.",
+  "l1": "The book is on top, on the table.",
+  "lemmas": [
+   "être",
+   "la",
+   "le",
+   "sur",
+   "table",
+   "livre",
+   "dessus",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s497",
+  "l2": "Cependant, il reste des problèmes.",
+  "l1": "However, there are still problems.",
+  "lemmas": [
+   "il",
+   "des",
+   "rester",
+   "problème",
+   "reste",
+   "cependant"
+  ]
+ },
+ {
+  "id": "s498",
+  "l2": "Il faut absolument finir ce travail.",
+  "l1": "We absolutely must finish this work.",
+  "lemmas": [
+   "il",
+   "ce",
+   "falloir",
+   "finir",
+   "travail",
+   "absolument"
+  ]
+ },
+ {
+  "id": "s499",
+  "l2": "Justement, je voulais te parler.",
+  "l1": "Precisely, I wanted to speak to you.",
+  "lemmas": [
+   "je",
+   "vouloir",
+   "te",
+   "parler",
+   "justement"
+  ]
+ },
+ {
+  "id": "s500",
+  "l2": "L'homme dont je te parle est ici.",
+  "l1": "The man I am telling you about is here.",
+  "lemmas": [
+   "être",
+   "je",
+   "le",
+   "te",
+   "parler",
+   "ici",
+   "homme",
+   "dont"
+  ]
+ },
+ {
+  "id": "s501",
+  "l2": "Je pense souvent à eux.",
+  "l1": "I often think about them.",
+  "lemmas": [
+   "je",
+   "à",
+   "penser",
+   "eux",
+   "souvent"
+  ]
+ },
+ {
+  "id": "s502",
+  "l2": "Tous les enfants sont partis.",
+  "l1": "All the children have left.",
+  "lemmas": [
+   "être",
+   "les",
+   "tout",
+   "partir",
+   "enfant",
+   "tous"
+  ]
+ },
+ {
+  "id": "s503",
+  "l2": "Je préfère celui de droite.",
+  "l1": "I prefer the one on the right.",
+  "lemmas": [
+   "de",
+   "je",
+   "celui",
+   "droit",
+   "préférer",
+   "droite"
+  ]
+ },
+ {
+  "id": "s504",
+  "l2": "Ceux qui travaillent réussissent.",
+  "l1": "Those who work succeed.",
+  "lemmas": [
+   "qui",
+   "travailler",
+   "ceux",
+   "réussir"
+  ]
+ },
+ {
+  "id": "s505",
+  "l2": "Celle que j'aime est partie.",
+  "l1": "The one I love has left.",
+  "lemmas": [
+   "être",
+   "je",
+   "que",
+   "aimer",
+   "partir",
+   "celle",
+   "partie"
+  ]
+ },
+ {
+  "id": "s506",
+  "l2": "L'un de nous doit rester.",
+  "l1": "One of us must stay.",
+  "lemmas": [
+   "de",
+   "nous",
+   "devoir",
+   "rester",
+   "l'un"
+  ]
+ },
+ {
+  "id": "s507",
+  "l2": "La maison dans laquelle nous habitons est grande.",
+  "l1": "The house in which we live is big.",
+  "lemmas": [
+   "être",
+   "la",
+   "dans",
+   "nous",
+   "grand",
+   "maison",
+   "laquelle",
+   "habiter"
+  ]
+ },
+ {
+  "id": "s508",
+  "l2": "Lequel de ces livres est à toi ?",
+  "l1": "Which of these books is yours?",
+  "lemmas": [
+   "de",
+   "être",
+   "à",
+   "toi",
+   "ces",
+   "livre",
+   "lequel",
+   "livrer"
+  ]
+ },
+ {
+  "id": "s509",
+  "l2": "Il l'a fait lui-même.",
+  "l1": "He did it himself.",
+  "lemmas": [
+   "le",
+   "avoir",
+   "il",
+   "faire",
+   "fait",
+   "lui-même"
+  ]
+ },
+ {
+  "id": "s510",
+  "l2": "Je le ferai moi-même.",
+  "l1": "I will do it myself.",
+  "lemmas": [
+   "je",
+   "le",
+   "faire",
+   "moi-même"
+  ]
+ },
+ {
+  "id": "s511",
+  "l2": "Ceci est très important.",
+  "l1": "This is very important.",
+  "lemmas": [
+   "être",
+   "très",
+   "importer",
+   "important",
+   "ceci"
+  ]
+ },
+ {
+  "id": "s512",
+  "l2": "Celles que tu vois sont à moi.",
+  "l1": "The ones you see are mine.",
+  "lemmas": [
+   "être",
+   "à",
+   "tu",
+   "que",
+   "voir",
+   "moi",
+   "taire",
+   "celles"
+  ]
+ },
+ {
+  "id": "s513",
+  "l2": "Le chat dort sous la table.",
+  "l1": "The cat is sleeping under the table.",
+  "lemmas": [
+   "la",
+   "le",
+   "sous",
+   "dormir",
+   "table",
+   "chat"
+  ]
+ },
+ {
+  "id": "s514",
+  "l2": "Il est assis contre le mur.",
+  "l1": "He is sitting against the wall.",
+  "lemmas": [
+   "être",
+   "le",
+   "il",
+   "contre",
+   "asseoir",
+   "mur"
+  ]
+ },
+ {
+  "id": "s515",
+  "l2": "Dès demain, je commence mon travail.",
+  "l1": "Starting tomorrow, I begin my work.",
+  "lemmas": [
+   "je",
+   "mon",
+   "commencer",
+   "travail",
+   "demain",
+   "dès"
+  ]
+ },
+ {
+  "id": "s516",
+  "l2": "Il est parmi nous aujourd'hui.",
+  "l1": "He is among us today.",
+  "lemmas": [
+   "être",
+   "il",
+   "nous",
+   "aujourd'hui",
+   "parmi"
+  ]
+ },
+ {
+  "id": "s517",
+  "l2": "Malgré la pluie, il sort.",
+  "l1": "Despite the rain, he goes out.",
+  "lemmas": [
+   "la",
+   "il",
+   "sortir",
+   "malgré",
+   "pluie"
+  ]
+ },
+ {
+  "id": "s518",
+  "l2": "Selon moi, il a raison.",
+  "l1": "In my opinion, he is right.",
+  "lemmas": [
+   "avoir",
+   "il",
+   "moi",
+   "raison",
+   "selon"
+  ]
+ },
+ {
+  "id": "s519",
+  "l2": "Grâce à toi, j'ai réussi.",
+  "l1": "Thanks to you, I succeeded.",
+  "lemmas": [
+   "je",
+   "à",
+   "avoir",
+   "toi",
+   "réussir",
+   "grâce"
+  ]
+ },
+ {
+  "id": "s520",
+  "l2": "Il habite hors de la ville.",
+  "l1": "He lives outside the city.",
+  "lemmas": [
+   "de",
+   "la",
+   "il",
+   "ville",
+   "habiter",
+   "hors"
+  ]
+ },
+ {
+  "id": "s521",
+  "l2": "Je veux partir, mais je n'ai pas d'argent.",
+  "l1": "I want to leave, but I have no money.",
+  "lemmas": [
+   "de",
+   "je",
+   "ne",
+   "avoir",
+   "pas",
+   "mais",
+   "vouloir",
+   "partir",
+   "argent"
+  ]
+ },
+ {
+  "id": "s522",
+  "l2": "Tu veux du café ou du vin ?",
+  "l1": "Do you want coffee or wine?",
+  "lemmas": [
+   "tu",
+   "du",
+   "vouloir",
+   "ou",
+   "café",
+   "taire",
+   "vin"
+  ]
+ },
+ {
+  "id": "s523",
+  "l2": "Il mange, puis il dort.",
+  "l1": "He eats, then he sleeps.",
+  "lemmas": [
+   "il",
+   "pouvoir",
+   "puis",
+   "manger",
+   "dormir"
+  ]
+ },
+ {
+  "id": "s524",
+  "l2": "Il ne boit ni café ni vin.",
+  "l1": "He drinks neither coffee nor wine.",
+  "lemmas": [
+   "ne",
+   "il",
+   "ni",
+   "boire",
+   "café",
+   "vin"
+  ]
+ },
+ {
+  "id": "s525",
+  "l2": "Je reste, car je suis malade.",
+  "l1": "I am staying because I am ill.",
+  "lemmas": [
+   "être",
+   "je",
+   "rester",
+   "car",
+   "reste",
+   "malade"
+  ]
+ },
+ {
+  "id": "s526",
+  "l2": "Lorsque tu arrives, appelle-moi.",
+  "l1": "When you arrive, call me.",
+  "lemmas": [
+   "tu",
+   "moi",
+   "arriver",
+   "appeler",
+   "taire",
+   "lorsque"
+  ]
+ },
+ {
+  "id": "s527",
+  "l2": "Viens vite, sinon tu vas être en retard.",
+  "l1": "Come quickly, otherwise you will be late.",
+  "lemmas": [
+   "être",
+   "tu",
+   "en",
+   "aller",
+   "venir",
+   "vite",
+   "taire",
+   "sinon",
+   "retard"
+  ]
+ },
+ {
+  "id": "s528",
+  "l2": "Puisque tu es là, aide-moi.",
+  "l1": "Since you are here, help me.",
+  "lemmas": [
+   "être",
+   "tu",
+   "moi",
+   "là",
+   "aider",
+   "taire",
+   "aide",
+   "puisque"
+  ]
+ }
+]

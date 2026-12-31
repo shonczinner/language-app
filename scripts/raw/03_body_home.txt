@@ -1,0 +1,85 @@
+# Body, people, home and objects
+Il a mal à la tête et au ventre. ||| He has a headache and a stomach ache.
+Il s'est cassé le bras et la jambe. ||| He broke his arm and his leg.
+Montre-moi ton dos et ton épaule. ||| Show me your back and your shoulder.
+J'ai une douleur au genou. ||| I have a pain in my knee.
+Le docteur regarde ma dent. ||| The doctor is looking at my tooth.
+Il a les pieds sales. ||| He has dirty feet.
+Elle a les mains propres. ||| She has clean hands.
+Lave-toi les mains et le visage. ||| Wash your hands and your face.
+Elle a les lèvres rouges. ||| She has red lips.
+Son visage est très doux. ||| His face is very soft.
+Le chien a un bon nez. ||| The dog has a good nose.
+Il porte sa main à sa bouche. ||| He brings his hand to his mouth.
+Il a mal aux oreilles. ||| His ears hurt.
+Le bruit me fait mal à la tête. ||| The noise hurts my head.
+Le soldat porte une arme à la main. ||| The soldier is holding a weapon.
+La police arrête cet homme. ||| The police are arresting this man.
+L'avocat défend son client. ||| The lawyer defends his client.
+Le crime fait peur aux gens. ||| Crime frightens people.
+La prison est loin de la ville. ||| The prison is far from the city.
+Le colonel parle au soldat. ||| The colonel is talking to the soldier.
+Le capitaine conduit le bateau. ||| The captain is steering the boat.
+Le prince épouse cette jeune fille. ||| The prince is marrying this young girl.
+Le roi donne de l'or au pauvre. ||| The king gives gold to the poor man.
+Le maître regarde les enfants. ||| The teacher is watching the children.
+Le patron parle à ses clients. ||| The boss is talking to his clients.
+Le président voyage en avion. ||| The president is travelling by plane.
+Le gouvernement annonce une nouvelle loi. ||| The government announces a new law.
+La guerre détruit tout le pays. ||| War destroys the whole country.
+L'armée protège le peuple. ||| The army protects the people.
+Le peuple veut la paix. ||| The people want peace.
+L'ennemi attaque le village. ||| The enemy attacks the village.
+Le cheval court dans le champ. ||| The horse is running in the field.
+La forêt est sombre la nuit. ||| The forest is dark at night.
+La montagne est très haute. ||| The mountain is very high.
+La mer est calme ce soir. ||| The sea is calm this evening.
+Il habite sur une petite île. ||| He lives on a small island.
+Nous marchons le long de la côte. ||| We are walking along the coast.
+Le bateau traverse la mer. ||| The boat is crossing the sea.
+Ils traversent le pont à pied. ||| They are crossing the bridge on foot.
+La rue est pleine de gens. ||| The street is full of people.
+Ce chemin mène au village. ||| This path leads to the village.
+La route est longue et droite. ||| The road is long and straight.
+Ce quartier est calme et propre. ||| This neighbourhood is quiet and clean.
+Notre appartement est au second étage. ||| Our apartment is on the second floor.
+Il monte l'escalier lentement. ||| He is climbing the stairs slowly.
+La chaise est près de la table. ||| The chair is near the table.
+Il y a un tableau sur le mur. ||| There is a painting on the wall.
+La boîte est sur la table. ||| The box is on the table.
+Le chat dort sur le toit. ||| The cat is sleeping on the roof.
+Il y a des fleurs dans le jardin. ||| There are flowers in the garden.
+Une feuille tombe de l'arbre. ||| A leaf is falling from the tree.
+L'herbe est verte et fraîche. ||| The grass is green and fresh.
+Il mange une glace au café. ||| He is eating an ice cream at the café.
+Il y a une bouteille de vin sur la table. ||| There is a bottle of wine on the table.
+Il achète un billet de train. ||| He is buying a train ticket.
+Montre-moi la carte du pays. ||| Show me the map of the country.
+Le prix est très bas. ||| The price is very low.
+Le client paie son café. ||| The customer pays for his coffee.
+L'hôtel est au centre de la ville. ||| The hotel is in the city centre.
+Nous allons au cinéma ce soir. ||| We are going to the cinema this evening.
+La scène est très drôle. ||| The scene is very funny.
+L'église est au milieu du village. ||| The church is in the middle of the village.
+La salle est pleine de monde. ||| The room is full of people.
+Il lit le journal chaque matin. ||| He reads the newspaper every morning.
+J'ai reçu un message de mon ami. ||| I received a message from my friend.
+Quel est ton numéro de téléphone ? ||| What is your phone number?
+Ouvre ton livre à la page dix. ||| Open your book at page ten.
+Le sujet de la conversation est important. ||| The topic of the conversation is important.
+La question est difficile. ||| The question is difficult.
+Sa réponse est simple et claire. ||| His answer is simple and clear.
+Donne-moi un exemple simple. ||| Give me a simple example.
+Cette pensée me rend triste. ||| This thought makes me sad.
+Il a un sentiment étrange. ||| He has a strange feeling.
+J'ai l'impression qu'il ment. ||| I have the impression that he is lying.
+Il n'y a aucun doute. ||| There is no doubt at all.
+L'espoir fait vivre. ||| Hope keeps us alive.
+Le bonheur est une belle chose. ||| Happiness is a beautiful thing.
+Les enfants crient de joie. ||| The children are shouting with joy.
+Il est rouge de colère. ||| He is red with anger.
+Il a honte de son erreur. ||| He is ashamed of his mistake.
+Il a beaucoup de peine. ||| He is very sad.
+Il faut du courage pour vivre ici. ||| You need courage to live here.
+Il n'a plus de force. ||| He has no strength left.
+Fais un effort, s'il te plaît. ||| Make an effort, please.

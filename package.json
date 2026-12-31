@@ -1,0 +1,13 @@
+{
+  "name": "ecoute-ecris",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static French listening, dictation and writing drills over 1,000 lemmas with a rolling 10-attempt score.",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "test": "node --test tests/*.test.mjs",
+    "validate:data": "python3 scripts/validate_dataset.py",
+    "build:data": "python3 scripts/build_dataset.py"
+  }
+}

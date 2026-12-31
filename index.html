@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Écoute &amp; Écris — French listening &amp; writing drills</title>
+  <meta name="description" content="French listening, dictation, translation and speaking drills covering 1,000 lemmas with a rolling 10-attempt score.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f4bd8'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Georgia,serif' text-anchor='middle' fill='white'%3EÉ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">É</div>
+      <div>
+        <h1>Écoute &amp; Écris</h1>
+        <p class="tagline">1000 lemmas · <span id="sentenceCount">…</span> sentences · rolling 10-attempt score</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Navigation">
+      <button id="tabPractice" class="tab active" type="button">Entraînement</button>
+      <button id="tabProgress" class="tab" type="button">Progression</button>
+      <button id="btnSettings" class="tab tab-ghost" type="button" aria-expanded="false" aria-controls="settingsPanel">Réglages</button>
+    </nav>
+  </header>
+
+  <div class="mastery-strip" aria-label="Progression globale">
+    <div class="mastery-label"><span>Maîtrise globale</span><strong id="masteryPct">0 %</strong></div>
+    <div class="bar" id="masteryBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="masteryFill"></div></div>
+    <div class="mastery-meta" id="masteryMeta">0 / 0 combos maîtrisés</div>
+  </div>
+
+  <section id="settingsPanel" class="panel settings" hidden aria-label="Réglages">
+    <div class="settings-grid">
+      <fieldset class="setting-group">
+        <legend>Mode d'écoute</legend>
+        <label class="radio"><input type="radio" name="listenMode" value="dictation"> <span><strong>Dictée française</strong><small>Écoute le français → écris ce que tu entends (français)</small></span></label>
+        <label class="radio"><input type="radio" name="listenMode" value="translate_en"> <span><strong>Traduction anglaise</strong><small>Écoute le français → écris la traduction en anglais</small></span></label>
+      </fieldset>
+
+      <fieldset class="setting-group">
+        <legend>Lecture audio</legend>
+        <label class="check"><input type="checkbox" id="setAutoPlay"> <span>Écouter automatiquement chaque nouvelle phrase</span></label>
+        <label class="check"><input type="checkbox" id="setSlow"> <span>Vitesse lente (0,75×)</span></label>
+        <div class="setting-row">
+          <div id="ttsInfo" class="info">Voix : vérification…</div>
+          <div class="row-buttons">
+            <button id="btnTestVoice" class="btn btn-small" type="button">Tester la voix</button>
+            <button id="btnRefreshVoices" class="btn btn-small btn-ghost" type="button">Rafraîchir</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="setting-group">
+        <legend>Reconnaissance vocale (confirmation orale)</legend>
+        <div id="sttInfo" class="info">Reconnaissance : vérification…</div>
+        <label class="field-label" for="setWhisperModel">Modèle Whisper de secours (fallback / hors-ligne)</label>
+        <select id="setWhisperModel">
+          <option value="onnx-community/whisper-tiny">Whisper Tiny — ~40–75 Mo (rapide)</option>
+          <option value="onnx-community/whisper-base">Whisper Base — ~80–150 Mo (plus précis)</option>
+          <option value="onnx-community/whisper-small">Whisper Small — ~250–500 Mo (lent à télécharger)</option>
+        </select>
+        <div class="setting-row">
+          <div class="row-buttons">
+            <button id="btnPreloadWhisper" class="btn btn-small" type="button">Précharger Whisper</button>
+          </div>
+          <span id="whisperCacheBadge" class="cache-badge" data-state="unknown">Cache : vérification…</span>
+        </div>
+        <div id="whisperProgress" class="whisper-progress" hidden>
+          <div class="bar"><div class="bar-fill" id="whisperProgressFill"></div></div>
+          <div id="whisperProgressLabel" class="info small"></div>
+        </div>
+        <p class="hint">Le navigateur essaie d'abord sa reconnaissance intégrée (0 Mo). En cas d'échec ou d'absence de support, Whisper est chargé depuis le CDN Hugging Face et mis en cache par le navigateur — aucun modèle n'est stocké sur ce site.</p>
+      </fieldset>
+
+      <fieldset class="setting-group">
+        <legend>Correction &amp; données</legend>
+        <p class="info">Les accents ne sont <strong>pas</strong> pénalisés : « ete » est accepté pour « été ». La bonne réponse est toujours affichée avec ses accents. Seuils : ≥ 80 % juste · 60–79 % limite (réessayer / forcer) · &lt; 60 % faux.</p>
+        <p class="info">Les scores sont enregistrés uniquement dans ce navigateur (<code>localStorage</code>), fenêtre glissante de 10 essais par phrase × tâche.</p>
+        <button id="btnResetProgress" class="btn btn-small btn-danger" type="button">Réinitialiser toute la progression</button>
+      </fieldset>
+    </div>
+  </section>
+
+  <main>
+    <section id="practiceView" aria-label="Entraînement">
+      <div id="card" class="card" aria-live="polite"></div>
+    </section>
+
+    <section id="progressView" hidden aria-label="Progression">
+      <div id="progressSummary" class="summary-grid"></div>
+      <div class="progress-toolbar">
+        <h2>Progression par phrase</h2>
+        <input id="progressSearch" type="search" placeholder="Filtrer (français, anglais, id…)" aria-label="Filtrer les phrases">
+        <select id="progressFilter" aria-label="Filtre de score">
+          <option value="all">Toutes les phrases</option>
+          <option value="weak">À revoir (&lt; 5/10)</option>
+          <option value="due">Non maîtrisées (&lt; 10/10)</option>
+          <option value="mastered">Maîtrisées (10/10 × 2)</option>
+        </select>
+      </div>
+      <ul id="progressList" class="progress-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Audio : synthèse vocale du navigateur (0 octet) · Secours : Whisper Transformers.js via CDN Hugging Face (cache navigateur)</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
