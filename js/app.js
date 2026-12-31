@@ -40,6 +40,9 @@ const state = {
   oralRunId: 0,
   tab: 'practice',
   audioUnlocked: false,
+  ttsPlaying: false,
+  ttsIssueMsg: null,
+  lastVoiceToast: '',
   whisper: { active: false, pct: 0, label: '', model: null },
 };
 
@@ -117,14 +120,43 @@ function recordResult(task, result) {
 // ---------------------------------------------------------------------------
 // TTS UI
 // ---------------------------------------------------------------------------
+function voiceWarningText(st) {
+  if (!st.supported) return 'Synthèse vocale non prise en charge par ce navigateur.';
+  if (st.voice) return '';
+  if (st.total === 0) {
+    return 'Aucune voix française détectée (aucune voix du tout dans ce navigateur). La phrase française risque d’être lue avec la voix par défaut, souvent anglaise — c’est fréquent avec Firefox. Installe une voix française dans ton système, puis clique sur « Rafraîchir », ou utilise Chrome/Edge.';
+  }
+  return `Aucune voix française détectée (${st.total} voix disponible${st.total > 1 ? 's' : ''}, aucune en français). La phrase française va probablement être lue avec une voix anglaise. Installe une voix française dans ton système, puis clique sur « Rafraîchir ».`;
+}
+
+function ttsErrorText(error) {
+  switch (error) {
+    case 'language-unavailable': return '⚠️ Voix française indisponible dans ce navigateur (language-unavailable) : la lecture en français est impossible.';
+    case 'voice-unavailable': return '⚠️ La voix française sélectionnée est indisponible (voice-unavailable).';
+    case 'not-allowed': return '⚠️ Lecture audio bloquée par le navigateur : autorise l’audio puis réessaie.';
+    case 'synthesis-unavailable': return '⚠️ Synthèse vocale indisponible dans ce navigateur.';
+    case 'synthesis-failed': return '⚠️ La synthèse vocale a échoué.';
+    case 'network': return '⚠️ Voix en ligne inaccessible (réseau).';
+    case 'unsupported': return '⚠️ Synthèse vocale non prise en charge par ce navigateur.';
+    default: return `⚠️ Échec de la lecture audio (${error || 'erreur inconnue'}).`;
+  }
+}
+
 function updateTTSInfo() {
+  if (!el.ttsInfo) return;
   const st = tts.status();
-  let msg;
-  if (!st.supported) msg = 'Synthèse vocale non supportée par ce navigateur.';
-  else if (st.voice) msg = `Voix française : ${st.voice} (${st.lang}) · ${st.frenchCount} voix FR sur ${st.total}.`;
-  else msg = `Aucune voix française détectée (${st.total} voix disponibles). La lecture utilisera la voix par défaut — installe une voix française pour un meilleur résultat.`;
-  el.ttsInfo.textContent = msg;
-  el.ttsInfo.dataset.warn = (!st.supported || !st.voice) ? '1' : '';
+  if (!st.supported) {
+    el.ttsInfo.textContent = 'Synthèse vocale non prise en charge par ce navigateur.';
+    el.ttsInfo.dataset.warn = '1';
+    return;
+  }
+  if (st.voice) {
+    el.ttsInfo.textContent = `Voix française : ${st.voice} (${st.lang}) · ${st.frenchCount} voix FR sur ${st.total}.`;
+    el.ttsInfo.dataset.warn = '';
+  } else {
+    el.ttsInfo.textContent = '⚠️ ' + voiceWarningText(st);
+    el.ttsInfo.dataset.warn = '1';
+  }
 }
 
 function setAudioStatus(text, cls = '') {
@@ -134,23 +166,109 @@ function setAudioStatus(text, cls = '') {
   node.className = `audio-status ${cls}`;
 }
 
-function playCurrentAudio() {
-  if (!state.current || state.current.task !== 'listen_translate') return;
+function setVoiceWarning(text) {
+  const node = $('#ttsWarning');
+  if (!node) return;
+  if (!text) { node.hidden = true; node.textContent = ''; return; }
+  node.hidden = false;
+  node.textContent = text;
+}
+
+function currentVoiceWarning() {
+  return voiceWarningText(tts.status());
+}
+
+/** Idle audio status for a listen answer card: shows the voice or a warning. */
+function syncIdleAudioStatus() {
+  if (!state.current || state.current.task !== 'listen_translate' || state.phase !== 'answer' || state.ttsPlaying) return;
+  const node = $('#audioStatus');
+  if (!node) return;
   if (!tts.supported) {
-    setAudioStatus('Synthèse vocale non supportée par ce navigateur', 'warn');
-    toast('La synthèse vocale n’est pas disponible dans ce navigateur.');
+    node.textContent = 'Synthèse vocale non prise en charge';
+    node.className = 'audio-status warn';
+    return;
+  }
+  const st = tts.status();
+  if (!st.voice) {
+    node.textContent = '⚠️ Pas de voix française détectée';
+    node.className = 'audio-status warn';
+    return;
+  }
+  node.textContent = `Prêt · voix : ${st.voice} (${st.lang})`;
+  node.className = 'audio-status';
+}
+
+function handleTTSChange() {
+  updateTTSInfo();
+  if (state.current?.task === 'listen_translate' && !state.ttsIssueMsg) {
+    setVoiceWarning(currentVoiceWarning());
+  }
+  syncIdleAudioStatus();
+}
+
+function showVoiceToast(msg) {
+  if (state.lastVoiceToast === msg) return;
+  state.lastVoiceToast = msg;
+  toast(msg, 6500);
+}
+
+async function playCurrentAudio() {
+  if (!state.current || state.current.task !== 'listen_translate') return;
+  const item = state.current.item;
+  const comboKey = state.comboKey;
+  if (!tts.supported) {
+    const msg = ttsErrorText('unsupported');
+    state.ttsIssueMsg = msg;
+    setAudioStatus(msg, 'warn');
+    setVoiceWarning(msg);
+    showVoiceToast(msg);
     return;
   }
   state.audioUnlocked = true;
   tts.refresh();
+  // Firefox sometimes populates getVoices() only a moment after the first call.
+  if (!tts.frVoice && tts.voices.length === 0) await tts.waitForVoices(700);
+  if (!state.current || state.comboKey !== comboKey || state.current.task !== 'listen_translate') return;
+
   const rate = state.settings.slow ? 0.75 : 1;
-  setAudioStatus(rate < 1 ? 'Lecture lente (0,75×)…' : 'Lecture…', 'playing');
-  tts.speak(state.current.item.l2, {
+  const st = tts.status();
+  const before = currentVoiceWarning();
+  state.ttsPlaying = true;
+  if (!st.voice) {
+    // Warn BEFORE speaking: silently reading French with an English voice is the bug.
+    state.ttsIssueMsg = before;
+    setVoiceWarning(before);
+    setAudioStatus('⚠️ Lecture sans voix française (voix par défaut, souvent anglaise)…', 'warn');
+    showVoiceToast('⚠️ Aucune voix française : la phrase va probablement être lue avec une voix anglaise.');
+  } else {
+    state.ttsIssueMsg = null;
+    setVoiceWarning('');
+    setAudioStatus(`${rate < 1 ? 'Lecture lente (0,75×)' : 'Lecture'}… · ${st.voice} (${st.lang})`, 'playing');
+  }
+
+  tts.speak(item.l2, {
     rate,
-    onEnd: (ok) => {
-      if (!state.current || state.current.task !== 'listen_translate') return;
-      setAudioStatus(ok ? 'Prêt' : 'Lecture impossible — vérifie le son et la voix française', ok ? '' : 'warn');
-      if (!ok) toast('La lecture audio a échoué. Vérifie le volume et la voix française dans les réglages.');
+    onEnd: (res) => {
+      state.ttsPlaying = false;
+      if (!state.current || state.comboKey !== comboKey || state.current.task !== 'listen_translate') return;
+      if (!res.ok) {
+        const msg = ttsErrorText(res.error);
+        state.ttsIssueMsg = msg;
+        setAudioStatus(msg, 'warn');
+        setVoiceWarning(msg);
+        showVoiceToast(msg);
+      } else if (!res.french) {
+        const used = res.voice ? `${res.voice}${res.lang ? ` (${res.lang})` : ''}` : 'voix par défaut du navigateur';
+        const msg = `⚠️ Phrase lue SANS voix française (${used}) : elle a probablement été prononcée avec une voix anglaise. Installe une voix française ou utilise Chrome/Edge.`;
+        state.ttsIssueMsg = msg;
+        setAudioStatus(msg, 'warn');
+        setVoiceWarning(msg);
+        showVoiceToast(msg);
+      } else {
+        state.ttsIssueMsg = null;
+        setAudioStatus(`Prêt · voix : ${res.voice || 'française'} (${res.lang || 'fr'})`, '');
+        setVoiceWarning('');
+      }
     },
   });
 }
@@ -187,6 +305,8 @@ function nextCard() {
   state.busy = false;
   state.recorder = null;
   state.hintShown = false;
+  state.ttsPlaying = false;
+  state.ttsIssueMsg = null;
   render();
   maybeAutoPlay();
   focusAnswer();
@@ -680,10 +800,11 @@ function render() {
 
   root.innerHTML = top + body;
   bindCardEvents();
-  if (state.phase === 'answer') {
-    // keep audio status neutral on a fresh card
-    const st = $('#audioStatus');
-    if (st && isListen) { st.textContent = 'Prêt'; st.className = 'audio-status'; }
+  if (state.phase === 'answer' && isListen) {
+    // Show the selected French voice, or a clear warning when none exists.
+    state.ttsIssueMsg = null;
+    setVoiceWarning(currentVoiceWarning());
+    syncIdleAudioStatus();
   }
 }
 
@@ -700,6 +821,7 @@ function answerListenHTML(item) {
       </button>
       <span class="audio-status" id="audioStatus">Prêt</span>
     </div>
+    <div id="ttsWarning" class="voice-warning" role="alert" hidden></div>
     <form class="answer-form" id="answerForm" autocomplete="off" novalidate>
       <label class="answer-label" for="answerInput">${dictation ? 'Ta réponse en français' : 'Ta réponse en anglais'}</label>
       <input class="answer-input" id="answerInput" name="answer" type="text"
@@ -982,6 +1104,9 @@ function bindStaticEvents() {
     persistSettings();
     state.lastAutoPlayKey = '';
     if (state.current && state.current.task === 'listen_translate' && (state.phase === 'answer' || state.phase === 'borderline')) {
+      tts.stop();
+      state.ttsPlaying = false;
+      state.ttsIssueMsg = null;
       state.phase = 'answer';
       state.borderline = null;
       render();
@@ -1009,11 +1134,18 @@ function bindStaticEvents() {
     refreshWhisperCacheBadge();
   });
 
-  el.btnTestVoice.addEventListener('click', () => {
+  el.btnTestVoice.addEventListener('click', async () => {
     tts.refresh();
     updateTTSInfo();
-    const ok = tts.speak('Bonjour ! Ceci est un test de la voix française.', { rate: state.settings.slow ? 0.75 : 1 });
-    ok.then((res) => { if (!res) toast('Test de voix échoué : synthèse vocale indisponible.'); });
+    const res = await tts.speak('Bonjour ! Ceci est un test de la voix française.', { rate: state.settings.slow ? 0.75 : 1 });
+    if (!res.ok) {
+      toast(ttsErrorText(res.error), 5500);
+    } else if (!res.french) {
+      const used = res.voice ? `${res.voice}${res.lang ? ` (${res.lang})` : ''}` : 'voix par défaut du navigateur';
+      toast(`⚠️ Test lu SANS voix française (${used}) : le navigateur utilise probablement une voix anglaise.`, 6500);
+    } else {
+      toast(`Voix française utilisée : ${res.voice} (${res.lang}).`);
+    }
   });
   el.btnRefreshVoices.addEventListener('click', () => {
     tts.refresh();
@@ -1078,7 +1210,7 @@ async function init() {
   state.progress = scoring.loadProgress();
   state.settings = scoring.loadSettings();
 
-  tts.onChange(updateTTSInfo);
+  tts.onChange(handleTTSChange);
   whisper.onEvent(handleWhisperEvent);
 
   bindStaticEvents();

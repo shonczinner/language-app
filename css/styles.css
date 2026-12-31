@@ -177,7 +177,13 @@ select {
 .audio-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 8px; }
 .audio-status { font-size: .82rem; color: var(--ink-3); }
 .audio-status.playing { color: var(--accent-2); font-weight: 600; }
-.audio-status.warn { color: var(--warn); }
+.audio-status.warn { color: var(--warn); font-weight: 600; }
+.voice-warning {
+  margin: 10px 0 4px; padding: 11px 14px; border-radius: 12px;
+  background: var(--warn-soft); border: 1px solid #f0cf95; color: #6b3d00;
+  font-size: .88rem; font-weight: 600; line-height: 1.45;
+}
+.info[data-warn="1"] { color: var(--warn); font-weight: 600; }
 .slow-toggle {
   display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface);
   border-radius: 12px; padding: 8px 12px; font-size: .85rem; font-weight: 600; color: var(--ink-2); min-height: 44px;

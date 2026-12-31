@@ -12,7 +12,7 @@ browser TTS, and a two-tier STT router with a cached Whisper fallback.
 | Dataset | `data/sentences.json` — **528 sentences, 1000/1000 lemmas covered, 96 KB** |
 | Rolling 10-attempt scorer `0–10` per sentence × task + overall mastery + weighted sampling | `js/scoring.js`, tests in `tests/core.test.mjs` |
 | Core UI: dictation, listening translation, written translation + oral confirmation, progress panel, settings | `index.html`, `css/styles.css`, `js/app.js` |
-| Zero-storage TTS via `window.speechSynthesis`, 0.75× slow mode, French-voice check | `js/tts.js` |
+| Zero-storage TTS via `window.speechSynthesis`, 0.75× slow mode, French-voice selection (`fr`, `fr-FR`, `fr_CA`…) and prominent warnings when no French voice exists | `js/tts.js`, `js/app.js`, `css/styles.css` |
 | STT tier 1: browser `SpeechRecognition` / `webkitSpeechRecognition` | `js/stt.js` (`listenBrowser`) |
 | STT tier 2: Transformers.js Whisper in a module Web Worker (WebGPU → WASM fallback), Hugging Face CDN weights, browser cache, progress bar + cache indicator | `js/whisper-worker.js`, `js/stt.js` (`WhisperClient`, `startRecording`, `blobTo16kMono`) |
 | Accent-insensitive grading, display always with accents, word-level fuzzy Levenshtein (≥ .80 pass, .60–.79 borderline, < .60 fail) | `js/normalize.js` |
@@ -174,8 +174,23 @@ cache indicator; **Précharger Whisper** fetches the model ahead of time.
 ## Browser notes / limits
 
 - TTS quality depends on installed French voices (Android/iOS/macOS/Windows usually have
-  one; some Linux setups have none). The settings panel reports the selected voice and
-  warns when no French voice exists.
+  one; some Linux setups and Firefox installs have none). The app selects a French voice
+  by BCP 47 tag (`fr`, `fr-FR`, `fr-CA`, `fr_FR`…), preferring `fr-FR`, and:
+  - on every listening card the audio row shows the selected voice (`Prêt · voix : … (fr-FR)`)
+    or, when none exists, a persistent orange warning box **before** playback:
+    “Aucune voix française détectée… la phrase risque d’être lue avec une voix anglaise
+    (fréquent avec Firefox)” plus the same warning in the status line and a toast;
+  - after playback it reports the voice actually used when the browser exposes it, or
+    states explicitly that the sentence was read **without** a French voice, and maps
+    `language-unavailable` / `voice-unavailable` / `network` errors to clear messages;
+  - Firefox sometimes populates `getVoices()` a moment after load, so playback waits up
+    to 700 ms for voices before warning; **Réglages → Tester la voix** reports the voice
+    actually used.
+  - To get French speech in Firefox, install a French voice in the OS (Windows: add
+    Français (France) with speech; macOS: System Settings → Accessibility → Spoken
+    Content → Manage Voices → French; Linux: install `speech-dispatcher` with
+    `espeak-ng`/`festival`/Piper), then press **Rafraîchir** in Réglages — or use
+    Chrome/Edge.
 - Chrome's `SpeechRecognition` sends audio to Google's servers; it is free and zero-storage
   but may be unavailable offline — that is what the Whisper fallback is for. Firefox
   typically lacks `SpeechRecognition` and goes straight to Whisper.
