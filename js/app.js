@@ -100,6 +100,11 @@ function writtenDiff(userText, expectedText) {
   };
 }
 function isQuiet() { return !!state.settings.quiet; }
+function frenchLocale() { return state.settings.frenchLocale === 'fr-FR' ? 'fr-FR' : 'fr-CA'; }
+function ttsLangs() {
+  const loc = frenchLocale();
+  return [loc, loc === 'fr-CA' ? 'fr-FR' : 'fr-CA', 'fr-BE', 'fr-CH'];
+}
 
 function listenTaskLabel() {
   return isQuiet() ? L('task.listen.quiet') : L('task.listen.normal');
@@ -576,11 +581,20 @@ async function startOral() {
   renderOralPanelState();
 
   try {
-    const rec = await listenBrowser({
-      lang: 'fr-FR',
+    const lang = frenchLocale();
+    const listenOnce = (code) => listenBrowser({
+      lang: code,
       timeoutMs: 10000,
       onInterim: (text) => { if (runId === state.oralRunId) { state.oralInterim = text; setInterim(text); } },
     });
+    let rec;
+    try {
+      rec = await listenOnce(lang);
+    } catch (err) {
+      // Selected accent not supported by this browser's recognizer -> try France French.
+      if (err?.code === 'language-not-supported' && lang !== 'fr-FR' && runId === state.oralRunId) rec = await listenOnce('fr-FR');
+      else throw err;
+    }
     if (runId !== state.oralRunId) return;
     state.busy = false;
     state.listening = false;
@@ -1132,6 +1146,7 @@ function toggleSettings(force) {
 function syncSettingsUI() {
   const s = state.settings;
   el.setQuiet.checked = !!s.quiet;
+  el.setLocale.value = frenchLocale();
   el.setAutoPlay.checked = !!s.autoPlay;
   el.setSlow.checked = !!s.slow;
   el.setThreshold.value = String(Math.round(passThreshold() * 100));
@@ -1199,6 +1214,13 @@ function bindStaticEvents() {
     state.settings.threshold = p / 100;
     el.thresholdValue.textContent = `${p} %`;
     persistSettings();
+  });
+
+  el.setLocale.addEventListener('change', () => {
+    state.settings.frenchLocale = el.setLocale.value === 'fr-FR' ? 'fr-FR' : 'fr-CA';
+    persistSettings();
+    tts.setPreferredLangs(ttsLangs());
+    updateTTSInfo();
   });
 
   el.setAutoPlay.addEventListener('change', () => {
@@ -1276,6 +1298,7 @@ async function init() {
   el.progressSearch = $('#progressSearch');
   el.progressFilter = $('#progressFilter');
   el.setQuiet = $('#setQuiet');
+  el.setLocale = $('#setLocale');
   el.setAutoPlay = $('#setAutoPlay');
   el.setSlow = $('#setSlow');
   el.setThreshold = $('#setThreshold');
@@ -1293,6 +1316,7 @@ async function init() {
     state.settings.lang = /^en\b/i.test(navigator.language || '') ? 'en' : 'fr';
   }
 
+  tts.setPreferredLangs(ttsLangs());
   tts.onChange(handleTTSChange);
 
   bindStaticEvents();

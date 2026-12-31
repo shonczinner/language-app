@@ -14,11 +14,11 @@ export function browserSTTSupported() {
 }
 
 /**
- * Listen once with the browser's SpeechRecognition (fr-FR).
+ * Listen once with the browser's SpeechRecognition (Quebec French fr-CA by default).
  * Resolves to { text, alternatives: [{ transcript, confidence }], engine: 'browser' }.
  * Requests up to 5 alternatives; the app grades the best one against the expected sentence.
  */
-export function listenBrowser({ lang = 'fr-FR', timeoutMs = 10000, onInterim, onState } = {}) {
+export function listenBrowser({ lang = 'fr-CA', timeoutMs = 10000, onInterim, onState } = {}) {
   return new Promise((resolve, reject) => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { reject(new STTError('unsupported', 'SpeechRecognition is not supported by this browser.')); return; }

@@ -43,6 +43,11 @@
 
       <fieldset class="setting-group">
         <legend data-i18n="settings.audio.legend">Lecture audio</legend>
+        <label class="field-label" for="setLocale" data-i18n="settings.locale.label">Variante du français (voix et reconnaissance vocale)</label>
+        <select id="setLocale">
+          <option value="fr-CA" data-i18n="locale.qc">Français québécois (fr-CA)</option>
+          <option value="fr-FR" data-i18n="locale.fr">Français de France (fr-FR)</option>
+        </select>
         <label class="check"><input type="checkbox" id="setAutoPlay"> <span data-i18n="settings.autoplay">Écouter automatiquement chaque nouvelle phrase</span></label>
         <label class="check"><input type="checkbox" id="setSlow"> <span data-i18n="settings.slow">Vitesse lente (0,75×)</span></label>
         <div class="setting-row">

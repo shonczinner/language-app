@@ -163,6 +163,7 @@ test('task ids stay stable (used as localStorage keys)', () => {
 
 test('default settings: quiet mode off, oral threshold 90 %, no legacy listen mode', () => {
   assert.equal(DEFAULT_SETTINGS.lang, null);
+  assert.equal(DEFAULT_SETTINGS.frenchLocale, 'fr-CA');
   assert.equal(DEFAULT_SETTINGS.quiet, false);
   assert.equal(DEFAULT_SETTINGS.threshold, 0.9);
   assert.equal('listenMode' in DEFAULT_SETTINGS, false);

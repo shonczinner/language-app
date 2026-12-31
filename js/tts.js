@@ -19,11 +19,14 @@ function isFrenchVoice(v) {
   return /french|fran[cç]ais/i.test(v.name || '');
 }
 
+export const DEFAULT_PREFERRED_LANGS = ['fr-CA', 'fr-FR', 'fr-BE', 'fr-CH'];
+
 export class TTS {
   constructor() {
     this.synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
     this.voices = [];
     this.frVoice = null;
+    this.preferred = DEFAULT_PREFERRED_LANGS.slice();
     this.supported = !!(this.synth && typeof SpeechSynthesisUtterance !== 'undefined');
     this._listeners = new Set();
     this._waiters = new Set();
@@ -46,8 +49,8 @@ export class TTS {
     const list = Array.from(this.synth.getVoices() || []);
     this.voices = list;
     const french = list.filter(isFrenchVoice);
-    // Prefer fr-FR, then fr-CA / fr-BE / fr-CH, then any other French voice.
-    const preferred = ['fr-FR', 'fr-CA', 'fr-BE', 'fr-CH'];
+    // Follow this.preferred order (Quebec fr-CA first by default), then any other French voice.
+    const preferred = this.preferred;
     french.sort((a, b) => {
       const ia = preferred.indexOf(normalizeLang(a.lang));
       const ib = preferred.indexOf(normalizeLang(b.lang));
@@ -62,6 +65,12 @@ export class TTS {
     const prevKey = prev ? `${prev.name}|${prev.lang}` : '';
     const nextKey = this.frVoice ? `${this.frVoice.name}|${this.frVoice.lang}` : '';
     if (prevKey !== nextKey || this.voices.length) this._emit();
+  }
+
+  /** Preferred French accents, most wanted first (e.g. Quebec fr-CA, then France fr-FR). */
+  setPreferredLangs(langs) {
+    this.preferred = Array.isArray(langs) && langs.length ? langs.map(normalizeLang) : DEFAULT_PREFERRED_LANGS.slice();
+    this._loadVoices();
   }
 
   /** Force a refresh (some browsers populate voices only after a user gesture). */
@@ -124,7 +133,7 @@ export class TTS {
     }
     this.stop();
     const chosen = this.frVoice;
-    const requestedLang = chosen ? normalizeLang(chosen.lang || 'fr-FR') : 'fr-FR';
+    const requestedLang = chosen ? normalizeLang(chosen.lang || this.preferred[0] || 'fr-CA') : (this.preferred[0] || 'fr-CA');
     const result = {
       ok: true,
       error: null,

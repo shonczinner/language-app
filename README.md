@@ -3,8 +3,11 @@
 A tiny static app (GitHub Pages friendly, **~210 KB uncompressed / ~52 KB gzipped over the wire**) for drilling
 French with **1,000 lemmas**, a **rolling 10-attempt score** per sentence × task, and
 zero-storage browser audio: TTS via `speechSynthesis` and oral confirmation via the
-browser `SpeechRecognition` API. The whole interface (buttons, prompts, feedback, errors) can be
-switched between **French and English** with the EN/FR button. No models are downloaded or stored.
+browser `SpeechRecognition` API. **Quebec French (`fr-CA`) is the default accent** for TTS and
+speech recognition (France `fr-FR` selectable in settings, with automatic fallback to whichever
+French voice the system actually has). The whole interface (buttons, prompts, feedback, errors)
+can be switched between **French and English** with the EN/FR button. No models are downloaded
+or stored.
 
 ## What is implemented
 
@@ -33,8 +36,9 @@ Open the site (see *Run locally* or *Deploy*), then:
   `weight = (1 − p)² + 0.02`; a `0/10` combo is ~50× more likely than a `10/10` one
   (0.02 floor so mastered items still resurface occasionally). The same sentence is never
   shown twice in a row when alternatives exist.
-- **Réglages** — quiet mode, oral threshold (default 90 %), slow mode, auto-play, voice
-  status/test, STT availability/advice, reset progress.
+- **Réglages** — French variant (`fr-CA` Quebec by default, `fr-FR` France optional), quiet
+  mode, oral threshold (default 90 %), slow mode, auto-play, voice status/test, STT
+  availability/advice, reset progress.
 - **Progression** — overall mastery, mastered / in-progress / untouched combo counts,
   per-task score totals, and the filterable list of all 528 sentences with both badges.
 
@@ -68,7 +72,8 @@ couleur de ce mur`, and the result page highlights the mismatching words.
      without revealing anything.
    - **Stage 2 — Confirmation orale**: the French sentence can be replayed with **🔊 Écouter
      la phrase en français** (+ 🐢 0,75×), then tap **🎙️ Parler** and read it aloud. The
-     browser's `SpeechRecognition` (0 MB, `fr-FR`) returns up to **5 alternatives**; each
+     browser's `SpeechRecognition` (0 MB, `fr-CA` Quebec by default; retries `fr-FR` if the
+     accent is unsupported) returns up to **5 alternatives**; each
      is compared to the expected `l2` with the accent-insensitive word similarity, and the
      **best** one is kept. Oral passes if that similarity ≥ **seuil de réussite de l’oral**
      (slider in Réglages, default **90 %**). The result shows the heard transcript, the
@@ -124,6 +129,20 @@ The dataset schema only carries `id`, `l2`, `l1`, `lemmas`.
 - Overall mastery = `Σ scores / (N × 2 × 10)`.
 - Badges: `Dictée → EN 3/10` and `Écris + oral 4/10` (or `Lis → EN` / `Écris en FR` in quiet
   mode) are shown on every card, and for every sentence in the Progression view.
+
+### French variant: Quebec vs France
+
+- **TTS**: voices are ranked `fr-CA` → `fr-FR` → `fr-BE` → `fr-CH` by default; `utterance.lang`
+  is the chosen voice's tag (`fr-CA` when a Quebec voice exists, otherwise the next French
+  voice available, e.g. `fr-FR`). Selecting *Français de France (fr-FR)* in Réglages puts
+  `fr-FR` first. The settings panel always shows which voice/lang is actually used.
+- **Speech recognition**: `lang` is set to `fr-CA` by default (Chrome/Edge/Safari's French
+  Canadian model), `fr-FR` when selected. If the recognizer reports
+  `language-not-supported`, it retries once with `fr-FR`.
+- **Content**: the 528 sentences come from Lexique 3.83 (France film/book frequencies) and
+  are written in standard French; most sentences are neutral, but a few word usages follow
+  France conventions rather than Québec usage (`dîner` = evening meal, etc.). The lexicon
+  itself is not Québec-specific.
 
 ## Dataset pipeline
 
@@ -194,8 +213,9 @@ reload 1.0 s on GitHub Pages), well below the 1 GB site / 2 MB repo guidelines. 
 
 ### Oral check (browser SpeechRecognition)
 
-1. Tap **🎙️ Parler**: `SpeechRecognition` / `webkitSpeechRecognition` listens in `fr-FR`
-   for up to 10 s with `maxAlternatives = 5`; interim text is shown live.
+1. Tap **🎙️ Parler**: `SpeechRecognition` / `webkitSpeechRecognition` listens in the selected
+   French variant (`fr-CA` by default, `fr-FR` optional; falls back to `fr-FR` on
+   `language-not-supported`) for up to 10 s with `maxAlternatives = 5`; interim text is shown live.
 2. Each final alternative is graded against the expected `l2` with the accent-insensitive
    fuzzy word similarity (`js/normalize.js`); the best alternative wins.
 3. Oral passes when similarity ≥ the threshold slider (default 90 %). On failure, the

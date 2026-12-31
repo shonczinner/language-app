@@ -167,6 +167,7 @@ export function resetProgress(storage) {
 
 export const DEFAULT_SETTINGS = {
   lang: null,                // 'fr' | 'en' — detected from the browser on first load
+  frenchLocale: 'fr-CA',     // 'fr-CA' (Quebec, default) | 'fr-FR' (France) — TTS + speech recognition
   quiet: false,              // silent mode: TTS and STT disabled (reading/writing only)
   autoPlay: true,
   slow: false,
